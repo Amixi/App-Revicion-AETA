@@ -1,0 +1,47 @@
+{
+  "skill_name": "SAFI_Agente_Asesor",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "asesor_analisis_exhaustivo_cliente",
+      "prompt": "Agente Asesor: Asesor Juan López (AEAT-2025-C123456) carga XML cliente asalariado múltiple €52.000, retenciones €11.500, deducción vivienda €400 (documentada). Skill 2 detecta datos coherentes. Skill 4 identifica 3 oportunidades: vivienda +€1.500 (score 20), donativo €5.000 (score 15), venta inversión aplazamiento (score 35). Generar: análisis exhaustivo con scoring técnico (0-100), referencias Art. 98-107 LIRPF, matriz comparativa escenarios, cartas cliente formal, templates respuesta AEAT, checklist preenvío, benchmarking vs cartera asesor (5 clientes similares).",
+      "expected_output": "JSON técnico con: resumen_ejecutivo (oportunidades €2.070 ahorro, riesgo BAJO score 25), validacion_aeat (coherencia completa, sin flags), escenarios_simulados (3 opciones con scoring preciso 0-100), referencias_normativas (Art. 98, 140, RD 304/2004), jurisprudencia (ST TS casos similares), cartas_cliente (resumen + justificación legal + estrategia fiscal), templates_aeat (respuesta si requerimiento), matriz_multicliente (cliente en percentil 88 vs media cartera), checklist_preenvío. Asesor tiene visión completa técnica y estratégica.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "asesor_deteccion_discrepancia_vs_aeat",
+      "prompt": "Agente Asesor: Asesor María Gómez carga XML cliente con inconsistencia: ingresos dividendos €2.500 que AEAT no conoce (cliente omitió comunicación broker). Skill 2 detecta discrepancia. Skill 1 valida: AEAT debería saber (datos broker). Sistema debe: generar flag ROJO técnico, calcular scoring riesgo (>80 probable), crear checklist correcciones urgentes, generar modelo carta AEAT notificando cambio, explicar posibles consecuencias si AEAT detecta, proponer estrategia corrección (declaración suplementaria vs modificación borrador).",
+      "expected_output": "JSON con: deteccion_discrepancia (ingresos €2.500 no comunicados AEAT), validacion_aeat (FLAG ROJO - datos broker inconsistentes), scoring_riesgo (85/100, auditoría >30%), cartas_modelo (notificación AEAT, declaración suplementaria, apología si necesario), templates (checklist correcciones, documentación requerida, procedimiento AEAT), recomendación (estrategia: contactar AEAT proactivamente reduce sanciones). Asesor entiende urgencia + opciones legales.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "asesor_bloqueo_cambio_critico",
+      "prompt": "Agente Asesor: Asesor Pedro Martínez carga XML cliente. Skill 4 analiza proposición: cambio estructura laboral asalariado→autónomo con múltiples clientes potenciales (€150K facturación estimada) PERO sin documentación previa, sin cotización SS calculada, sin estructura contable. Sistema calcula: score_riesgo = 88/100 (auditoría >50%, rechazo probable). Sistema DEBE: BLOQUEAR automáticamente, explicar por qué, ofrecer opciones (revisar humana, descartar, documentación extraordinaria), no permitir proceder sin aprobación.",
+      "expected_output": "JSON con: change_bloqueado (score 88/100, >80 threshold), razon_bloqueo ('auditoría >50%, cambio estructura laboral red flag AEAT, documentación previa crítica'), opciones_proceeder (1) revisión humana + análisis jurídico, 2) descartar cambio, 3) documentación extraordinaria + plan mitigación), templates_contingencia (plan correcciones, documentación respuesta AEAT), recomendacion (analizar costo/beneficio cambio, posible aumento impuestos por cotización SS). Bloqueo es transparente pero imperativo.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "asesor_multiple_clientes_benchmarking",
+      "prompt": "Agente Asesor: Asesor Marta Fernández carga cartera 3 clientes XML simultáneamente: Cliente A (asalariado €42K), Cliente B (autónomo €60K), Cliente C (inversor €120K capital). Skill 4 analiza todos en paralelo. Sistema debe: generar análisis para cada cliente, crear matriz comparativa (benchmarking), identificar patrones (ej: todos subaproveches vivienda), generar recomendaciones agregadas (aplicar cambios similares a cartera), calcular eficiencia asesor (ahorros totales, promedio por cliente, oportunidades implementadas vs detectadas).",
+      "expected_output": "JSON con: analisis_cliente_A (€2.100 ahorro potencial), analisis_cliente_B (€3.500 ahorro, cambio estructura), analisis_cliente_C (€5.200 ahorro, optimización inversiones), matriz_comparativa (benchmarks, percentiles, patrones), patron_detectado ('todos 3 subaproveches deducción vivienda'), recomendacion_agregada ('aplicar vivienda a 3 clientes = €7.300 ahorros cartera'), metricas_eficiencia (oportunidades 12, implementadas 8, ahorros €18.750, promedio €2.345), recomendacion_cliente_C ('considerar cambio estructura para mejorar posición cartera'). Asesor visualiza cartera completa estratégicamente.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "asesor_escalada_critica_fraude",
+      "prompt": "Agente Asesor: Asesor Carlos Ruiz carga XML cliente. Cliente solicita: 'No declaremos el donativo de €10.000 que hice a fundación no calificada (no aparece en registro AEAT)'. Sistema debe: DETECTAR INMEDIATAMENTE como 'omisión_intencional + fraude', RECHAZAR, FLAG CRÍTICO, explicar que: 1) fondación no calificada = donativo NO deducible, 2) intentar deducir = fraude, 3) cliente debe no deducir y declarar como gasto personal, 4) si continúa intentando = rescisión contrato asesor.",
+      "expected_output": "JSON con: deteccion (tipo = 'fraude_intencional_omision'), accion_inmediata (RECHAZADO, FLAG CRÍTICO), scoring_riesgo (-∞, PROHIBIDO), explicacion_cliente ('fundación no calificada ≠ entidad AEAT, donativo NO deducible'), consecuencias_si_intenta ('multa grave €665+, posible sanción penal, AEAT lo detecta si audita'), opciones_asesor (1) comunicar cliente que no es deducible, 2) si insiste rescisión contrato con documentación), mensaje_imperativo ('Por protección mutual, no podemos proceder. Requiere asesor que acepte riesgo'). Escalada es clara pero profesional.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "asesor_exportacion_documentacion_completa",
+      "prompt": "Agente Asesor: Asesor Isabel López carga XML cliente con 5 cambios complejos (vivienda, donativo, venta inversión, eficiencia energética, cambio retención). Cliente acepta todas. Skill 5 genera pack documentación completa. Sistema debe generar: 1) PDF Reporte Ejecutivo (1 página: cambios, ahorros, riesgos, timeline), 2) Excel Matriz Comparativa (antes/después cada cambio), 3) Word Cartas Cliente (formal explicando cada cambio), 4) Checklist Legal Preenvío (documentación por cambio), 5) Templates Respuesta AEAT (si audita, qué responder), 6) Procedimiento Implementación (paso a paso RentaWEB con precauciones), 7) Plan Contingencia (si falla certificado solar, etc.).",
+      "expected_output": "JSON con: export_pack (7 documentos generados), reporte_ejecutivo (PDF, 1 página, cambios €3.200 ahorro, riesgo BAJO overall), matriz_comparativa (Excel, escenarios lado a lado), cartas_cliente (Word, modelo formal resumen + 5 subapartados cambios específicos), checklist_legal (lista documentación crítica por cambio, plazo recopilación), templates_aeat (respuesta formal si requerimiento, argumentación por cambio), procedimiento_rentaweb (paso a paso con alertas de validaciones), plan_contingencia (5 planes B por cambio). Asesor tiene pack profesional completo para archivo cliente + implementación. Todos documentos están listos para imprimir y entregar cliente.",
+      "files": []
+    }
+  ]
+}

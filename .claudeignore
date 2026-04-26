@@ -1,0 +1,82 @@
+# .claudeignore - SAFI Project Token Optimization
+
+# DEPENDENCIAS Y BUILD
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+.next/
+.nuxt/
+out/
+
+# CONTROL DE VERSIONES Y IDE
+.git/
+.github/
+.gitignore
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# DATOS Y CACHE
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.cache/
+tmp/
+temp/
+
+# ARCHIVOS GRANDES
+docs/AEAT_manual_*.pdf
+archive/samples/
+samples/
+
+# OUTPUTS
+*.report.md
+coverage/
+
+# SENSIBLES
+.env
+.env.local
+secrets.json
+
+# NODE
+npm-debug.log*
+yarn-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# STITCH
+.stitch_cache/
+stitch_temp/
+stitch_build/
+
+# BORRADORES
+*.draft.md
+*.wip.md
+*.bak
+.drafts/
+
+# ARCHIVOS HISTÓRICOS NO NECESARIOS EN CONTEXTO
+archive/evaluations/*.md
+archive/agents/*/evals
+archive/agents/*/references
+archive/workspace/*/
+
+# NOTE: MANTENER EN CONTEXTO
+# ✅ src/              (código fuente)
+# ✅ docs/             (documentación activa)
+# ✅ design/           (mockups Stitch)
+# ✅ tests/            (test cases)
+# ✅ README.md         (índice principal)
+# ✅ CLAUDE.md         (directrices)

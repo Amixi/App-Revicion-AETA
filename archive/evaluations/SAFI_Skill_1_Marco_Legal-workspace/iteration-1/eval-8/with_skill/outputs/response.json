@@ -1,0 +1,85 @@
+{
+  "consulta": "Tuve pérdida patrimonial de €8.000 en 2024 (venta de acciones con pérdida). Este año 2025 gané €5.000 vendiendo otras acciones. ¿Puedo compensar? ¿Qué pasa con los €3.000 restantes de pérdida?",
+  "tipo_consulta": "compensacion_perdidas_patrimoniales",
+  "año_fiscal_consulta": 2025,
+  "tipo_contribuyente": "inversor",
+  "datos_situacion": {
+    "perdida_2024": {
+      "monto": 8000,
+      "tipo": "patrimonial_largo_plazo",
+      "concepto": "venta acciones con pérdida"
+    },
+    "ganancia_2025": {
+      "monto": 5000,
+      "tipo": "patrimonial_largo_plazo",
+      "concepto": "venta acciones con ganancia"
+    },
+    "diferencia_no_compensada": 3000
+  },
+  "resultado_validacion": {
+    "permitido": true,
+    "clasificacion": "seguro",
+    "puntuacion_riesgo": 10
+  },
+  "detalles": {
+    "razonamiento": "La compensación de pérdidas patrimoniales está explícitamente permitida por la normativa IRPF. Puede compensar los €5.000 de ganancia 2025 contra €5.000 de la pérdida 2024, quedando €3.000 de pérdida sin compensar en 2025. Los €3.000 restantes pueden compensarse contra ganancias patrimoniales en los próximos 15 años (plazo máximo de compensación). Esta es una operación legal, bien documentada y de bajo riesgo.",
+    "solucion_compensacion": {
+      "paso_1": "Compensar €5.000 de ganancia 2025 con €5.000 de pérdida 2024",
+      "resultado_paso_1": "Ganancia neta 2025: €0",
+      "paso_2": "Trasladar €3.000 de pérdida no compensada al período de compensación",
+      "resultado_paso_2": "Pérdida disponible para compensar en años 2026-2040",
+      "limite_compensacion_anual": "Máximo 25% de ganancia patrimonial del mismo ejercicio (sin límite en ganancias a largo plazo)"
+    },
+    "condiciones_aplicables": [
+      "La pérdida de 2024 fue acumulada en ejercicio anterior (2024)",
+      "Ambas operaciones son de larga duración (periodo de tenencia >= 1 año)",
+      "Compensación se realiza contra ganancia del mismo tipo (patrimonial)",
+      "Los €3.000 sin compensar pueden trasladarse 15 años según Art. 31-45 RD 304/2004",
+      "No existe límite de monto para compensación de pérdidas a largo plazo contra ganancias a largo plazo",
+      "Documentación requerida: confirmación broker/notario de ambas operaciones"
+    ],
+    "respuesta_directa": {
+      "pregunta_1": "¿Puedo compensar?",
+      "respuesta_1": "SÍ. Puedes compensar completamente los €5.000 de ganancia 2025 contra €5.000 de la pérdida 2024. La normativa permite la compensación de pérdidas patrimoniales contra ganancias del mismo tipo.",
+      "pregunta_2": "¿Qué pasa con los €3.000 restantes?",
+      "respuesta_2": "Los €3.000 restantes de pérdida NO se pierden. Puedes trasladarlos a ejercicios futuros (hasta 15 años: 2026-2040) y compensarlos contra nuevas ganancias patrimoniales que obtengas. Cada año podrás compensar sin límite de monto si las ganancias también son a largo plazo."
+    }
+  },
+  "referencias_normativas": [
+    "Art. 132-145 Ley IRPF 45/2022: Ganancias y Pérdidas Patrimoniales. Define compensación de pérdidas contra ganancias del mismo tipo y período de tenencia.",
+    "Art. 31-45 RD 304/2004: Tratamiento de Pérdidas. Establece plazo de compensación de 15 años para pérdidas patrimoniales.",
+    "Art. 176-185 Ley IRPF 45/2022: Liquidación del Impuesto. Procedimiento de cálculo de base imponible con compensaciones.",
+    "Modelo 100 Casilla 0020-0023: Ganancias/Pérdidas Patrimoniales (largo y corto plazo). Donde se declaran operaciones.",
+    "Instrucción AEAT 2025: Validación de ganancias/pérdidas (AEAT cruza datos con brokers y notarios)"
+  ],
+  "matriz_riesgo_desglose": {
+    "factor_documentacion": {
+      "puntos": 0,
+      "descripcion": "Documentación completa (confirmación broker/notario de ambas operaciones)"
+    },
+    "factor_area_auditoria": {
+      "puntos": 10,
+      "descripcion": "Ganancias patrimoniales: AEAT cruza datos con brokers (riesgo bajo-moderado)"
+    },
+    "factor_magnitud_cambio": {
+      "puntos": 0,
+      "descripcion": "Ganancia pequeña (€5.000), impacto menor en base imponible"
+    },
+    "factor_inconsistencias": {
+      "puntos": 0,
+      "descripcion": "Ninguna inconsistencia. Operación coherente y legal"
+    },
+    "factor_antecedentes": {
+      "puntos": 0,
+      "descripcion": "Sin antecedentes de sanciones"
+    },
+    "puntuacion_total": 10,
+    "documentacion": "completa",
+    "area_auditar": "baja",
+    "probable_auditar": false,
+    "motivo_riesgo_bajo": "Operación bien documentada, normativa clara, magnitud pequeña, sin áreas críticas de riesgo"
+  },
+  "escalada_requerida": false,
+  "razon_escalada": null,
+  "recomendaciones": "1. Recopila confirmación del broker o notaría de ambas operaciones (compra-venta 2024 y 2025). 2. Declara en Modelo 100 líneas 0020-0023 según corresponda (largo plazo). 3. En 2025 compensa manualmente la ganancia €5.000 contra €5.000 de pérdida 2024. 4. Mantén registro de los €3.000 de pérdida pendiente para compensación futura. 5. Si en 2026 tienes nuevas ganancias patrimoniales, podrás compensar los €3.000 restantes sin límite de monto."
+}

@@ -1,0 +1,61 @@
+{
+  "skill_name": "SAFI_Skill_5_Guia_Paso_a_Paso_Implementación",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "asalariado_simple_vivienda_implementación",
+      "prompt": "Skill 5: Guía Paso a Paso. Usuario: Juan García, asalariado simple €42.500, Skill 4 recomendó E1 (aumentar vivienda a €2.500, ahorro €750). Skill 3 confirma documentación completa. Genera guía detallada para: 1) Recopilación de documentos (hipoteca, IBI, servicios), 2) Checklist pasos concretos, 3) Plazo límite (RentaWEB), 4) Procedimiento RentaWEB exacto (dónde hacer clic), 5) Presupuesto (si hay costos). Usuario es ciudadano, no tiene asesor. Guía debe ser en lenguaje simple.",
+      "expected_output": "JSON con: resumen_ejecutivo (ahorro €750, riesgo BAJO, esfuerzo 0.5h), pasos_concretos (4-5 pasos con checklist), documentacion_requerida (lista facturas necesarias), plazos (recopilación antes 31-marzo, RentaWEB antes 25-junio), responsables (usuario principalmente), presupuesto (€0-50 si gestoría), riesgos_residuales (documento rechazado <2%). Output en lenguaje accesible para ciudadano sin jerga fiscal.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "multiples_cambios_cronograma_integrado",
+      "prompt": "Skill 5: Cronograma. Usuario: Marta Fernández. Skill 4 recomendó 4 cambios: E1 (vivienda), E2 (donativo €5.000), E3 (aplazar venta 5 meses), E4 (eficiencia €3.500). Usuario aceptó todas (scores 6-8). Genera cronograma integrado que: 1) Secuencia los 4 cambios en orden lógico, 2) Identifica qué puede hacerse en paralelo, 3) Especifica duración cada fase, 4) Marca hitos críticos (RentaWEB 25-junio), 5) Calcula esfuerzo total. Algunos cambios independientes, otros dependen (ej: eficiencia requiere certificado antes de reporte).",
+      "expected_output": "JSON con cronograma_integrado: 4 fases (recopilación doc, cálculos, validación, reporte RentaWEB). Duración total: 4 semanas. Esfuerzo total: 2.5 horas. Tareas paralelas identificadas (E1+E2 en paralelo). Hitos: 31-marzo (doc), 15-abril (cálculos), 15-junio (validación), 25-junio (RentaWEB). Dependencias claras entre cambios. Camino crítico identificado (eficiencia es el más largo).",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "cambio_riesgoso_eficiencia_energetica_contingencia",
+      "prompt": "Skill 5: Riesgo y Contingencia. Usuario: Isabel González. Skill 4 recomendó cambio RIESGOSO: E4 (Eficiencia energética €3.500, ahorro €1.050, riesgo MEDIO). Usuario confirma que va a hacer reforma de todos modos. Genera guía específica que: 1) Desglosa pasos (proyecto técnico, reforma, certificado final), 2) Identifica riesgos (certificado incompleto, fechas críticas), 3) Crea plan B (qué hacer si certificado falla), 4) Valida documentación requerida, 5) Calcula cronograma (reforma toma tiempo). Usuario necesita asesor.",
+      "expected_output": "JSON con: resumen (ahorro €1.050, riesgo MEDIO, esfuerzo ALTO 15-20h), pasos_desglosados (solicitar proyecto técnico, contratar reforma, obtener certificado energético final), documentacion_critica (proyecto técnico + certificado OBLIGATORIO, facturas opcionalmente), plazo_crítico (certificado debe tener fecha 2025 para deducción 2025), plan_contingencia (si certificado rechazado: costo = 0 deducción + intereses, pero reforma ya hecha), contactos_necesarios (arquitecto para proyecto, constructor para reforma, certificador para validación), presupuesto (reforma €3.500 + proyecto técnico €200-500 + certificado €150-300), timeline (proyecto 1 semana, reforma 2-4 semanas, certificado 1 semana final).",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "autónomo_gastos_sin_doc_plan_corrección",
+      "prompt": "Skill 5: Corrección Retroactiva. Usuario: Carlos Pérez (autónomo). Skill 3 detectó €2.500 en gastos sin documentación (software €500, viajes €2.000). Skill 4 recomendó: 'NO incluir sin doc, primero documentar'. Skill 5 debe generar: 1) Plan para RECOPILAR documentación retroactivamente (cómo conseguir recibos de 2025), 2) Plazo para hacerlo, 3) Alternativas si no encuentras original (confesión de error, deducción parcial), 4) Riesgo si los incluyes sin doc (auditoría probable = rechazo + multa), 5) Cronograma de validación. Usuario prefiere hacer bien antes que arriesgar.",
+      "expected_output": "JSON con: situación_actual (€2.500 sin doc, no incluidos en declaración), riesgo_si_incluye (auditoría 25% probabilidad, rechazo + multa €125), plan_recopilación (contactar proveedores para duplicados, emails con historial transacciones, alternativas si no hay original), plazo_maximo (antes de envío declaración = antes 25-junio), documentacion_alternativa (extracto bancario mostrando pago, si no hay recibo), validacion (gestoría revisa cada documento antes de incluir). Recomendación final: incluir solo los €2.000 documentados, excluir €500 software sin recibo (riesgo no compensa ahorro €150).",
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "contactos_y_escaladas_asesor_notario_broker",
+      "prompt": "Skill 5: Coordinación de Terceros. Usuario: María López (asalariado múltiple con cambio vivienda + ganancias patrimoniales). Skill 4 recomendó 3 cambios que requieren terceros: 1) Vivienda (contactar banco para certificado hipoteca), 2) Ganancia patrimonial €25.000 (contactar notario para escritura venta anterior), 3) Información dividendos (contactar broker para certificado). Genera guía de: 1) A quién contactar (banco, notario, broker), 2) Qué solicitar (plantilla email), 3) Plazo respuesta esperada, 4) Cómo escaldar si no responden, 5) Quién seguimiento (usuario, asesor, o ambos). Incluye plantillas email.",
+      "expected_output": "JSON con: lista_contactos_necesarios [banco (hipoteca), notario (venta inmueble), broker (dividendos)]. Para cada: contacto (teléfono/email), qué_solicitar (certificado específico), plazo_respuesta (banco 48h, notario 5 días, broker 24h), costo (ninguno típicamente), plantilla_email (email formal solicitando documento, con referencia año/concepto). Escalada si no responden (recordatorio, llamada, contactar a gestoría). Timeline coordinada: contactos semana 1, recepción semana 1-2, validación semana 2, inclusión RentaWEB semana 3.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "alerts_automáticas_y_recordatorios_plazos",
+      "prompt": "Skill 5: Sistema de Alertas. Usuario cualquiera. Skill 5 debe generar sistema de alertas automáticas para fechas críticas: 1) 31-marzo (recopilación docs = CRÍTICA), 2) 15-junio (validación final), 3) 25-junio (cierre RentaWEB = ÚLTIMA FECHA). Genera: para cada fecha, email/SMS que usuario recibirá, con: qué debe estar listo, qué hacer si atraso, contacto emergencia. Incluye 1 semana antes, 3 días antes, 1 día antes para cada hito.",
+      "expected_output": "JSON con: calendario_alertas [31-marzo RECOPILACIÓN (1 semana antes, 3 días, 1 día), 15-junio VALIDACIÓN (1 semana antes), 25-junio ENVÍO RENTAWEB (3 días antes = 22-junio, 1 día antes)]. Para cada alerta: contenido_email (qué debe estar listo), acción_recomendada (si está atrasado), contacto_emergencia (asesor/gestoría). Alertas progresivas en urgencia: RECORDATORIO (semana antes), ATENCIÓN (3 días), CRÍTICO (1 día). Permite suscribción a SMS si usuario prefiere.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "eval_name": "resumen_ejecutivo_implementación_completa",
+      "prompt": "Skill 5: Resumen Final. Usuario: Marta Fernández. Skill 4 recomendó 4 cambios (E1-E4), todas aceptadas. Skill 5 ya generó todas las guías individuales, cronograma, contactos. Ahora: genera 1 RESUMEN EJECUTIVO DE 1 PÁGINA que el usuario pueda imprimir/compartir con asesor. Contenido: 1) Cambios aprobados y ahorros, 2) Cronograma general (4 fases), 3) Hitos críticos, 4) Esfuerzo total, 5) Riesgos residuales, 6) Próximos pasos. Tono ejecutivo, sin detalles técnicos.",
+      "expected_output": "JSON con documento_resumen_ejecutivo de máximo 1 página impresa. Secciones: Cambios Aprobados (E1: €750, E2: €1.200, E3: €200, E4: €1.050, TOTAL: €3.200 ahorro), Cronograma (4 semanas, fase-por-fase), Hitos (31-marzo, 15-junio, 25-junio), Esfuerzo (2.5 horas usuario + asesor según cambio), Riesgos (E1-E3 BAJO, E4 MEDIO), Próximos pasos (recopilar docs semana 1), Contactos clave. Formato listo para imprimir.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "eval_name": "modo_asesor_vs_modo_ciudadano",
+      "prompt": "Skill 5: Adaptación Usuario. Skill 5 recibe dos usuarios: 1) Juan (ciudadano, sin asesor), 2) Roberto (asesor fiscal profesional). Para el MISMO cambio (vivienda + donativo), Skill 5 debe generar DOS VERSIONES DE GUÍA: A) Ciudadano (lenguaje simple, pasos muy desglosados, sin jerga, con pantallas RentaWEB), B) Asesor (referencias normativas, modelos comunicaciones AEAT, eficiencia procedimiento, coordinación múltiples clientes). Compara outputs: ¿son diferentes en nivel de detalle, jerga, focus?, ¿ambos llegan a mismo resultado de ahorro?",
+      "expected_output": "JSON con dos documentos paralelos: guia_ciudadano (4-5 pasos simples, screenshots RentaWEB exactos, estimado 0.5h esfuerzo usuario, contactos asesor si surge duda) vs guia_asesor (referencias artículos 98-170 IRPF, modelo carta cliente, eficiencia impuestos sistema, timing óptimo coordinación). Ambos llegan a €1.950 ahorro idéntico, pero journey diferente: ciudadano = paso-a-paso visual, asesor = estrategia fiscal + coordinación. Valida que contenido técnico es equivalente, solo presentación adaptada.",
+      "files": []
+    }
+  ]
+}

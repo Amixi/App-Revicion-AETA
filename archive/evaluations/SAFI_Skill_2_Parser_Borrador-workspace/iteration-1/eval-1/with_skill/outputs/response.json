@@ -1,0 +1,70 @@
+{
+  "entrada": {
+    "formato": "xml",
+    "año_fiscal": 2025,
+    "nif": "12345678A",
+    "timestamp_procesamiento": "2026-04-12T00:00:00Z"
+  },
+  "datos_extraidos": {
+    "declarante": {
+      "nif": "12345678A",
+      "nombre": "John",
+      "apellidos": "Doe",
+      "domicilio": "España"
+    },
+    "base_imponible_general": {
+      "rendimientos_trabajo": 42500.00,
+      "rendimientos_capital": 0.00,
+      "ganancias_patrimoniales": 0.00,
+      "perdidas_patrimoniales": 0.00,
+      "total_base_general": 42500.00
+    },
+    "base_imponible_ahorro": {
+      "dividendos": 0.00,
+      "intereses": 0.00,
+      "ganancias_largo_plazo": 0.00,
+      "ganancias_corto_plazo": 0.00,
+      "total_base_ahorro": 0.00
+    },
+    "retenciones_practicadas": {
+      "trabajo": 8925.00,
+      "capital": 0.00,
+      "total_retenciones": 8925.00
+    },
+    "deducciones": {
+      "vivienda_habitual": 400.00,
+      "donativo": 0.00,
+      "eficiencia_energetica": 0.00,
+      "otras": 0.00,
+      "total_deducciones": 400.00
+    },
+    "resultado_final": {
+      "cuota_liquida": 8059.00,
+      "retenciones": 8925.00,
+      "diferencia": 866.00,
+      "tipo_resultado": "DEVOLUCION"
+    }
+  },
+  "validaciones": {
+    "coherencia_interna": {
+      "suma_base_general_ok": true,
+      "suma_base_ahorro_ok": true,
+      "retenciones_en_rango": true,
+      "anomalias": []
+    },
+    "comparacion_aeat": {
+      "ingresos_trabajo_coinciden": true,
+      "retenciones_diferencia_porcentaje": 0.0,
+      "alertas": []
+    }
+  },
+  "errores_criticos": {
+    "detectados": false,
+    "lista": []
+  },
+  "advertencias": {
+    "detectadas": false,
+    "lista": []
+  },
+  "recomendaciones": "Datos coherentes. XML bien formado. Ingresos €42.500 extraídos correctamente. Retenciones €8.925 extraídas correctamente. Deducción vivienda €400 dentro de límite legal. Porcentaje retención 20.99% dentro de rango esperado. Listo para análisis con Skill 1."
+}

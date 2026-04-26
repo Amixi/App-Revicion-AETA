@@ -1,0 +1,258 @@
+#!/usr/bin/env node
+
+/*
+ * PROMPT PARA CLAUDE CODE - SAFI
+ * ================================
+ * 
+ * Copia y pega esto en Claude Code para:
+ * 1. Crear .claudeignore optimizado
+ * 2. Actualizar CLAUDE.md con versión mejorada
+ * 3. Crear .env.claude
+ * 4. Validar estructura
+ * 
+ * INSTRUCCIONES:
+ * 1. Abre Claude Code en la raíz de SAFI
+ * 2. Copia TODO el contenido de este archivo (incluyendo este comentario)
+ * 3. Pega en Claude Code
+ * 4. Espera a que Claude ejecute
+ */
+
+// ============================================
+// TAREA 1: CREAR .claudeignore
+// ============================================
+
+Tarea 1: Crear archivo .claudeignore
+
+Por favor crea un archivo `.claudeignore` en la RAÍZ del proyecto con el siguiente contenido:
+
+```
+# .claudeignore - SAFI Project Token Optimization
+
+# DEPENDENCIAS Y BUILD
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+.next/
+.nuxt/
+out/
+
+# CONTROL DE VERSIONES Y IDE
+.git/
+.github/
+.gitignore
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# DATOS Y CACHE
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.cache/
+tmp/
+temp/
+
+# ARCHIVOS GRANDES
+docs/AEAT_manual_*.pdf
+archive/samples/
+samples/
+
+# OUTPUTS
+*.report.md
+coverage/
+
+# SENSIBLES
+.env
+.env.local
+secrets.json
+
+# NODE
+npm-debug.log*
+yarn-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# STITCH
+.stitch_cache/
+stitch_temp/
+stitch_build/
+
+# BORRADORES
+*.draft.md
+*.wip.md
+*.bak
+.drafts/
+
+# NOTE: MANTENER EN CONTEXTO
+# ✅ src/              (código fuente)
+# ✅ docs/             (documentación)
+# ✅ design/           (mockups Stitch)
+# ✅ tests/            (test cases)
+# ✅ CLAUDE.md         (este archivo)
+```
+
+Confirma cuando esté creado ✓
+
+
+// ============================================
+// TAREA 2: ACTUALIZAR CLAUDE.md
+// ============================================
+
+Tarea 2: Reemplazar CLAUDE.md con versión optimizada
+
+Por favor:
+1. Lee el archivo actual CLAUDE.md
+2. Reemplázalo COMPLETAMENTE con este contenido:
+
+[El contenido de CLAUDE.md optimizado está en la siguiente sección]
+
+Mantén TODAS las secciones:
+- Proyecto y estado
+- Estructura de carpetas
+- Convenciones de código
+- Design system
+- Credenciales de prueba
+- Endpoints
+
+MÁS AÑADE estas secciones nuevas:
+- ⚡ OPTIMIZACIÓN DE TOKENS EN CLAUDE CODE (nueva)
+- Instrucciones de /clear por tarea (nueva)
+- Monitoreo con /stats (nueva)
+- Archivos a NO leer (nueva)
+
+La versión optimizada está lista en /home/claude/CLAUDE_SAFI_OPTIMIZADO.md
+
+
+// ============================================
+// TAREA 3: CREAR .env.claude
+// ============================================
+
+Tarea 3: Crear archivo .env.claude
+
+Por favor crea `.env.claude` en la RAÍZ con:
+
+```
+# .env.claude - SAFI Claude Code Optimization
+
+# OPTIMIZACIÓN DE TOKENS
+DISABLE_NON_ESSENTIAL_MODEL_CALLS=1
+DISABLE_COST_WARNINGS=0
+SAFI_PHASE=design
+SAFI_MODE=development
+
+# COMPACTION AUTOMÁTICA
+CLAUDE_AUTOCOMPACT_PCT=80
+CLAUDE_COMPACT_FOCUS=React components, Stitch design decisions, UI changes
+
+# MCP STITCH
+STITCH_MCP_ENABLED=1
+STITCH_CACHE_AGGRESSIVE=0
+
+# MONITOREO
+DEBUG_MODE=0
+TOKEN_STATS_DETAILED=1
+
+# MODELO Y FEATURES
+CLAUDE_DEFAULT_MODEL=sonnet
+ENABLE_EXTENDED_THINKING=0
+
+# RUTAS
+PROJECT_ROOT=.
+CONFIG_PATH=./src
+DOCS_PATH=./docs
+TEST_PATH=./tests
+```
+
+Confirma cuando esté creado ✓
+
+
+// ============================================
+// TAREA 4: VALIDACIÓN Y RESUMEN
+// ============================================
+
+Tarea 4: Validación final
+
+Por favor ejecuta este checklist:
+
+1. **Archivos creados:**
+   - [ ] .claudeignore existe en raíz
+   - [ ] CLAUDE.md actualizado (compara con versión optimizada)
+   - [ ] .env.claude existe en raíz
+
+2. **Contenido verificado:**
+   - [ ] .claudeignore tiene 50+ líneas
+   - [ ] CLAUDE.md tiene sección "OPTIMIZACIÓN DE TOKENS"
+   - [ ] .env.claude tiene DISABLE_NON_ESSENTIAL_MODEL_CALLS=1
+
+3. **Estructura intacta:**
+   - [ ] src/ sigue en su lugar
+   - [ ] docs/ sigue en su lugar
+   - [ ] design/ sigue en su lugar
+   - [ ] archive/ NO fue tocado
+
+4. **Servidor funciona:**
+   - [ ] npm run dev inicia sin errores
+   - [ ] http://127.0.0.1:3000/health responde
+
+Entrega: Reporte de validación
+
+
+// ============================================
+// INSTRUCCIONES FINALES
+// ============================================
+
+INSTRUCCIONES FINALES:
+
+Una vez completadas las 4 tareas, por favor genera un RESUMEN:
+
+```
+✅ CONFIGURACIÓN DE TOKENS - SAFI COMPLETADA
+
+📋 RESUMEN
+┌─────────────────────────────────────────┐
+│ .claudeignore          │ ✅ Creado      │
+│ CLAUDE.md              │ ✅ Actualizado │
+│ .env.claude            │ ✅ Creado      │
+│ Estructura del proyecto│ ✅ Intacta     │
+│ Servidor Node.js       │ ✅ Funciona    │
+└─────────────────────────────────────────┘
+
+⚡ BENEFICIOS
+- Ahorro estimado: 40-60% tokens por sesión
+- Contexto automático por tarea
+- Compaction automática al 80%
+- Monitoreo integrado
+
+📝 PRÓXIMOS PASOS
+1. En Claude Code: source .env.claude
+2. Inicia sesión limpia: /clear
+3. Carga solo lo necesario: @CLAUDE.md @src/ui/pages/[pagina]
+4. Monitorea: /stats
+5. Compacta: /compact Focus on [tarea]
+
+🚀 ¡LISTO PARA DESARROLLO!
+```
+
+FIN DEL PROMPT
+
+
+INSTRUCCIONES:
+1. Copia TODO este archivo (desde "Tarea 1" hasta "FIN DEL PROMPT")
+2. Abre Claude Code en la raíz de SAFI
+3. Pega el contenido
+4. Espera a que Claude ejecute las 4 tareas
+5. Valida el resumen
+
+¿Listo para pegarlo en Claude Code?

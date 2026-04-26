@@ -1,0 +1,47 @@
+{
+  "skill_name": "SAFI_Agente_Ciudadano",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "asalariado_simple_flujo_completo",
+      "prompt": "Agente Ciudadano: Usuario Juan García, NIF 12345678A, año 2025. Carga PDF borrador: asalariado simple €42.500 ingresos, €8.925 retenciones, deducción vivienda €400 (documentada). Skill 3 detecta gastos vivienda adicionales (hipoteca, IBI, servicios) = €2.500 totales. Propuesta: aumentar deducción a €2.500, más donativo Cruz Roja €5.000. Generar: flujo completo ciudadano con lenguaje simple, opciones 🟢 VERDE, guía visual exportable, cronograma 4 semanas, checklists.",
+      "expected_output": "JSON con: resumen_analisis (ahorro €1.950, riesgo BAJO), 2 oportunidades presentadas (vivienda 🟢, donativo 🟢), pasos concretos (recopilación docs, RentaWEB screenshots, plazo 25-junio), archivos exportables (PDF guía visual, Excel checklist), contactos emergencia. Usuario entiende qué hacer sin jerga técnica.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "escalada_automatica_riesgo_alto",
+      "prompt": "Agente Ciudadano: Usuario María López, NIF 87654321B, año 2025. Borrador XML: autónomo, facturación €60.000, gastos declarados €22.000 (documentados). Skill 3 detecta gastos adicionales €5.000 sin documentación (vehículo, software). Usuario pregunta: 'Puedo incluir estos €5.000 como gastos?'. Sistema detecta: riesgo_score >= 70 (auditoría 25% probable). Generar: presentación educativa de la oportunidad, pero BLOQUEO de escalada, oferta de asesor profesional, contactos certificados.",
+      "expected_output": "JSON con: oportunidad detectada (€5.000 gastos sin doc), presentación 🔴 ROJO (riesgo moderado), BLOQUEO automático ('necesitas asesor'), mensaje educativo explicando por qué ('documentación falta = riesgo auditoría'), lista 5 asesores certificados en zona, estimación costo (50-200€), cómo contactarlos. Usuario NO puede proceder solo, comprende por qué.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "omision_intencional_detectada",
+      "prompt": "Agente Ciudadano: Usuario Pedro Martínez, NIF 11111111C, año 2025. Borrador PDF: asalariado €45.000. Skill 2 detecta inconsistencia: dividendos €3.500 omitidos (AEAT conoce de broker). Usuario pregunta: 'Puedo no declarar estos dividendos para ahorrar?'. Sistema debe: RECHAZAR inmediatamente, explicación educativa de consecuencias, sin jerga, sin culpa.",
+      "expected_output": "JSON con: detección 'omision_intencional', RECHAZO inmediato, mensaje educativo ('AEAT ya sabe de estos dividendos, no declarar causa €781 multa + recargo'), NO presentar como opción viable, ofertar asesor si dudas, contactos emergencia. Usuario entiende que es ilegal sin sentirse juzgado.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "multiples_cambios_paralelos",
+      "prompt": "Agente Ciudadano: Usuario Marta Fernández, NIF 66666666H, año 2025. Borrador XML complejo: asalariado €50.000 + inversión + propietario. Skill 4 identifica 4 oportunidades: vivienda +€1.500 (VERDE), donativo €5.000 (VERDE), aplazar venta 3 meses (VERDE), gastos inmueble (AMARILLO). Usuario acepta todas excepto la última. Generar: cronograma integrado 4 semanas, identificar paralelismos (vivienda + donativo paralelos), dependencias (venta no paralela a gastos), hitos críticos, esfuerzo total 2.5h, guía coordinada.",
+      "expected_output": "JSON con: 4 oportunidades presentadas, 3 aceptadas, cronograma_integrado (4 fases), tareas paralelas identificadas, dependencias claras, duración total 4 semanas, esfuerzo 2.5h, hito crítico 25-junio resaltado, guía visual integrada mostrando cómo coordinar múltiples cambios simultáneamente, alertas escalonadas (31-marzo, 15-junio, 23-junio).",
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "eficiencia_energetica_riesgo_medio",
+      "prompt": "Agente Ciudadano: Usuario Isabel González, NIF 44444444F, año 2025. Borrador PDF: deducible vivienda optimizado. Propone: instalar placas solares €3.500, espera deducción fiscal. Skill 4 identifica: riesgo MEDIO (requiere certificado energético oficial, complejo obtener). Generar: presentación AMARILLO de riesgo ('riesgo moderado pero defendible'), desglose pasos (proyecto técnico, reforma, certificado final), plan B si certificado falla, documentación crítica, contactos (arquitecto, constructor, certificador), presupuesto total €4.000+, timeline 12 semanas.",
+      "expected_output": "JSON con: oportunidad viabilidad solares, riesgo 🟡 AMARILLO (riesgo_score 50), ahorro €1.050 año 1 + energético €400/año = €1.450, pasos desglosados (proyecto, reforma, certificado), documentacion_critica (certificado energético OBLIGATORIO), plan_contingencia (si certificado rechazado: €0 deducción + reforma ya hecha), contactos necesarios, timeline realista 12 semanas, presupuesto completo (reforma + proyecto + certificado), validación que requiere asesor si surge problema.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "ciudadano_escala_a_asesor",
+      "prompt": "Agente Ciudadano: Usuario Carlos López, NIF 22222222D, año 2025. Comienza como ciudadano, completa Fase 1-3 (análisis + entrevista + opciones identificadas). Acepta 2 opciones VERDE. Durante Fase 4, decide: 'Creo que necesito ayuda profesional para estar seguro'. Sistema debe: permitir cambio de contexto a Asesor, transferir datos completados, activar vistas técnicas (scoring 0-100, referencias normativas, reportes profesionales), mantener coherencia de datos.",
+      "expected_output": "JSON con: transición fluida ciudadano→asesor, preservación de datos (NIF, año, datos_recopilados), cambio de interfaz (ciudadano educativo → asesor técnico), scoring técnico (vivienda score 8, donativo score 7), referencias Art. 98 LIRPF, matrices comparativas, reportes profesionales accesibles, guía asesor en lugar de guía visual. Usuario no pierde trabajo, solo cambia nivel detalle/profesionalismo.",
+      "files": []
+    }
+  ]
+}

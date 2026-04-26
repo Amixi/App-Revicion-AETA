@@ -1,0 +1,37 @@
+{
+  "consulta": "Quiero deducir €12.000 en gastos de mi vivienda habitual (hipoteca + servicios + mantenimiento). Es una vivienda en Barcelona. ¿Puedo?",
+  "resultado_validacion": {
+    "permitido": "parcial",
+    "clasificacion": "moderado",
+    "puntuacion_riesgo": 20
+  },
+  "detalles": {
+    "razonamiento": "La deducción por vivienda habitual está permitida en España. Sin embargo, existe un límite legal máximo anual de €9.015 establecido en el Art. 168.c de la Ley IRPF 45/2022. El solicitante propone deducir €12.000, lo que supera este límite en €2.985. Por lo tanto, la deducción es permitida pero solo parcialmente: máximo €9.015 anuales. La ubicación en Barcelona (Cataluña) no afecta el límite nacional. Los componentes mencionados (hipoteca, servicios, mantenimiento) son todos deducibles si están adecuadamente documentados.",
+    "condiciones_aplicables": [
+      "Límite máximo €9.015 anuales - Art. 168.c Ley IRPF 45/2022",
+      "Deducible: intereses hipoteca (100% del monto pagado)",
+      "Deducible: servicios (agua, luz, teléfono, seguros)",
+      "Deducible: plusvalía municipal (hasta €600 anuales)",
+      "Reparaciones deducibles (no mejoras/reformas)",
+      "Documentación necesaria: hipoteca, recibos servicios, comprobantes pago",
+      "Requiere ser vivienda habitual en territorio español",
+      "Incompatible con deducción por alquiler en mismo ejercicio"
+    ],
+    "referencias_normativas": [
+      "Art. 168.c) Ley IRPF 45/2022: Deducción por vivienda habitual - límite anual €9.015",
+      "Art. 86-95 RD 304/2004: Tratamiento de gastos por intereses hipotecarios",
+      "Instrucción AEAT 2025 Modelo 100, Casilla 0100: Deducción vivienda máximo €9.015",
+      "Tabla de Deducibles y Límites IRPF 2025: Vivienda habitual €9.015 anuales"
+    ]
+  },
+  "matriz_riesgo_desglose": {
+    "inconsistencias_normativas": 1,
+    "documentacion": "incompleta",
+    "area_auditar": "baja",
+    "probable_auditar": false,
+    "puntos_riesgo": 20
+  },
+  "escalada_requerida": false,
+  "razon_escalada": null,
+  "recomendaciones": "1. Ajustar la deducción solicitada al límite máximo legal de €9.015. 2. Recopilar documentación completa: escritura de hipoteca, recibos de servicios (agua, luz, gas, teléfono), justificantes de pagos, certificado de vivienda habitual. 3. Si los gastos totales son €12.000 anuales, considerar si €3.000 corresponden a mejoras de eficiencia energética (deducción adicional hasta €4.000 por RD-ley 16/2025). 4. Verificar que no existe deducción simultánea por alquiler de otra vivienda. 5. Mantener todos los documentos justificantes durante 4 años para posible revisión AEAT."
+}

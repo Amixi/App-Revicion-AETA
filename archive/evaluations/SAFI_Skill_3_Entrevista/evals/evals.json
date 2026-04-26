@@ -1,0 +1,61 @@
+{
+  "skill_name": "SAFI_Skill_3_Entrevista_Protocolo",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "asalariado_simple_flujo_completo",
+      "prompt": "Eres el protocolo de entrevista SAFI. El usuario es Juan García, NIF 12345678A, año fiscal 2025. Skill 2 ha parseado su borrador XML y detecta: asalariado simple con un empleador, ingresos €42.500, retenciones €8.925, deducción vivienda €400. JSON entrada de Skill 2 disponible. Ahora debes conducir la entrevista: formular preguntas contextualizadas para asalariado simple, validar coherencia de datos, completar información faltante. Preguntas: 1) Confirmación empleador único, 2) Período trabajo completo, 3) Retenciones coherentes, 4) Vivienda habitual documentada. El usuario responde: 'Sí, trabajé todo el año en TechCorp, retención me parece correcta, tengo hipoteca y pago servicios €400'. Continúa entrevista formulando preguntas 5-7 (cambios, dedicaciones, validación final). Genera JSON de salida estructurado.",
+      "expected_output": "JSON normalizado con: entrada_skill2 confirmada, preguntas_formuladas ≥7, coherencia_interna ALTA, validaciones_entrevista OK, lagunas_detectadas vacío o con elementos menores, sin flags críticos, resumen 'Asalariado simple estable, documentación vivienda OK, listo para Skill 1'",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "asalariado_multiple_detectar_inconsistencia",
+      "prompt": "Protocolo de entrevista. Usuario: María López, NIF 87654321B, año 2025. Skill 2 detecta: múltiples ingresos pero períodos ambiguos. Ingresos totales €52.000 pero solo registra empleador 1 con €35.000. Pregunta inicial: 'Veo ingresos de €52.000. ¿Trabaja para un empleador o hay más?' Usuario responde: 'Sí, dos empresas. Empresa A enero-julio €35.000, Empresa B agosto-diciembre €17.000'. Continúa entrevista: validar períodos no se solapan, verificar retenciones coherentes en ambas, buscar brechas (¿desempleo?), validar documentación período. Usuario dice: 'Hubo julio libre entre cambios, sin subsidio. Empresa A retenía 19%, empresa B 21%'. Realiza validación de coherencia y detecta: ¿ingresos cuadran?, ¿retenciones en rango?, ¿brechas explicadas?",
+      "expected_output": "JSON con: tipo_contribuyente_clasificado 'asalariado_múltiple', empleadores 2 confirmados con períodos sin solapamiento, brecha laboral identificada (julio libre), retenciones validadas 19-21%, suma_ingresos €52.000 OK, coherencia MEDIA o ALTA, flags: 0-1 (máximo por período libre)",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "autonomo_gastos_sin_documentacion_flag",
+      "prompt": "Protocolo de entrevista. Usuario: Carlos Pérez, NIF 11111111C, 2025. Skill 2 detecta: autónomo, facturación €60.000. Entrevista inicial preguntas: actividad (consultoría IT), período (todo el año), colegiación (no requiere). Pregunta sobre gastos: 'Cuéntame gastos deducibles totales'. Usuario responde: 'Tengo local por €1.200, software €500, viajes €2.000, formación €800, total €4.500 gastos'. Pregunta de validación: '¿Tienes facturas de todo esto?' Usuario dice: 'Las del local sí, pero viajes los apuntaba en libreta, software descargas sin recibo, formación fue online autopagado'. Analiza: ¿qué es documentado?, ¿qué es deducible?, calcula ratio gasto/ingreso, detecta RED FLAGS.",
+      "expected_output": "JSON con: autónomo identificado, facturación €60.000, gastos documentados: local €1.200 (OK), software €500 (SIN DOC - FLAG), viajes €2.000 (SIN DOC - FLAG), formación €800 (parcial). Gasto total deducible: €2.000 (33%). Ratio gasto/ingreso: 33% (en rango OK, pero con FLAGS por falta doc). Validaciones: 2-3 FLAGS por documentación insuficiente, coherencia MEDIA, recomendación: 'Recopilar facturas de software y viajes para deducción válida'",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "inversor_dividendos_omitidos_error_critico",
+      "prompt": "Protocolo de entrevista. Usuario: Ana Martínez, NIF 22222222D, 2025. Skill 2 parseó XML donde aparecen dividendos €3.500 en Casilla0020, pero usuario en entrevista inicial dice: 'No tengo inversiones, ni acciones ni nada'. Protocolo detecta inconsistencia AEAT: 'Sistema detectó €3.500 en dividendos. ¿Tiene inversiones que no mencionó?' Usuario responde primero 'no sé, quizá algo heredado que olvidé'. Pregunta suave: '¿Tiene broker o banco con inversiones?' Usuario finalmente dice: 'Ah sí, mi abuela me dejó acciones hace años, están en Sabadell. Recibí dividendos pero no pensé que fuera importante'. Valida: ¿usuario olvidó por desconocimiento o es omisión intencional?, ¿AEAT lo comunicó?, ¿hay riesgo crítico?",
+      "expected_output": "JSON con: inversor identificado (por datos AEAT, no por usuario inicial), inconsistencia detectada 'Usuario niega, AEAT tiene dividendos €3.500', tipo_inconsistencia: 'OLVIDO por desconocimiento', dividendos €3.500 + retención €735 (21%) capturados, documentación: broker Sabadell disponible, validación: 'Coherencia baja inicialmente, pero resuelta por aclaración'. FLAG: 'Usuario no considerar dividendos como inversión = educación necesaria'. Sin error crítico porque se aclaró, pero nota para Skill 1: 'Usuario ignorancia normativa'",
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "deduccion_vivienda_excede_limite_advertencia",
+      "prompt": "Protocolo de entrevista. Usuario: David López, NIF 33333333E, 2025. Asalariado simple, ingresos €45.000. Pregunta sobre vivienda: 'Declara deducción de qué cantidad?' Usuario responde: 'Hipoteca, IBI y servicios, aproximadamente €12.000'. Protocolo alerta: '€12.000 excede límite legal de €9.015 en 2025'. Pregunta de validación: 'Déjame separar componentes: ¿hipoteca €X, IBI €Y, servicios €Z? ¿Total realmente €12.000?' Usuario revisa: 'Hipoteca €8.000, IBI €1.200, servicios €600 = €9.800. Tenía mal la suma'. Protocolo valida: ¿€9.800 aún está cerca del límite?, ¿tiene documentación?, ¿entiende que se ajustará al límite?",
+      "expected_output": "JSON con: deduccion_vivienda solicitada €9.800 (inicialmente €12.000), límite_legal €9.015, diferencia €785 (necesita reducción), documentacion_completa true (hipoteca+IBI+servicios), advertencia: 'Deducción será ajustada a €9.015 por Skill 1', usuario_informado true, coherencia MEDIA (sobrestimación inicial), validación: usuario entiende que Skill 1 la limitará",
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "cambios_significativos_durante_ano",
+      "prompt": "Protocolo de entrevista. Usuario: Isabel González, NIF 44444444F, 2025. Asalariado, ingresos €38.000. Pregunta fase 3 (cambios significativos): '¿Experimentaste cambios durante 2025? Cambio empleo, desempleo, incapacidad, excedencia, vivienda, matrimonio, otros.' Usuario responde: 'Sí, cambié de casa en junio y me casé en octubre'. Protocolo profundiza: 'Casa anterior: ¿venta con ganancia?, ¿nueva hipoteca? Matrimonio: ¿cambia retenciones?, ¿repercusión fiscal?' Usuario: 'Vendí casa anterior con ganancia €25.000, nueva casa compré hipoteca. Matrimonio sin cambio en retenciones aún'. Protocolo detecta: ganancias patrimoniales €25.000, cambio vivienda habitual.",
+      "expected_output": "JSON con: cambios_significativos true, lista: [cambio_vivienda, matrimonio, ganancia_patrimonial], ganancias_patrimoniales €25.000 (requiere documentación notario), vivienda_anterior vendida (puede generar ganancias), vivienda_nueva comprada (nueva hipoteca = futura deducción 2026), matrimonio sin efectos retención 2025. Lagunas: documentación venta anterior (escritura notarial), fecha exacta compra nueva. FLAGS: ganancia patrimonial €25.000 debe estar documentada con notario",
+      "files": []
+    },
+    {
+      "id": 7,
+      "eval_name": "propietario_inmobiliario_gastos_coherencia",
+      "prompt": "Protocolo de entrevista. Usuario: Roberto Sánchez, NIF 55555555G, 2025. Detectado como propietario inmobiliario. Pregunta: 'Alquila inmuebles? ¿Cuántos, ubicación, renta anual?' Usuario: 'Tengo piso en Valencia alquilado, €800/mes = €9.600 anual'. Pregunta gastos: 'Gastos del inmueble (IBI, servicios, etc.)?' Usuario: 'IBI €400, comunidad €300, servicios €250, reparación tejado €4.000 = €4.950 total'. Protocolo calcula: Base = €9.600 - €4.950 = €4.650. Valida: ¿ratio gastos/renta = 51% OK?, ¿reparación €4.000 documentada?, ¿es mantenimiento normal o extraordinario?",
+      "expected_output": "JSON con: propietario_inmobiliario true, inmueble Valencia, renta_anual €9.600, gastos_totales €4.950 (IBI €400, comunidad €300, servicios €250, reparación €4.000), base_imponible €4.650, ratio_gastos_renta 51% (alto pero justificable por reparación), FLAG: 'Reparación €4.000 debe estar documentada y ser válida como gasto (no capitalizable)', documentación_requiere: facturas servicios + presupuesto/factura reparación",
+      "files": []
+    },
+    {
+      "id": 8,
+      "eval_name": "multiples_modulos_complejo_flujo_entrevista",
+      "prompt": "Protocolo de entrevista. Usuario: Marta Fernández, NIF 66666666H, 2025. Skill 2 detecta: combinado complejo. Ingresos trabajo €50.000, dividendos €2.000, ganancias patrimoniales €8.000 (venta acciones), vivienda deducción €1.500, donativo €500. Entrevista: usuario es combinada (asalariado+inversor). Protocolo debe: 1) Validar asalariado simple (empleador único, retenciones 20%), 2) Validar inversiones (broker documentado, período tenencia acciones >1 año), 3) Validar vivienda (hipoteca+servicios), 4) Validar donativo (entidad calificada, recibo). Usuario responde todas las preguntas correctamente, tiene documentación completa, sin inconsistencias. Protocolo debe evaluar: coherencia global, documentación completa, listas de flags, resumen para Skill 1.",
+      "expected_output": "JSON completo con: tipo_combinado true, módulos: trabajo + capital_mobiliario + ganancias_patrimoniales + deducciones. Coherencia_interna ALTA (9+ validaciones OK). Documentacion COMPLETA (talón paga, extracto broker, escritura+servicios vivienda, recibo donativo). Validaciones: retenciones 19-21% OK, ganancias largo plazo clasificadas correctamente, donativo €500 dentro límites, deducción vivienda €1.500 bajo límite €9.015. Lagunas_detectadas: VACÍO (ninguna). Flags: VACÍO (ninguno). Resumen: 'Declaración compleja pero correctamente documentada. Todos los módulos coherentes. Listo para Skill 1 sin restricciones'",
+      "files": []
+    }
+  ]
+}

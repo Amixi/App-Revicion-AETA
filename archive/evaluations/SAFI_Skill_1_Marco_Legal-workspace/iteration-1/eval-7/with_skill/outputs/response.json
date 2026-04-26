@@ -1,0 +1,40 @@
+{
+  "consulta": "Soy autónomo. Tengo un vehículo que uso para trabajo y uso personal. Gasté €2.000 en combustible este año pero no tengo registro específico de qué porcentaje fue profesional vs personal. ¿Puedo deducir los €2.000?",
+  "resultado_validacion": {
+    "permitido": false,
+    "clasificacion": "riesgoso",
+    "puntuacion_riesgo": 45
+  },
+  "detalles": {
+    "razonamiento": "El gasto de combustible es un gasto mixto (personal y profesional) para un autónomo. Según el RD 304/2004 Art. 26, solo es deducible la parte que corresponde al uso profesional, pero REQUIERE documentación que justifique la proporción exacta. El contribuyente tiene facturas del combustible (documentación parcial) pero no tiene registro específico de qué porcentaje fue uso profesional vs personal. Sin esta justificación de proporción, la deducción de los €2.000 completos NO es permitida. AEAT puede rechazar la deducción total o parcial si audita. Para que fuera deducible, necesitaría mantener un registro detallado (diario de viajes, kilómetros profesionales, etc.) que demostrara la proporción profesional.",
+    "condiciones_aplicables": [
+      "Solo deducible la parte proporcional profesional del combustible",
+      "Requiere justificación documentada de la proporción (registros, diario de viajes, etc.)",
+      "Facturas de combustible solas no son suficientes sin evidencia del uso profesional",
+      "AEAT puede cuestionar esta deducción en auditoría sin documentación de proporción clara"
+    ],
+    "referencias_normativas": [
+      "Art. 26 RD 304/2004: Límites de deducción - Gastos mixtos solo deducible parte profesional con justificación",
+      "Art. 25 RD 304/2004: Gastos deducibles - Criterio de causalidad y necesidad",
+      "Art. 146-160 Ley IRPF 45/2022: Rendimientos de actividades económicas - Gastos deducibles",
+      "Matriz de Riesgo Fiscal - Categoría: Gasto mixto sin proporción clara (40-50 puntos)"
+    ]
+  },
+  "matriz_riesgo_desglose": {
+    "documentacion": "incompleta",
+    "documentacion_puntos": 15,
+    "area_auditar": "media",
+    "area_auditar_puntos": 5,
+    "magnitud_cambio": "bajo",
+    "magnitud_cambio_puntos": 5,
+    "inconsistencias_normativas": 15,
+    "antecedentes_sanciones_puntos": 0,
+    "area_auditar": "media",
+    "probable_auditar": true,
+    "puntos_riesgo": 40,
+    "desglose_calculo": "Base 5 (gasto profesional) + 15 (documentación insuficiente - sin proporción justificada) + 5 (magnitud ~10% si es renta típica) + 5 (área auditoría gastos profesionales) + 15 (inconsistencia sin clara proporción profesional) = 45 puntos"
+  },
+  "escalada_requerida": false,
+  "razon_escalada": null,
+  "recomendaciones": "Para hacer esta deducción de manera segura en futuras declaraciones: (1) Mantener un registro detallado del uso del vehículo (diario de viajes con fechas, origen, destino, kilometraje), (2) Calcular la proporción profesional vs personal (ej: 70% profesional, 30% personal), (3) Documentar esta proporción por escrito, (4) Deducir solo la parte proporcional (ej: €1.400 si es 70% de €2.000). Para el año actual, puede intentar deducir una porción justificable si puede documentar aproximadamente qué % fue profesional, pero deducir los €2.000 completos SIN justificación tiene riesgo alto de rechazo (40-50 puntos riesgo)."
+}

@@ -1,0 +1,75 @@
+{
+  "entrada": {
+    "formato": "xml",
+    "año_fiscal": 2025,
+    "nif": "87654321B",
+    "timestamp_procesamiento": "2026-04-12T22:40:00Z"
+  },
+  "datos_extraidos": {
+    "declarante": {
+      "nif": "87654321B",
+      "nombre": "Jane",
+      "apellidos": "Smith",
+      "domicilio": "España"
+    },
+    "base_imponible_general": {
+      "rendimientos_trabajo": 8000.00,
+      "rendimientos_capital": 0.00,
+      "ganancias_patrimoniales": 0.00,
+      "perdidas_patrimoniales": 0.00,
+      "total_base_general": 8000.00
+    },
+    "base_imponible_ahorro": {
+      "dividendos": 0.00,
+      "intereses": 0.00,
+      "ganancias_largo_plazo": 0.00,
+      "ganancias_corto_plazo": 0.00,
+      "total_base_ahorro": 0.00
+    },
+    "retenciones_practicadas": {
+      "trabajo": 10000.00,
+      "capital": 0.00,
+      "total_retenciones": 10000.00
+    },
+    "deducciones": {
+      "vivienda_habitual": 0.00,
+      "donativo": 0.00,
+      "eficiencia_energetica": 0.00,
+      "otras": 0.00,
+      "total_deducciones": 0.00
+    },
+    "resultado_final": {
+      "cuota_liquida": 0.00,
+      "retenciones": 10000.00,
+      "diferencia": -10000.00,
+      "tipo_resultado": "INDETERMINADO"
+    }
+  },
+  "validaciones": {
+    "coherencia_interna": {
+      "suma_base_general_ok": true,
+      "suma_base_ahorro_ok": true,
+      "retenciones_en_rango": false,
+      "anomalias": [
+        "Retención (€10.000) superior a ingresos (€8.000)"
+      ]
+    },
+    "comparacion_aeat": {
+      "ingresos_trabajo_coinciden": null,
+      "retenciones_diferencia_porcentaje": null,
+      "alertas": []
+    }
+  },
+  "errores_criticos": {
+    "detectados": true,
+    "lista": [
+      "Retención (€10.000) > Ingresos (€8.000)"
+    ]
+  },
+  "advertencias": {
+    "detectadas": false,
+    "lista": []
+  },
+  "escalada_requerida": true,
+  "recomendaciones": "CRÍTICO: Retención practicada (€10.000) superior a ingresos declarados (€8.000). Esta anomalía requiere validación inmediata con el empleador y AEAT. Posibles causas: modelo 111 mal reportado, múltiples empleadores con retenciones no sumadas correctamente, o errores administrativos AEAT. ACCIÓN: Escalada obligatoria a asesor. BLOQUEAR procesamiento en Skill 1 hasta resolución."
+}

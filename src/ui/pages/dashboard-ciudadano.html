@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFI — Mi Declaración</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    /* ── TOKENS ── */
+    :root {
+      --teal-50:  #f0fdfc;
+      --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-400: #2dd4bf;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+
+      --bg:           #f8fafb;
+      --surface:      #ffffff;
+      --surface-2:    #f3f6f7;
+      --border:       #e8edf0;
+      --border-light: #f0f4f5;
+
+      --txt-1: #111827;
+      --txt-2: #6b7280;
+      --txt-3: #9ca3af;
+
+      --accent:    var(--teal-500);
+      --accent-bg: var(--teal-50);
+      --accent-mid: var(--teal-100);
+
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red:   #ef4444;
+
+      --sidebar-w: 220px;
+      --radius:    12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg:          #0d1117;
+      --surface:     #161b22;
+      --surface-2:   #1c2128;
+      --border:      #30363d;
+      --border-light:#21262d;
+      --txt-1: #e6edf3;
+      --txt-2: #8b949e;
+      --txt-3: #484f58;
+      --accent-bg:  rgba(20,184,166,.10);
+      --accent-mid: rgba(20,184,166,.18);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--txt-1);
+      display: flex;
+      min-height: 100vh;
+      transition: background .25s, color .25s;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      padding: 24px 20px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .logo-dot {
+      width: 28px; height: 28px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: grid; place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .logo-name { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.02em; }
+    .logo-tag  { font-size: 10px; color: var(--accent); font-weight: 500; letter-spacing: .03em; }
+
+    nav {
+      flex: 1;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .nav-label {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--txt-3);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      padding: 14px 8px 6px;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--txt-2);
+      font-size: 13.5px;
+      font-weight: 400;
+      text-decoration: none;
+      transition: all .15s;
+      cursor: pointer;
+    }
+    .nav-link:hover { background: var(--surface-2); color: var(--txt-1); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 500; }
+    .nav-icon { width: 16px; height: 16px; flex-shrink: 0; opacity: .7; }
+    .nav-link.active .nav-icon { opacity: 1; }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+    .user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .user-row:hover { background: var(--surface-2); }
+    .avatar {
+      width: 30px; height: 30px;
+      background: var(--accent-mid);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .user-name { font-size: 13px; font-weight: 500; color: var(--txt-1); }
+    .user-sub  { font-size: 11px; color: var(--txt-3); margin-top: 1px; }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-y: auto;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: sticky; top: 0; z-index: 5;
+      height: 58px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+    }
+    .topbar-title { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.01em; }
+    .topbar-sub   { font-size: 12px; color: var(--txt-3); margin-top: 1px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+    .toggle-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 10px 5px 7px;
+      cursor: pointer;
+      transition: border-color .2s;
+      user-select: none;
+    }
+    .toggle-pill:hover { border-color: var(--accent); }
+    .pill-track {
+      width: 28px; height: 16px;
+      background: var(--border);
+      border-radius: 8px;
+      position: relative;
+      transition: background .25s;
+    }
+    [data-theme="dark"] .pill-track { background: var(--accent); }
+    .pill-thumb {
+      width: 12px; height: 12px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px; left: 2px;
+      transition: transform .25s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 1px 3px rgba(0,0,0,.15);
+    }
+    [data-theme="dark"] .pill-thumb { transform: translateX(12px); }
+    .pill-label { font-size: 12px; color: var(--txt-2); font-weight: 500; }
+
+    /* ── CONTENT ── */
+    .content {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 1100px;
+    }
+
+    /* ── HERO SCORING ── */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--txt-3);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--txt-1);
+      letter-spacing: -.02em;
+      margin-bottom: 6px;
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: var(--txt-2);
+      line-height: 1.6;
+      max-width: 420px;
+      margin-bottom: 20px;
+    }
+    .hero-actions { display: flex; gap: 10px; align-items: center; }
+
+    .btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+    .btn-accent  { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--teal-600); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--txt-2); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+    .btn-sm { padding: 7px 14px; font-size: 12.5px; }
+
+    /* Score ring */
+    .score-ring {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .ring-wrap { position: relative; width: 100px; height: 100px; }
+    .ring-svg { transform: rotate(-90deg); }
+    .ring-bg   { fill: none; stroke: var(--border); stroke-width: 7; }
+    .ring-fill { fill: none; stroke: var(--green); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 283; stroke-dashoffset: 249; transition: stroke-dashoffset .8s ease; }
+    .ring-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      text-align: center;
+    }
+    .ring-val { font-size: 22px; font-weight: 600; color: var(--txt-1); line-height: 1; }
+    .ring-max { font-size: 10px; color: var(--txt-3); margin-top: 1px; }
+    .score-band {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: #ecfdf5;
+      color: #059669;
+    }
+    [data-theme="dark"] .score-band { background: rgba(5,150,105,.15); color: #34d399; }
+
+    /* ── GRID ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 18px 22px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-title { font-size: 14px; font-weight: 600; color: var(--txt-1); }
+    .card-sub   { font-size: 12px; color: var(--txt-3); margin-top: 2px; }
+    .card-body  { padding: 0 22px 20px; }
+
+    /* ── OPORTUNIDADES ── */
+    .opp-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border-light);
+      transition: background .12s;
+    }
+    .opp-item:first-child { border-top: none; }
+    .opp-icon {
+      width: 36px; height: 36px;
+      background: var(--accent-bg);
+      border-radius: 10px;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .opp-info { flex: 1; min-width: 0; }
+    .opp-name  { font-size: 13.5px; font-weight: 500; color: var(--txt-1); }
+    .opp-desc  { font-size: 12px; color: var(--txt-3); margin-top: 2px; }
+    .opp-right { text-align: right; flex-shrink: 0; }
+    .opp-saving { font-size: 15px; font-weight: 600; color: var(--green); }
+    .opp-saving-lbl { font-size: 11px; color: var(--txt-3); margin-top: 1px; }
+
+    .difficulty {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+    .diff-easy   { background: #ecfdf5; color: #059669; }
+    .diff-medium { background: #fffbeb; color: #d97706; }
+    [data-theme="dark"] .diff-easy   { background: rgba(5,150,105,.12); color:#34d399; }
+    [data-theme="dark"] .diff-medium { background: rgba(217,119,6,.12);  color:#fbbf24; }
+
+    /* ── PASOS ── */
+    .step-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border-light);
+    }
+    .step-item:first-child { border-top: none; }
+    .step-num {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-num.done {
+      background: var(--green);
+      color: #fff;
+    }
+    .step-title { font-size: 13.5px; font-weight: 500; color: var(--txt-1); }
+    .step-desc  { font-size: 12px; color: var(--txt-3); margin-top: 3px; line-height: 1.5; }
+    .step-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-top: 5px;
+    }
+    .tag-done    { background: #ecfdf5; color: #059669; }
+    .tag-pending { background: var(--accent-bg); color: var(--accent); }
+    [data-theme="dark"] .tag-done { background: rgba(5,150,105,.12); color:#34d399; }
+
+    /* ── RIGHT PANEL ── */
+    .right-col { display: flex; flex-direction: column; gap: 14px; }
+
+    /* Upload card */
+    .upload-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .upload-card h3 { font-size: 14px; font-weight: 600; color: var(--txt-1); margin-bottom: 4px; }
+    .upload-card p  { font-size: 12px; color: var(--txt-3); line-height: 1.55; margin-bottom: 16px; }
+    .upload-zone {
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      margin-bottom: 12px;
+    }
+    .upload-zone:hover { border-color: var(--accent); background: var(--accent-bg); }
+    .upload-icon { font-size: 22px; margin-bottom: 6px; opacity: .5; }
+    .upload-text { font-size: 12px; color: var(--txt-3); }
+    .upload-text span { color: var(--accent); font-weight: 500; }
+
+    /* Info card */
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 0;
+      border-top: 1px solid var(--border-light);
+      font-size: 12.5px;
+    }
+    .info-row:first-child { border-top: none; }
+    .info-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+    .info-text { color: var(--txt-2); line-height: 1.5; }
+    .info-text b { color: var(--txt-1); font-weight: 500; }
+
+    /* Deadline card */
+    .deadline-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-top: 1px solid var(--border-light);
+    }
+    .deadline-item:first-child { border-top: none; }
+    .dl-left  { display: flex; align-items: center; gap: 9px; }
+    .dl-dot   { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dl-dot.green { background: var(--green); }
+    .dl-dot.amber { background: var(--amber); }
+    .dl-name  { font-size: 13px; color: var(--txt-1); font-weight: 500; }
+    .dl-desc  { font-size: 11px; color: var(--txt-3); margin-top: 1px; }
+    .dl-days  { font-size: 12px; font-weight: 600; color: var(--txt-2); }
+    .dl-days.soon { color: var(--amber); }
+
+    /* Ahorro total */
+    .savings-banner {
+      background: var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .savings-banner-left h3 { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.8); margin-bottom: 4px; }
+    .savings-banner-left .amount { font-size: 28px; font-weight: 600; color: #fff; letter-spacing: -.03em; }
+    .savings-banner-right { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+    .savings-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.25);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .15s;
+      white-space: nowrap;
+    }
+    .savings-btn:hover { background: rgba(255,255,255,.28); }
+    .savings-badge {
+      font-size: 11px;
+      color: rgba(255,255,255,.7);
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  </style>
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-dot">🎯</div>
+    <div>
+      <div class="logo-name">SAFI</div>
+      <div class="logo-tag">Mi declaración</div>
+    </div>
+  </div>
+
+  <nav>
+    <span class="nav-label">Principal</span>
+    <a class="nav-link active" href="/dashboard-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Inicio
+    </a>
+    <a class="nav-link" href="/analisis-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+      Mi análisis
+    </a>
+    <a class="nav-link" href="/resultados-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Oportunidades
+    </a>
+    <a class="nav-link" href="/analisis-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+      Documentos
+    </a>
+
+    <span class="nav-label">Ayuda</span>
+    <a class="nav-link" href="/resultados-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Guía fiscal
+    </a>
+    <a class="nav-link" onclick="alert('Función próximamente disponible')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Contactar asesor
+    </a>
+
+    <span class="nav-label">Cuenta</span>
+    <a class="nav-link" onclick="logout()">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Salir
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="avatar" id="sidebarAvatar">UC</div>
+      <div>
+        <div class="user-name" id="sidebarName">Usuario Ciudadano</div>
+        <div class="user-sub">IRPF 2025</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div>
+      <div class="topbar-title" id="topbarGreeting">Hola, bienvenido 👋</div>
+      <div class="topbar-sub">Declaración IRPF 2025 · Plazo: 30 de junio</div>
+    </div>
+    <div class="topbar-right">
+      <div class="toggle-pill" onclick="toggleTheme()">
+        <div class="pill-track"><div class="pill-thumb"></div></div>
+        <span class="pill-label" id="themeLabel">Claro</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Hero: scoring + CTA -->
+    <div class="hero">
+      <div>
+        <div class="hero-label">Estado de tu declaración</div>
+        <div class="hero-title">Tu situación fiscal es buena</div>
+        <div class="hero-sub">Hemos detectado <strong>3 oportunidades de ahorro</strong> en tu borrador. Sin riesgos relevantes. Puedes presentarla con confianza.</div>
+        <div class="hero-actions">
+          <button class="btn btn-accent" onclick="window.location.href='/analisis-ciudadano'">Ver mi análisis completo</button>
+          <button class="btn btn-outline" onclick="alert('Próximamente: exportar PDF')">Descargar informe PDF</button>
+        </div>
+      </div>
+      <div class="score-ring">
+        <div class="ring-wrap">
+          <svg class="ring-svg" width="100" height="100" viewBox="0 0 100 100">
+            <circle class="ring-bg"   cx="50" cy="50" r="45"/>
+            <circle class="ring-fill" cx="50" cy="50" r="45"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-val">12</div>
+            <div class="ring-max">/ 100</div>
+          </div>
+        </div>
+        <div class="score-band">● Riesgo bajo</div>
+      </div>
+    </div>
+
+    <!-- Banner ahorro total -->
+    <div class="savings-banner">
+      <div class="savings-banner-left">
+        <h3>Ahorro potencial detectado</h3>
+        <div class="amount">€1.350</div>
+      </div>
+      <div class="savings-banner-right">
+        <button class="savings-btn" onclick="window.location.href='/analisis-ciudadano'">Aplicar deducciones →</button>
+        <span class="savings-badge">3 oportunidades disponibles</span>
+      </div>
+    </div>
+
+    <!-- Grid principal -->
+    <div class="grid-2">
+
+      <!-- Oportunidades -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Oportunidades de ahorro</div>
+            <div class="card-sub">Deducciones detectadas en tu borrador</div>
+          </div>
+        </div>
+        <div class="card-body" style="padding-top:0">
+          <div class="opp-item">
+            <div class="opp-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div class="opp-info">
+              <div class="opp-name">Deducción por vivienda habitual</div>
+              <div class="opp-desc">Hipoteca anterior a 2013 — Art. 68.1 LIRPF</div>
+              <div class="difficulty diff-easy">Fácil de aplicar</div>
+            </div>
+            <div class="opp-right">
+              <div class="opp-saving">€1.125</div>
+              <div class="opp-saving-lbl">ahorro estimado</div>
+            </div>
+          </div>
+          <div class="opp-item">
+            <div class="opp-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div class="opp-info">
+              <div class="opp-name">Donativo a ONG reconocida</div>
+              <div class="opp-desc">Deducción 80% primeros €150 — Ley 49/2002</div>
+              <div class="difficulty diff-easy">Fácil de aplicar</div>
+            </div>
+            <div class="opp-right">
+              <div class="opp-saving">€120</div>
+              <div class="opp-saving-lbl">ahorro estimado</div>
+            </div>
+          </div>
+          <div class="opp-item">
+            <div class="opp-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div class="opp-info">
+              <div class="opp-name">Plan de pensiones</div>
+              <div class="opp-desc">Aportación anual deducible — Art. 51 LIRPF</div>
+              <div class="difficulty diff-medium">Requiere aportación</div>
+            </div>
+            <div class="opp-right">
+              <div class="opp-saving">€105</div>
+              <div class="opp-saving-lbl">ahorro estimado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="right-col">
+
+        <!-- Upload -->
+        <div class="upload-card">
+          <h3>Actualizar borrador</h3>
+          <p>Sube tu PDF de RentaWEB para obtener un análisis actualizado.</p>
+          <div class="upload-zone" onclick="alert('Próximamente: carga de documentos')">
+            <div class="upload-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--txt-3); margin: 0 auto; display:block"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="upload-text" style="margin-top:8px">Arrastra tu PDF o <span>selecciona archivo</span></div>
+          </div>
+          <button class="btn btn-accent" style="width:100%; justify-content:center" onclick="window.location.href='/analisis-ciudadano'">Analizar nuevo borrador</button>
+        </div>
+
+        <!-- Datos clave -->
+        <div class="card">
+          <div class="card-head"><div class="card-title">Tu declaración</div></div>
+          <div class="card-body" style="padding-top:0">
+            <div class="info-row">
+              <span class="info-icon">📋</span>
+              <div class="info-text"><b>Resultado:</b> A devolver — <span style="color:var(--green); font-weight:600">€342</span></div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">💼</span>
+              <div class="info-text"><b>Rendimientos:</b> Trabajo (asalariado)</div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">🏠</span>
+              <div class="info-text"><b>Vivienda:</b> Hipoteca pre-2013 detectada</div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">📊</span>
+              <div class="info-text"><b>Base imponible:</b> Tramo 24%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deadlines -->
+        <div class="card">
+          <div class="card-head"><div class="card-title">Plazos importantes</div></div>
+          <div class="card-body" style="padding-top:0">
+            <div class="deadline-item">
+              <div class="dl-left">
+                <div class="dl-dot green"></div>
+                <div>
+                  <div class="dl-name">Presentación IRPF</div>
+                  <div class="dl-desc">Plazo ordinario</div>
+                </div>
+              </div>
+              <div class="dl-days">30 jun · 41 días</div>
+            </div>
+            <div class="deadline-item">
+              <div class="dl-left">
+                <div class="dl-dot amber"></div>
+                <div>
+                  <div class="dl-name">Domiciliación bancaria</div>
+                  <div class="dl-desc">Si el resultado es a pagar</div>
+                </div>
+              </div>
+              <div class="dl-days soon">26 jun · 37 días</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- grid-2 -->
+
+    <!-- Pasos a seguir -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Guía paso a paso</div>
+          <div class="card-sub">Lo que tienes que hacer para optimizar tu declaración</div>
+        </div>
+        <span style="font-size:12px; color:var(--txt-3)">1 de 4 completados</span>
+      </div>
+      <div class="card-body" style="padding-top:0; display:grid; grid-template-columns:1fr 1fr; gap: 0 32px;">
+        <div class="step-item">
+          <div class="step-num done">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <div class="step-title">Análisis completado</div>
+            <div class="step-desc">Tu borrador ha sido analizado y el riesgo calculado.</div>
+            <span class="step-tag tag-done">Completado</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Aplicar deducción vivienda</div>
+            <div class="step-desc">Accede a la casilla 547 de RentaWEB e introduce el importe de tu hipoteca.</div>
+            <span class="step-tag tag-pending">Pendiente</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Añadir donativo ONG</div>
+            <div class="step-desc">Localiza el certificado de tu donación y añádelo en la casilla 627.</div>
+            <span class="step-tag tag-pending">Pendiente</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div>
+            <div class="step-title">Presentar declaración</div>
+            <div class="step-desc">Con las deducciones aplicadas, presenta antes del 30 de junio.</div>
+            <span class="step-tag tag-pending">Pendiente</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- content -->
+</main>
+
+<script>
+  // Auth guard + datos de usuario
+  (function() {
+    const user = JSON.parse(localStorage.getItem('safi_user') || 'null');
+    if (!user || user.type !== 'ciudadano') { window.location.href = '/'; return; }
+    const initials = user.name.split(' ').slice(0,2).map(w => w[0]).join('').toUpperCase();
+    document.getElementById('sidebarAvatar').textContent = initials;
+    document.getElementById('sidebarName').textContent = user.name;
+    const hour = new Date().getHours();
+    const greeting = hour < 14 ? 'Buenos días' : hour < 21 ? 'Buenas tardes' : 'Buenas noches';
+    document.getElementById('topbarGreeting').textContent = greeting + ', ' + user.name.split(' ')[0] + ' 👋';
+  })();
+
+  function toggleTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('themeLabel').textContent = isDark ? 'Claro' : 'Oscuro';
+    localStorage.setItem('safi_theme', isDark ? 'light' : 'dark');
+  }
+
+  const saved = localStorage.getItem('safi_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('themeLabel').textContent = saved === 'dark' ? 'Oscuro' : 'Claro';
+
+  function logout() {
+    localStorage.clear();
+    window.location.href = '/';
+  }
+</script>
+</body>
+</html>

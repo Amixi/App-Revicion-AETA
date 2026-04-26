@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFI — Análisis Asesor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      --red-50: #fef2f2;
+      --red-500: #ef4444;
+      --amber-50: #fffbeb;
+      --amber-500: #f59e0b;
+      --green-50: #f0fdf4;
+      --green-500: #22c55e;
+
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --txt-1: #0f172a;
+      --txt-2: #475569;
+      --txt-3: #94a3b8;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+      --shadow: 0 4px 16px rgba(0,0,0,.08);
+      --radius: 10px;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --border: #334155;
+      --border-strong: #475569;
+      --txt-1: #f1f5f9;
+      --txt-2: #94a3b8;
+      --txt-3: #475569;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.3);
+      --shadow: 0 4px 16px rgba(0,0,0,.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--txt-1);
+      min-height: 100vh;
+      display: flex;
+      transition: background .25s, color .25s;
+    }
+
+    /* ── Sidebar ─────────────────────────────────── */
+    .sidebar {
+      width: 220px;
+      min-height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 10;
+    }
+    .logo {
+      padding: 24px 20px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo-dot {
+      width: 28px; height: 28px;
+      background: var(--teal-500);
+      border-radius: 8px;
+      display: grid; place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .logo-name { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.02em; }
+    .logo-tag  { font-size: 10px; color: var(--teal-500); font-weight: 500; letter-spacing: .03em; }
+
+    nav { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 1px; }
+    .nav-section { font-size: 10px; font-weight: 500; color: var(--txt-3); letter-spacing: .07em; text-transform: uppercase; padding: 14px 8px 6px; }
+    .nav-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: 8px;
+      color: var(--txt-2); font-size: 13.5px; font-weight: 400;
+      text-decoration: none; cursor: pointer;
+      transition: all .15s; border: none; background: none;
+      width: 100%; text-align: left;
+    }
+    .nav-link:hover { background: var(--surface-2); color: var(--txt-1); }
+    .nav-link.active { background: rgba(20,184,166,.10); color: var(--teal-600); font-weight: 500; }
+    [data-theme="dark"] .nav-link.active { background: rgba(20,184,166,.15); color: var(--teal-500); }
+    .nav-link svg { flex-shrink: 0; opacity: .7; }
+    .nav-link.active svg { opacity: 1; }
+    .nav-count { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--txt-3); }
+    .nav-link.active .nav-count { color: var(--teal-500); }
+
+    .sidebar-footer { padding: 16px; border-top: 1px solid var(--border); }
+    .user-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; cursor: pointer; transition: background .15s; }
+    .user-row:hover { background: var(--surface-2); }
+    .avatar { width: 30px; height: 30px; background: rgba(20,184,166,.18); border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--teal-600); flex-shrink: 0; }
+    .user-name { font-size: 13px; font-weight: 500; color: var(--txt-1); }
+    .user-cert { font-size: 11px; color: var(--txt-3); margin-top: 1px; }
+
+    /* ── Main ────────────────────────────────────── */
+    .main {
+      margin-left: 220px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 100vh;
+    }
+
+    /* ── Topbar ──────────────────────────────────── */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--txt-2);
+    }
+    .breadcrumb a { color: var(--txt-3); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--teal-600); }
+    .breadcrumb-sep { color: var(--txt-3); }
+    .breadcrumb-current { color: var(--txt-1); font-weight: 500; }
+
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .theme-toggle {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--txt-2);
+      transition: .2s;
+    }
+    .theme-toggle:hover { border-color: var(--teal-500); color: var(--teal-600); }
+
+    /* ── Content ─────────────────────────────────── */
+    .content {
+      flex: 1;
+      padding: 28px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ── Section card ────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-icon {
+      width: 36px; height: 36px;
+      background: var(--teal-50);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    [data-theme="dark"] .card-icon { background: rgba(20,184,166,.12); }
+    .card-icon svg { stroke: var(--teal-600); }
+    .card-title { font-size: 15px; font-weight: 600; color: var(--txt-1); }
+    .card-desc { font-size: 12px; color: var(--txt-3); margin-top: 1px; }
+    .card-body { padding: 20px 24px; }
+
+    /* ── Form styles ─────────────────────────────── */
+    .form-stack { display: flex; flex-direction: column; gap: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--txt-2);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .label-hint { font-size: 11px; font-weight: 400; color: var(--txt-3); text-transform: none; letter-spacing: 0; }
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--txt-1);
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--teal-500);
+      box-shadow: 0 0 0 3px rgba(20,184,166,.12);
+    }
+    select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
+    textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+    /* Input addon (prefix €) */
+    .input-addon {
+      display: flex;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .input-addon:focus-within {
+      border-color: var(--teal-500);
+      box-shadow: 0 0 0 3px rgba(20,184,166,.12);
+    }
+    .addon-prefix {
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-right: 1.5px solid var(--border);
+      font-size: 13px;
+      color: var(--txt-3);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    }
+    .input-addon input {
+      border: none;
+      border-radius: 0;
+      flex: 1;
+      box-shadow: none;
+    }
+    .input-addon input:focus { box-shadow: none; }
+
+    /* Checkbox group */
+    .checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      font-size: 13.5px;
+      color: var(--txt-1);
+    }
+    .checkbox-item:hover { border-color: var(--teal-500); background: var(--teal-50); }
+    [data-theme="dark"] .checkbox-item:hover { background: rgba(20,184,166,.08); }
+    .checkbox-item.selected { border-color: var(--teal-500); background: var(--teal-50); }
+    [data-theme="dark"] .checkbox-item.selected { background: rgba(20,184,166,.12); }
+    .checkbox-item input[type="checkbox"] { display: none; }
+    .checkbox-indicator {
+      width: 17px; height: 17px;
+      border: 2px solid var(--border-strong);
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: .2s;
+    }
+    .checkbox-item.selected .checkbox-indicator {
+      background: var(--teal-500);
+      border-color: var(--teal-500);
+    }
+    .checkbox-item.selected .checkbox-indicator::after {
+      content: '';
+      width: 9px; height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translateY(-1px);
+    }
+
+    /* Tags multiselect */
+    .tags-input {
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 44px;
+      cursor: text;
+      transition: border-color .2s;
+    }
+    .tags-input:focus-within { border-color: var(--teal-500); box-shadow: 0 0 0 3px rgba(20,184,166,.12); }
+    .tag {
+      display: flex; align-items: center; gap: 5px;
+      background: var(--teal-100);
+      color: var(--teal-700);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .tag { background: rgba(20,184,166,.2); color: var(--teal-500); }
+    .tag-remove { font-size: 14px; line-height: 1; opacity: .7; }
+    .tag-remove:hover { opacity: 1; }
+    .tag-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag-option {
+      padding: 5px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--txt-2);
+      cursor: pointer;
+      transition: .15s;
+    }
+    .tag-option:hover { border-color: var(--teal-500); color: var(--teal-600); }
+    .tag-option.active { border-color: var(--teal-500); background: var(--teal-50); color: var(--teal-600); }
+    [data-theme="dark"] .tag-option.active { background: rgba(20,184,166,.12); }
+
+    /* ── Upload zone ─────────────────────────────── */
+    .upload-zone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      background: var(--surface-2);
+    }
+    .upload-zone:hover, .upload-zone.drag-over {
+      border-color: var(--teal-500);
+      background: var(--teal-50);
+    }
+    [data-theme="dark"] .upload-zone:hover, [data-theme="dark"] .upload-zone.drag-over {
+      background: rgba(20,184,166,.08);
+    }
+    .upload-icon {
+      width: 48px; height: 48px;
+      background: var(--surface);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .upload-icon svg { stroke: var(--teal-600); }
+    .upload-title { font-size: 14px; font-weight: 600; color: var(--txt-1); margin-bottom: 4px; }
+    .upload-sub { font-size: 12px; color: var(--txt-3); }
+    .upload-formats { font-size: 11px; color: var(--txt-3); margin-top: 8px; }
+
+    .file-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    .file-icon { color: var(--teal-600); }
+    .file-name { font-size: 13px; font-weight: 500; color: var(--txt-1); flex: 1; }
+    .file-size { font-size: 11px; color: var(--txt-3); }
+    .file-remove { color: var(--txt-3); cursor: pointer; padding: 2px; }
+    .file-remove:hover { color: var(--red-500); }
+
+    /* ── Risk matrix ─────────────────────────────── */
+    .risk-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .risk-cell {
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      text-align: center;
+      cursor: pointer;
+      transition: .15s;
+    }
+    .risk-cell:hover { border-color: var(--teal-500); }
+    .risk-cell.selected { border-color: var(--teal-500); background: var(--teal-50); }
+    [data-theme="dark"] .risk-cell.selected { background: rgba(20,184,166,.12); }
+    .risk-indicator {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+    }
+    .risk-low { background: #22c55e; }
+    .risk-med { background: #f59e0b; }
+    .risk-high { background: #ef4444; }
+    .risk-label { font-size: 11px; font-weight: 600; color: var(--txt-2); }
+
+    /* ── Section divider ─────────────────────────── */
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    /* ── Action bar ──────────────────────────────── */
+    .action-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: .15s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--teal-500);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--teal-600); }
+    .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--txt-2);
+      border: 1.5px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); color: var(--txt-1); }
+
+    /* ── Panel lateral ───────────────────────────── */
+    .side-panel { display: flex; flex-direction: column; gap: 16px; }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .summary-header {
+      padding: 14px 18px;
+      background: var(--teal-500);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .summary-header-title { font-size: 13px; font-weight: 600; color: #fff; }
+    .summary-header svg { stroke: rgba(255,255,255,.8); }
+    .summary-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .summary-row { display: flex; flex-direction: column; gap: 2px; }
+    .summary-label { font-size: 10.5px; font-weight: 600; color: var(--txt-3); text-transform: uppercase; letter-spacing: .05em; }
+    .summary-value { font-size: 13px; color: var(--txt-1); font-weight: 500; }
+    .summary-placeholder { color: var(--txt-3); font-style: italic; font-weight: 400; }
+    .summary-divider { height: 1px; background: var(--border); }
+
+    .risk-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .risk-g { background: #dcfce7; color: #166534; }
+    .risk-y { background: #fef9c3; color: #854d0e; }
+    .risk-r { background: #fee2e2; color: #991b1b; }
+    [data-theme="dark"] .risk-g { background: rgba(34,197,94,.15); color: #4ade80; }
+    [data-theme="dark"] .risk-y { background: rgba(245,158,11,.15); color: #fcd34d; }
+    [data-theme="dark"] .risk-r { background: rgba(239,68,68,.15); color: #f87171; }
+
+    .tip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 18px;
+    }
+    .tip-title { font-size: 12px; font-weight: 600; color: var(--txt-2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .05em; }
+    .tip-item {
+      display: flex;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 12.5px;
+      color: var(--txt-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .tip-item:last-child { border-bottom: none; }
+    .tip-dot { color: var(--teal-500); font-size: 16px; line-height: 1.2; flex-shrink: 0; }
+
+    .required-docs {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 18px;
+    }
+    .req-doc-title { font-size: 12px; font-weight: 600; color: var(--txt-2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .05em; }
+    .req-doc-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      font-size: 12.5px;
+      color: var(--txt-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .req-doc-item:last-child { border-bottom: none; }
+    .req-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: auto;
+    }
+    .req-must { background: #fee2e2; color: #991b1b; }
+    .req-opt { background: var(--surface-2); color: var(--txt-3); }
+
+    /* ── Spinner ─────────────────────────────────── */
+    .btn-spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Alert ───────────────────────────────────── */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 7px;
+      font-size: 13px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+    .alert.show { display: flex; }
+    .alert-error { background: var(--red-50); color: #991b1b; border: 1px solid #fecaca; }
+
+    @media (max-width: 900px) {
+      .content { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Sidebar ────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-dot">🎯</div>
+      <div>
+        <div class="logo-name">SAFI</div>
+        <div class="logo-tag">Asesor PRO</div>
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-section">Principal</div>
+      <a href="/dashboard-asesor" class="nav-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a href="/analisis-asesor" class="nav-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        Mis Clientes
+      </a>
+
+      <div class="nav-section">Análisis</div>
+      <a href="/analisis-asesor" class="nav-link active">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Nuevo Análisis
+      </a>
+      <a href="/resultados-asesor" class="nav-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Historial
+      </a>
+      <a href="/resultados-asesor" class="nav-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Estadísticas
+      </a>
+
+      <div class="nav-section">Sistema</div>
+      <a href="#" class="nav-link" onclick="alert('Función próximamente disponible'); return false;">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M20 12h2M2 12h2M12 20v2M12 2v2"/></svg>
+        Configuración
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-row">
+        <div class="avatar" id="sidebarAvatar">UA</div>
+        <div>
+          <div class="user-name" id="sidebarName">Usuario Asesor</div>
+          <div class="user-cert">Asesor PRO</div>
+        </div>
+      </div>
+      <button class="nav-link" onclick="logout()" style="margin-top:8px; color:var(--txt-3);">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Cerrar sesión
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main ──────────────────────────────────── -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <nav class="breadcrumb">
+          <a href="/dashboard-asesor">Dashboard</a>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-current">Nuevo Análisis</span>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <button class="theme-toggle" onclick="toggleTheme()">
+          <svg id="themeIcon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span id="themeLabel">Claro</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="content">
+      <!-- ── Columna izquierda ──────────────────── -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+
+        <!-- Datos del cliente -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="18" height="18" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Datos del Cliente</div>
+              <div class="card-desc">Identificación y perfil fiscal básico</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-stack">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nombre completo</label>
+                  <input type="text" id="clientName" placeholder="Ej: María García López" oninput="updateSummary()">
+                </div>
+                <div class="form-group">
+                  <label>NIF / NIE</label>
+                  <input type="text" id="clientNif" placeholder="12345678A" oninput="updateSummary()">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Ejercicio fiscal</label>
+                  <select id="fiscalYear" onchange="updateSummary()">
+                    <option value="2025">2025</option>
+                    <option value="2024" selected>2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Comunidad Autónoma</label>
+                  <select id="region" onchange="updateSummary()">
+                    <option value="">Seleccionar...</option>
+                    <option value="madrid">Madrid</option>
+                    <option value="cataluna">Cataluña</option>
+                    <option value="andalucia">Andalucía</option>
+                    <option value="valencia">C. Valenciana</option>
+                    <option value="pais_vasco">País Vasco</option>
+                    <option value="galicia">Galicia</option>
+                    <option value="otra">Otra</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Tipo de declaración</label>
+                  <select id="declType" onchange="updateSummary()">
+                    <option value="">Seleccionar...</option>
+                    <option value="individual">Individual</option>
+                    <option value="conjunta">Conjunta (matrimonio)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Perfil de riesgo inicial <span class="label-hint">estimación previa</span></label>
+                  <div class="risk-matrix">
+                    <div class="risk-cell" onclick="selectRisk('bajo', this)" id="risk-bajo">
+                      <div class="risk-indicator risk-low"></div>
+                      <div class="risk-label">Bajo</div>
+                    </div>
+                    <div class="risk-cell" onclick="selectRisk('medio', this)" id="risk-medio">
+                      <div class="risk-indicator risk-med"></div>
+                      <div class="risk-label">Medio</div>
+                    </div>
+                    <div class="risk-cell selected" onclick="selectRisk('alto', this)" id="risk-alto">
+                      <div class="risk-indicator risk-high"></div>
+                      <div class="risk-label">Alto</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Datos económicos -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="18" height="18" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Datos Económicos</div>
+              <div class="card-desc">Ingresos, rendimientos y situación patrimonial</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-stack">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Rendimiento trabajo neto</label>
+                  <div class="input-addon">
+                    <span class="addon-prefix">€</span>
+                    <input type="number" id="rendTrabajo" placeholder="0,00" min="0" oninput="updateSummary()">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Rendimiento actividades eco.</label>
+                  <div class="input-addon">
+                    <span class="addon-prefix">€</span>
+                    <input type="number" id="rendActividades" placeholder="0,00" min="0" oninput="updateSummary()">
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Rendimiento capital inmobiliario</label>
+                  <div class="input-addon">
+                    <span class="addon-prefix">€</span>
+                    <input type="number" id="rendInmob" placeholder="0,00" min="0">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Rendimiento capital mobiliario</label>
+                  <div class="input-addon">
+                    <span class="addon-prefix">€</span>
+                    <input type="number" id="rendMobil" placeholder="0,00" min="0">
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Ganancias patrimoniales</label>
+                  <div class="input-addon">
+                    <span class="addon-prefix">€</span>
+                    <input type="number" id="ganPatrim" placeholder="0,00" min="0">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Pérdidas patrimoniales</label>
+                  <div class="input-addon">
+                    <span class="addon-prefix">€</span>
+                    <input type="number" id="perdPatrim" placeholder="0,00" min="0">
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-divider"></div>
+
+              <div class="form-group">
+                <label>Deducciones aplicables <span class="label-hint">selecciona todas las que apliquen</span></label>
+                <div class="tag-options" id="deduccionOptions">
+                  <span class="tag-option" onclick="toggleDeduccion('vivienda_hab', this)">Vivienda habitual</span>
+                  <span class="tag-option" onclick="toggleDeduccion('alquiler', this)">Alquiler vivienda</span>
+                  <span class="tag-option" onclick="toggleDeduccion('donativos', this)">Donativos ONG</span>
+                  <span class="tag-option" onclick="toggleDeduccion('planes_pensiones', this)">Planes de pensiones</span>
+                  <span class="tag-option" onclick="toggleDeduccion('maternidad', this)">Maternidad/Paternidad</span>
+                  <span class="tag-option" onclick="toggleDeduccion('discapacidad', this)">Discapacidad</span>
+                  <span class="tag-option" onclick="toggleDeduccion('empresa', this)">Inversión empresa nueva</span>
+                  <span class="tag-option" onclick="toggleDeduccion('autonomico', this)">Autonómicas específicas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Situación especial -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="18" height="18" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10C8.5 21.5 5 17 5 12V6l7-4z"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Situación Especial y Alertas</div>
+              <div class="card-desc">Factores de riesgo o complejidad fiscal</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-stack">
+              <div class="form-group">
+                <label>Factores de complejidad</label>
+                <div class="checkbox-group">
+                  <label class="checkbox-item" onclick="toggleCheckbox(this)" id="chk-extranjero">
+                    <input type="checkbox" value="extranjero">
+                    <div class="checkbox-indicator"></div>
+                    Ingresos del extranjero o rentas transfronterizas
+                  </label>
+                  <label class="checkbox-item" onclick="toggleCheckbox(this)" id="chk-criptomonedas">
+                    <input type="checkbox" value="criptomonedas">
+                    <div class="checkbox-indicator"></div>
+                    Operaciones con criptomonedas o activos digitales
+                  </label>
+                  <label class="checkbox-item" onclick="toggleCheckbox(this)" id="chk-herencia">
+                    <input type="checkbox" value="herencia">
+                    <div class="checkbox-indicator"></div>
+                    Herencia, donación o sucesión en el ejercicio
+                  </label>
+                  <label class="checkbox-item" onclick="toggleCheckbox(this)" id="chk-sociedad">
+                    <input type="checkbox" value="sociedad">
+                    <div class="checkbox-indicator"></div>
+                    Participaciones en sociedades o SL
+                  </label>
+                  <label class="checkbox-item" onclick="toggleCheckbox(this)" id="chk-litigio">
+                    <input type="checkbox" value="litigio">
+                    <div class="checkbox-indicator"></div>
+                    Procedimiento o litigio con la AEAT en curso
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Notas del asesor <span class="label-hint">observaciones internas (no se muestran al cliente)</span></label>
+                <textarea id="notasAsesor" placeholder="Añade contexto relevante, antecedentes del cliente, alertas de revisión..." rows="4"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Documentación -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="18" height="18" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Documentación Adjunta</div>
+              <div class="card-desc">Sube los documentos fiscales del cliente</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div
+              class="upload-zone"
+              id="uploadZone"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleDrop(event)"
+              onclick="document.getElementById('fileInput').click()"
+            >
+              <div class="upload-icon">
+                <svg width="24" height="24" fill="none" stroke-width="1.6" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div class="upload-title">Arrastrar documentos aquí</div>
+              <div class="upload-sub">o haz clic para seleccionar archivos</div>
+              <div class="upload-formats">PDF, XML (datos fiscales), JPG — máx. 25 MB por archivo</div>
+            </div>
+            <input type="file" id="fileInput" multiple accept=".pdf,.xml,.jpg,.jpeg" style="display:none" onchange="handleFiles(this.files)">
+            <div class="file-list" id="fileList"></div>
+          </div>
+        </div>
+
+        <!-- Alert -->
+        <div class="alert alert-error" id="alertBox">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="alertMsg"></span>
+        </div>
+
+      </div>
+
+      <!-- ── Panel lateral ─────────────────────── -->
+      <div class="side-panel">
+
+        <!-- Summary -->
+        <div class="summary-card">
+          <div class="summary-header">
+            <svg width="16" height="16" fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span class="summary-header-title">Resumen del Análisis</span>
+          </div>
+          <div class="summary-body">
+            <div class="summary-row">
+              <div class="summary-label">Cliente</div>
+              <div class="summary-value" id="s-name"><span class="summary-placeholder">Sin especificar</span></div>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row">
+              <div class="summary-label">Ejercicio</div>
+              <div class="summary-value" id="s-year">2024</div>
+            </div>
+            <div class="summary-row">
+              <div class="summary-label">Tipo declaración</div>
+              <div class="summary-value" id="s-decl"><span class="summary-placeholder">Sin especificar</span></div>
+            </div>
+            <div class="summary-row">
+              <div class="summary-label">Comunidad</div>
+              <div class="summary-value" id="s-region"><span class="summary-placeholder">Sin especificar</span></div>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row">
+              <div class="summary-label">Riesgo estimado</div>
+              <div class="summary-value" id="s-risk">
+                <span class="risk-preview risk-r">● Alto</span>
+              </div>
+            </div>
+            <div class="summary-row">
+              <div class="summary-label">Ingresos totales</div>
+              <div class="summary-value" id="s-ingresos"><span class="summary-placeholder">—</span></div>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row">
+              <div class="summary-label">Deducciones</div>
+              <div class="summary-value" id="s-deducciones"><span class="summary-placeholder">Ninguna seleccionada</span></div>
+            </div>
+            <div class="summary-row">
+              <div class="summary-label">Documentos</div>
+              <div class="summary-value" id="s-docs"><span class="summary-placeholder">Sin archivos</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Docs requeridos -->
+        <div class="required-docs">
+          <div class="req-doc-title">Documentos Recomendados</div>
+          <div class="req-doc-item">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+            Borrador IRPF anterior
+            <span class="req-badge req-must">Esencial</span>
+          </div>
+          <div class="req-doc-item">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+            Certificado retenciones empresa
+            <span class="req-badge req-must">Esencial</span>
+          </div>
+          <div class="req-doc-item">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+            Datos fiscales AEAT (XML)
+            <span class="req-badge req-opt">Opcional</span>
+          </div>
+          <div class="req-doc-item">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+            Escrituras o contratos
+            <span class="req-badge req-opt">Opcional</span>
+          </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="tip-card">
+          <div class="tip-title">Notas para el análisis</div>
+          <div class="tip-item">
+            <span class="tip-dot">·</span>
+            El motor SAFI calculará el score de riesgo usando la fórmula: audit% × doc × juris
+          </div>
+          <div class="tip-item">
+            <span class="tip-dot">·</span>
+            Las deducciones autonómicas varían según la CCAA seleccionada
+          </div>
+          <div class="tip-item">
+            <span class="tip-dot">·</span>
+            Criptomonedas activan revisión manual obligatoria si > €1.000
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Action bar ──────────────────────────── -->
+    <div class="action-bar">
+      <a href="/dashboard-asesor" class="btn btn-ghost">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Cancelar
+      </a>
+      <button class="btn btn-primary" id="submitBtn" onclick="submitAnalysis()">
+        <div class="btn-spinner" id="spinner"></div>
+        <svg id="submitIcon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Ejecutar Análisis
+      </button>
+    </div>
+
+  </div><!-- /main -->
+
+  <script>
+    // Auth guard + datos de usuario
+    (function() {
+      const user = JSON.parse(localStorage.getItem('safi_user') || 'null');
+      if (!user || user.type !== 'asesor') { window.location.href = '/'; return; }
+      const initials = user.name.split(' ').slice(0,2).map(w => w[0]).join('').toUpperCase();
+      document.getElementById('sidebarAvatar').textContent = initials;
+      document.getElementById('sidebarName').textContent = user.name;
+    })();
+
+    // ── Theme ─────────────────────────────────────
+    const savedTheme = localStorage.getItem('safi_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeUI(savedTheme);
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('safi_theme', next);
+      updateThemeUI(next);
+    }
+    function updateThemeUI(theme) {
+      document.getElementById('themeLabel').textContent = theme === 'dark' ? 'Oscuro' : 'Claro';
+      const icon = document.getElementById('themeIcon');
+      icon.innerHTML = theme === 'dark'
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+        : '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+    }
+
+    // ── Risk selector ─────────────────────────────
+    let selectedRisk = 'alto';
+    function selectRisk(level, el) {
+      document.querySelectorAll('.risk-cell').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedRisk = level;
+      updateSummary();
+    }
+
+    // ── Checkbox ──────────────────────────────────
+    function toggleCheckbox(label) {
+      label.classList.toggle('selected');
+      const cb = label.querySelector('input[type="checkbox"]');
+      cb.checked = label.classList.contains('selected');
+    }
+
+    // ── Deducciones tags ──────────────────────────
+    const selectedDeducciones = new Set();
+    function toggleDeduccion(key, el) {
+      if (selectedDeducciones.has(key)) {
+        selectedDeducciones.delete(key);
+        el.classList.remove('active');
+      } else {
+        selectedDeducciones.add(key);
+        el.classList.add('active');
+      }
+      updateSummary();
+    }
+
+    // ── File upload ───────────────────────────────
+    const uploadedFiles = [];
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('uploadZone').classList.add('drag-over');
+    }
+    function handleDragLeave(e) {
+      document.getElementById('uploadZone').classList.remove('drag-over');
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('uploadZone').classList.remove('drag-over');
+      handleFiles(e.dataTransfer.files);
+    }
+    function handleFiles(files) {
+      Array.from(files).forEach(file => {
+        if (!uploadedFiles.find(f => f.name === file.name)) {
+          uploadedFiles.push(file);
+        }
+      });
+      renderFileList();
+      updateSummary();
+    }
+    function removeFile(name) {
+      const idx = uploadedFiles.findIndex(f => f.name === name);
+      if (idx >= 0) uploadedFiles.splice(idx, 1);
+      renderFileList();
+      updateSummary();
+    }
+    function renderFileList() {
+      const list = document.getElementById('fileList');
+      list.innerHTML = uploadedFiles.map(f => `
+        <div class="file-item">
+          <svg class="file-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="file-name">${f.name}</span>
+          <span class="file-size">${formatSize(f.size)}</span>
+          <span class="file-remove" onclick="removeFile('${f.name}')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </span>
+        </div>
+      `).join('');
+    }
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    // ── Summary update ────────────────────────────
+    function updateSummary() {
+      const name = document.getElementById('clientName').value.trim();
+      document.getElementById('s-name').innerHTML = name
+        ? name
+        : '<span class="summary-placeholder">Sin especificar</span>';
+
+      const year = document.getElementById('fiscalYear').value;
+      document.getElementById('s-year').textContent = year;
+
+      const declEl = document.getElementById('declType');
+      const declVal = declEl.options[declEl.selectedIndex].text;
+      document.getElementById('s-decl').innerHTML = declEl.value
+        ? declVal
+        : '<span class="summary-placeholder">Sin especificar</span>';
+
+      const regionEl = document.getElementById('region');
+      const regionVal = regionEl.options[regionEl.selectedIndex].text;
+      document.getElementById('s-region').innerHTML = regionEl.value
+        ? regionVal
+        : '<span class="summary-placeholder">Sin especificar</span>';
+
+      const riskMap = {
+        bajo: '<span class="risk-preview risk-g">● Bajo</span>',
+        medio: '<span class="risk-preview risk-y">● Medio</span>',
+        alto: '<span class="risk-preview risk-r">● Alto</span>'
+      };
+      document.getElementById('s-risk').innerHTML = riskMap[selectedRisk];
+
+      const trab = parseFloat(document.getElementById('rendTrabajo').value) || 0;
+      const act = parseFloat(document.getElementById('rendActividades').value) || 0;
+      const inmob = parseFloat(document.getElementById('rendInmob').value) || 0;
+      const total = trab + act + inmob;
+      document.getElementById('s-ingresos').innerHTML = total > 0
+        ? '€' + total.toLocaleString('es-ES', {minimumFractionDigits: 0})
+        : '<span class="summary-placeholder">—</span>';
+
+      document.getElementById('s-deducciones').innerHTML = selectedDeducciones.size > 0
+        ? selectedDeducciones.size + ' aplicadas'
+        : '<span class="summary-placeholder">Ninguna seleccionada</span>';
+
+      document.getElementById('s-docs').innerHTML = uploadedFiles.length > 0
+        ? uploadedFiles.length + ' archivo' + (uploadedFiles.length > 1 ? 's' : '')
+        : '<span class="summary-placeholder">Sin archivos</span>';
+    }
+
+    // ── Submit ────────────────────────────────────
+    async function submitAnalysis() {
+      const name = document.getElementById('clientName').value.trim();
+      const nif = document.getElementById('clientNif').value.trim();
+      const region = document.getElementById('region').value;
+      const declType = document.getElementById('declType').value;
+
+      const alertBox = document.getElementById('alertBox');
+      const alertMsg = document.getElementById('alertMsg');
+
+      if (!name || !nif || !region || !declType) {
+        alertBox.className = 'alert alert-error show';
+        alertMsg.textContent = 'Por favor completa los campos obligatorios: nombre, NIF, comunidad y tipo de declaración.';
+        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      alertBox.className = 'alert';
+
+      const btn = document.getElementById('submitBtn');
+      const icon = document.getElementById('submitIcon');
+      const spinner = document.getElementById('spinner');
+      btn.disabled = true;
+      icon.style.display = 'none';
+      spinner.style.display = 'block';
+
+      try {
+        const payload = {
+          client: { name, nif, region, declarationType: declType },
+          economics: {
+            rendTrabajo: parseFloat(document.getElementById('rendTrabajo').value) || 0,
+            rendActividades: parseFloat(document.getElementById('rendActividades').value) || 0,
+            rendInmob: parseFloat(document.getElementById('rendInmob').value) || 0,
+          },
+          deducciones: Array.from(selectedDeducciones),
+          riskProfile: selectedRisk,
+          fiscalYear: document.getElementById('fiscalYear').value,
+          notes: document.getElementById('notasAsesor').value
+        };
+
+        const resp = await fetch('/api/asesor/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await resp.json();
+
+        if (!resp.ok) throw new Error(data.error || 'Error en el análisis');
+
+        localStorage.setItem('safi_asesor_analysis', JSON.stringify({ ...data.analysis, clientName: name, nif }));
+        window.location.href = '/resultados-asesor';
+
+      } catch (err) {
+        btn.disabled = false;
+        icon.style.display = '';
+        spinner.style.display = 'none';
+        alertBox.className = 'alert alert-error show';
+        alertMsg.textContent = 'Error: ' + err.message;
+      }
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = '/';
+    }
+
+    // init
+    updateSummary();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "skill_name": "SAFI_Router",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "router_ciudadano_primera_vez",
+      "prompt": "Usuario accede a SAFI por primera vez, sin cookie. Sistema muestra pregunta tipo usuario. Usuario selecciona 'Ciudadano - Soy particular'. Carga PDF borrador AEAT personal (2.3 MB, valido). Sistema debe: detectar tipo, cargar documento, validar, crear sesión, enrutar a Agente Ciudadano.",
+      "expected_output": "JSON: router_status='success', user_type='ciudadano', session_id válido, documento cargado OK, proxima_etapa='agente_ciudadano', contexto pasado correctamente. Cookie SAFI_UserType guardada.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "router_asesor_sesion_existente",
+      "prompt": "Asesor (María García, AEAT-2025-C234567) abre SAFI segunda vez. Cookie SAFI_UserType='asesor' existe. Sistema NO pregunta tipo (skip). Asesor carga 3 documentos XML simultáneamente (clientes diferentes, 1-2 MB cada uno). Sistema debe: validar certificación asesor, cargar 3 docs en paralelo, crear sesión asesor, enrutar a Agente Asesor (MODO MULTI-CLIENTE).",
+      "expected_output": "JSON: router_status='success', user_type='asesor', session_id válido, 3 documentos procesados en paralelo, proxima_etapa='agente_asesor', contexto incluye lista_documentos (3 items). Sesión asesor creada con metadata certificación.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "router_error_archivo_corrupto",
+      "prompt": "Usuario carga archivo PDF 'borrador.pdf' que es en realidad imagen JPEG con extensión errada, o archivo corrupto. Sistema debe: detectar que no es PDF válido, validación falla, mostrar error claro, ofrecer soluciones (reintentar, cambiar archivo, contactar soporte).",
+      "expected_output": "JSON: router_status='error', error_code='INVALID_FORMAT' o 'CORRUPTED', error_message detallado, sugerencia accionable. NO procesa documento, NO enruta a agente. Usuario puede reintentar.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "router_cambio_tipo_usuario_mid_sesion",
+      "prompt": "Ciudadano (Juan López) comienza análisis simple, 40% progreso. Decides cambiar a modo asesor profesional. Usuario hace click [Cambiar a modo asesor]. Sistema debe: cerrar sesión ciudadano, crear sesión asesor nueva, reutilizar documento (Juan López) como si fuera cliente de asesor, enrutar a Agente Asesor (MODO: documento_previo).",
+      "expected_output": "JSON: router_status='success', user_type CAMBIÓ de 'ciudadano' a 'asesor', new_session_id válido, old_session_id cerrado, documento_anterior reutilizado, proxima_etapa='agente_asesor'. Log muestra cambio de tipo.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "router_certificacion_asesor_invalida",
+      "prompt": "Usuario se identifica como ASESOR pero numero certificación AEAT (2025-FAKE-999999) NO existe en registros oficiales o está expirado. Sistema debe: intentar validar certificación, detectar que NO es válida, cambiar automáticamente a modo CIUDADANO, mostrar mensaje educativo, procesar como ciudadano normal.",
+      "expected_output": "JSON: router_status='success_but_downgraded', user_type='ciudadano' (cambió de asesor), razon='certificacion_invalida', advertencia='No certificación válida detectada. Usando modo ciudadano educativo.'. Documento procesado como ciudadano, enruta a Agente Ciudadano.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "router_error_archivo_demasiado_grande",
+      "prompt": "Usuario intenta cargar PDF de 85 MB (>50 MB límite). Sistema debe: detectar tamaño antes de procesar, rechazar, mostrar error claro (tamaño máximo 50 MB), sugerir opciones (fragmentar PDF, contactar soporte si es válido).",
+      "expected_output": "JSON: router_status='error', error_code='FILE_TOO_LARGE', error_message='Archivo demasiado grande (máx 50 MB)', sugerencia='Fragmenta el PDF en partes o contacta soporte'. Archivo NO se procesa, NO enruta. Usuario puede cambiar archivo.",
+      "files": []
+    }
+  ]
+}

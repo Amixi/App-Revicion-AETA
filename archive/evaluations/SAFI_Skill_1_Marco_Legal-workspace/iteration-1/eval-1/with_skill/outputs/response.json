@@ -1,0 +1,49 @@
+{
+  "consulta": "Soy trabajador asalariado ganando €42.500 anuales. Tengo una hipoteca sobre mi vivienda habitual en Madrid. Quiero deducir €400 de intereses hipotecarios este año. ¿Puedo hacerlo? ¿Es seguro?",
+  "resultado_validacion": {
+    "permitido": true,
+    "clasificacion": "seguro",
+    "puntuacion_riesgo": 8
+  },
+  "detalles": {
+    "razonamiento": "La deducción de intereses hipotecarios es explícitamente permitida por Art. 168.c) de la Ley IRPF 45/2022 para vivienda habitual. El contribuyente es trabajador asalariado residente en España (Madrid), cumple todos los requisitos: vivienda habitual, hipoteca documentada, intereses pagados durante el año. El monto solicitado (€400) es significativamente inferior al límite anual de €9.015 establecido para 2025. El cambio representa apenas el 0.94% de la base imponible (€400/€42.500), clasificado como 'Pequeño Cambio' (<10%), con documentación estándar (hipoteca + justificantes de pago). No hay incompatibilidades normativas ni área de auditoría intensiva. Esta es una deducción rutinaria, segura y de bajo riesgo fiscal.",
+    "condiciones_aplicables": [
+      "Solo deducible el monto de intereses hipotecarios efectivamente pagados durante el año",
+      "Documentación: escritura hipotecaria de la vivienda y justificantes de pago (extractos bancarios)",
+      "Limitación combinada: no compatible simultáneamente con deducción por alquiler de vivienda en el mismo ejercicio",
+      "Vivienda debe ser habitual (residencia principal) en territorio español",
+      "Límite máximo anual 2025: €9.015 (incluye intereses, servicios, reparaciones, plusvalía municipal)"
+    ],
+    "referencias_normativas": [
+      "Art. 168.c Ley IRPF 45/2022: Deducción por vivienda habitual - Intereses de préstamo hipotecario",
+      "Art. 176-185 Ley IRPF 45/2022: Liquidación del impuesto - Aplicación de deducciones",
+      "RD 304/2004 Art. 86-95: Tratamiento de gastos por intereses - Deducción de intereses hipotecarios para vivienda habitual",
+      "RD 304/2004 Art. 25-26: Gastos deducibles - Criterio de causalidad y documentación",
+      "Instrucción AEAT 2025 Modelo 100, Módulo 4, Casilla 0100: Deducción vivienda habitual",
+      "Ordenanza AEAT 2025: Documentación exigida - Vivienda habitual (hipoteca, servicios, plusvalía municipal)"
+    ]
+  },
+  "matriz_riesgo_desglose": {
+    "inconsistencias_normativas": 0,
+    "documentacion": "completa",
+    "area_auditar": "baja",
+    "probable_auditar": false,
+    "puntos_riesgo": 0,
+    "detalles_puntuacion": {
+      "conformidad_ley_irpf": 0,
+      "conformidad_rd_304": 0,
+      "cumplimiento_aeat": 0,
+      "documentacion_suficiente": 0,
+      "magnitud_cambio_impacto": 8,
+      "factores_atenuantes": [
+        "Deducción rutinaria bien establecida",
+        "Monto muy inferior al límite (4.4% del límite máximo)",
+        "Trabajador asalariado sin complejidad fiscal",
+        "Documentación estándar disponible"
+      ]
+    }
+  },
+  "escalada_requerida": false,
+  "razon_escalada": null,
+  "recomendaciones": "Proceder con confianza. Reunir documentación: (1) Escritura hipotecaria original registrada; (2) Certificado de saldo del préstamo (entidad bancaria); (3) Extractos/justificantes de pagos de intereses del año (talones hipotecarios, extractos mensuales banco); (4) Si aplica, facturas de servicios (agua, luz, teléfono, seguros, reparaciones). Incluir en declaración Modelo 100 casilla 0100 el monto total de gastos deducibles por vivienda (máximo €9.015). Documentación debe guardarse mínimo 4 años para posible auditoría."
+}

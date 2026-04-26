@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFI — Acceder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --teal-50:  #f0fdfc;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+
+      --bg:       #f8fafb;
+      --surface:  #ffffff;
+      --border:   #e8edf0;
+      --txt-1:    #111827;
+      --txt-2:    #6b7280;
+      --txt-3:    #9ca3af;
+
+      --green: #10b981;
+      --red:   #ef4444;
+    }
+
+    [data-theme="dark"] {
+      --bg:      #0d1117;
+      --surface: #161b22;
+      --border:  #30363d;
+      --txt-1:   #e6edf3;
+      --txt-2:   #8b949e;
+      --txt-3:   #484f58;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--txt-1);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      transition: background .25s, color .25s;
+    }
+
+    /* ── LEFT PANEL ── */
+    .left {
+      background: #0a7c72;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 56px 52px;
+      position: relative;
+      overflow: hidden;
+      gap: 48px;
+    }
+
+    /* Círculos decorativos de fondo */
+    .left::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 420px; height: 420px;
+      background: rgba(255,255,255,.04);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .left::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -80px;
+      width: 340px; height: 340px;
+      background: rgba(255,255,255,.03);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    /* Tercer círculo */
+    .left-ring {
+      position: absolute;
+      top: 40%; right: -60px;
+      width: 200px; height: 200px;
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Logo */
+    .left-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .left-logo-mark {
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 12px;
+      display: grid; place-items: center;
+      backdrop-filter: blur(8px);
+    }
+    .left-logo-mark svg { opacity: .95; }
+    .left-logo-text { }
+    .left-logo-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -.02em;
+      line-height: 1;
+    }
+    .left-logo-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .04em;
+      margin-top: 3px;
+    }
+
+    /* Separador */
+    .left-divider {
+      width: 36px;
+      height: 1px;
+      background: rgba(255,255,255,.2);
+      position: relative;
+      z-index: 1;
+      display: none;
+    }
+
+    /* Cuerpo central */
+    .left-body {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .left-eyebrow {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(255,255,255,.5);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .left-title {
+      font-size: 32px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.2;
+      letter-spacing: -.035em;
+      margin-bottom: 18px;
+    }
+    .left-title em {
+      font-style: normal;
+      color: rgba(255,255,255,.65);
+    }
+    .left-desc {
+      font-size: 13.5px;
+      color: rgba(255,255,255,.6);
+      line-height: 1.75;
+      max-width: 320px;
+      font-weight: 400;
+    }
+
+    /* Features */
+    .left-features {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid rgba(255,255,255,.10);
+    }
+    .feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .feat-icon {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,.08);
+      border-radius: 8px;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .feat-icon svg { opacity: .8; }
+    .feat-text { }
+    .feat-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,.9);
+      margin-bottom: 2px;
+    }
+    .feat-desc {
+      font-size: 11.5px;
+      color: rgba(255,255,255,.45);
+      line-height: 1.5;
+    }
+
+    /* ── RIGHT PANEL ── */
+    .right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 48px;
+      position: relative;
+    }
+
+    /* Theme toggle top-right */
+    .theme-btn {
+      position: absolute;
+      top: 24px; right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 10px 5px 7px;
+      cursor: pointer;
+      transition: border-color .2s;
+      user-select: none;
+    }
+    .theme-btn:hover { border-color: var(--teal-500); }
+    .pill-track {
+      width: 26px; height: 15px;
+      background: var(--border);
+      border-radius: 8px;
+      position: relative;
+      transition: background .25s;
+    }
+    [data-theme="dark"] .pill-track { background: var(--teal-500); }
+    .pill-thumb {
+      width: 11px; height: 11px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px; left: 2px;
+      transition: transform .25s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 1px 3px rgba(0,0,0,.15);
+    }
+    [data-theme="dark"] .pill-thumb { transform: translateX(11px); }
+    .pill-label { font-size: 12px; color: var(--txt-2); font-weight: 500; }
+
+    .form-wrap {
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .form-head { margin-bottom: 28px; }
+    .form-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--txt-1);
+      letter-spacing: -.02em;
+      margin-bottom: 5px;
+    }
+    .form-sub { font-size: 13px; color: var(--txt-3); }
+
+    /* Tabs: Ciudadano / Asesor */
+    .tabs {
+      display: flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      margin-bottom: 24px;
+    }
+    .tab {
+      flex: 1;
+      padding: 8px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--txt-3);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all .2s;
+      text-align: center;
+    }
+    .tab.active {
+      background: var(--surface);
+      color: var(--txt-1);
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+
+    /* Fields */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--txt-2);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--txt-1);
+      font-family: 'Inter', sans-serif;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .field input::placeholder { color: var(--txt-3); }
+    .field input:focus {
+      border-color: var(--teal-500);
+      box-shadow: 0 0 0 3px rgba(20,184,166,.12);
+      background: var(--surface);
+    }
+
+    /* Submit */
+    .btn-submit {
+      width: 100%;
+      padding: 11px;
+      background: var(--teal-500);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all .2s;
+      margin-top: 4px;
+    }
+    .btn-submit:hover { background: var(--teal-600); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20,184,166,.30); }
+    .btn-submit:active { transform: translateY(0); }
+
+    /* Message */
+    .msg {
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .msg.show { display: block; }
+    .msg.error   { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .msg.success { background: #f0fdfc; color: var(--teal-600); border: 1px solid var(--teal-500); }
+    [data-theme="dark"] .msg.error   { background: rgba(220,38,38,.1); border-color: rgba(220,38,38,.3); }
+    [data-theme="dark"] .msg.success { background: rgba(20,184,166,.1); border-color: rgba(20,184,166,.3); }
+
+    /* Hint */
+    .hint {
+      margin-top: 20px;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .hint-title { font-size: 11px; font-weight: 500; color: var(--txt-3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+    .hint-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 5px 0;
+      border-top: 1px solid var(--border);
+    }
+    .hint-row:first-of-type { border-top: none; }
+    .hint-role { color: var(--txt-2); font-weight: 500; }
+    .hint-cred { color: var(--txt-3); font-family: monospace; font-size: 11px; }
+    .hint-btn {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--teal-500);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: background .15s;
+    }
+    .hint-btn:hover { background: var(--teal-50); }
+
+  </style>
+</head>
+<body>
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="left-ring"></div>
+
+    <!-- Logo -->
+    <div class="left-logo">
+      <div class="left-logo-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="left-logo-text">
+        <div class="left-logo-name">SAFI</div>
+        <div class="left-logo-sub">Sistema Automático de Asesoría Fiscal</div>
+      </div>
+    </div>
+
+    <!-- Cuerpo -->
+    <div class="left-body">
+      <div class="left-eyebrow">Asesoría Fiscal Inteligente</div>
+      <div class="left-title">Claridad fiscal<br><em>para todos</em></div>
+      <div class="left-desc">Analiza tu declaración IRPF, identifica oportunidades de ahorro y presenta con plena confianza. Diseñado tanto para ciudadanos como para asesores fiscales certificados.</div>
+    </div>
+
+    <!-- Features -->
+    <div class="left-features">
+      <div class="feat">
+        <div class="feat-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div class="feat-text">
+          <div class="feat-title">Análisis de riesgo fiscal</div>
+          <div class="feat-desc">Scoring automático sobre tu borrador en segundos.</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="feat-text">
+          <div class="feat-title">Oportunidades de ahorro</div>
+          <div class="feat-desc">Deducciones personalizadas con base legal documentada.</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div class="feat-text">
+          <div class="feat-title">Guía paso a paso</div>
+          <div class="feat-desc">Instrucciones claras en lenguaje accesible, sin jerga fiscal.</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="feat-text">
+          <div class="feat-title">Privacidad garantizada</div>
+          <div class="feat-desc">100% local — ningún dato sale de tu máquina.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+
+    <!-- Toggle tema -->
+    <div class="theme-btn" onclick="toggleTheme()">
+      <div class="pill-track"><div class="pill-thumb"></div></div>
+      <span class="pill-label" id="themeLabel">Claro</span>
+    </div>
+
+    <div class="form-wrap">
+      <div class="form-head">
+        <div class="form-title">Bienvenido</div>
+        <div class="form-sub">Selecciona tu perfil e introduce tus credenciales</div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" id="tab-ciudadano" onclick="setTab('ciudadano')">👤 Ciudadano</button>
+        <button class="tab" id="tab-asesor" onclick="setTab('asesor')">💼 Asesor</button>
+      </div>
+
+      <!-- Mensaje -->
+      <div id="msg" class="msg"></div>
+
+      <!-- Form -->
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="tu@email.test" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label>Contraseña</label>
+          <input type="password" id="password" placeholder="••••••••••" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn">Acceder</button>
+      </form>
+
+      <!-- Credenciales de prueba -->
+      <div class="hint">
+        <div class="hint-title">Credenciales de prueba</div>
+        <div class="hint-row">
+          <span class="hint-role">👤 Ciudadano</span>
+          <span class="hint-cred">ciudadano@local.test</span>
+          <button class="hint-btn" onclick="fillCiudadano()">Usar</button>
+        </div>
+        <div class="hint-row">
+          <span class="hint-role">💼 Asesor</span>
+          <span class="hint-cred">asesor@local.test</span>
+          <button class="hint-btn" onclick="fillAsesor()">Usar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Theme ──
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeLabel').textContent = isDark ? 'Claro' : 'Oscuro';
+      localStorage.setItem('safi_theme', isDark ? 'light' : 'dark');
+    }
+    const saved = localStorage.getItem('safi_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', saved);
+    document.getElementById('themeLabel').textContent = saved === 'dark' ? 'Oscuro' : 'Claro';
+
+    // ── Tabs ──
+    let activeTab = 'ciudadano';
+    function setTab(tab) {
+      activeTab = tab;
+      document.getElementById('tab-ciudadano').classList.toggle('active', tab === 'ciudadano');
+      document.getElementById('tab-asesor').classList.toggle('active', tab === 'asesor');
+    }
+
+    // ── Autofill ──
+    function fillCiudadano() {
+      setTab('ciudadano');
+      document.getElementById('email').value = 'ciudadano@local.test';
+      document.getElementById('password').value = 'LocalTest2026!';
+    }
+    function fillAsesor() {
+      setTab('asesor');
+      document.getElementById('email').value = 'asesor@local.test';
+      document.getElementById('password').value = 'LocalTest2026!';
+    }
+
+    // ── Login ──
+    async function doLogin(e) {
+      e.preventDefault();
+      const email    = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const msgDiv   = document.getElementById('msg');
+      const btn      = document.getElementById('submitBtn');
+
+      btn.textContent = 'Verificando...';
+      btn.disabled = true;
+      msgDiv.className = 'msg';
+
+      try {
+        const res  = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          msgDiv.className = 'msg error show';
+          msgDiv.textContent = 'Email o contraseña incorrectos';
+          btn.textContent = 'Acceder';
+          btn.disabled = false;
+          return;
+        }
+
+        msgDiv.className = 'msg success show';
+        msgDiv.textContent = 'Acceso correcto, redirigiendo…';
+
+        localStorage.setItem('safi_token', data.token);
+        localStorage.setItem('safi_user', JSON.stringify(data.user));
+        localStorage.setItem('safi_theme', saved);
+
+        setTimeout(() => {
+          window.location.href = data.user.type === 'asesor'
+            ? '/dashboard-asesor'
+            : '/dashboard-ciudadano';
+        }, 800);
+
+      } catch (err) {
+        msgDiv.className = 'msg error show';
+        msgDiv.textContent = 'Error de conexión — ¿está el servidor activo?';
+        btn.textContent = 'Acceder';
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

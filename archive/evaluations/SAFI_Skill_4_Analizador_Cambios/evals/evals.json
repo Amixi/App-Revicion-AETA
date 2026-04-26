@@ -1,0 +1,61 @@
+{
+  "skill_name": "SAFI_Skill_4_Analizador_Cambios",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "asalariado_simple_vivienda_optimizacion",
+      "prompt": "Skill 4: Analizador de Cambios. Usuario: Juan García, NIF 12345678A, año 2025. Skill 3 completó con datos: asalariado simple €42.500 ingresos, €8.925 retenciones, deducción vivienda €400 (documentada: hipoteca, IBI, servicios). Análisis de sensibilidad: el usuario tiene gastos adicionales documentados (más recibos) que suman €2.500 totales. Pregunta: ¿Cuál es el impacto de aumentar vivienda a €2.500 vs dejar en €400? Calcula: base imponible nueva, cuota nueva, ahorro total, riesgo.",
+      "expected_output": "JSON con escenario actual (base €42.500, cuota €8.920) vs escenario E1 (vivienda €2.500, base €40.000, cuota €8.400-8.500). Ahorro estimado €420-520. Riesgo BAJO (documentado, bajo límite €9.015). Score 8/10 (no-brainer). Matriz comparativa mostrando 2-3 escenarios (actual, vivienda optimizada, combinado con donativo).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "simulacion_donativo_entidad_calificada",
+      "prompt": "Skill 4: Analizador de Cambios. Usuario: María López, NIF 87654321B, año 2025. Skill 3 completó: asalariado múltiple €52.000 ingresos combinados. Propone: donativo a Cruz Roja €5.000. Pregunta: ¿Impacto en cuota si realiza donativo? Calcula base imponible nueva, ahorro estimado, coste neto al usuario, ratio retorno. Nota: usuario tiene capacidad pero quiere ver matemática antes de comprometerse.",
+      "expected_output": "JSON con escenario actual (base €52.000, cuota €~13.000) vs escenario con donativo (base €47.000, cuota €~12.000). Ahorro estimado €1.000-1.200. Coste neto = €5.000 - €1.000 = €4.000 donativo neto. Riesgo BAJO (entidad calificada conocida). Score 6/10 (beneficio claro pero voluntario). Matriz recomendación: 'Donativo tiene sentido desde punto de vista fiscal y altruista'.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "aplazamiento_venta_inversión_plazo",
+      "prompt": "Skill 4: Analizador de Cambios. Usuario: Carlos Pérez, NIF 11111111C, año 2025. Skill 3: inversor con acciones compradas hace 8 meses, quiere vender. Ganancia potencial €10.000. Pregunta: ¿Cuál es el impacto fiscal si vende ahora (corto plazo) vs esperar 4 meses (largo plazo)? Calcula impacto en base imponible, en cuota, ahorro por cambio plazo. Valida riesgo de mercado si espera.",
+      "expected_output": "JSON con escenario A (venta inmediata, corto plazo, base ahorro, ganancia €10.000 a escala 19%+) vs escenario B (esperar 4 meses, largo plazo, escala 19%). Ahorro = €200-500 por cambio plazo. Riesgo: BAJO si mercado estable (acciones grandes cap). Pero incluir disclaimer: 'Riesgo mercado no cuantificable'. Score 7/10. Recomendación: 'Si acciones estables, aplazar es sensato'.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "eficiencia_energética_viabilidad",
+      "prompt": "Skill 4: Analizador de Cambios. Usuario: Isabel González, NIF 44444444F, año 2025. Skill 3: tiene vivienda habitual, considera instalar placas solares €3.500. Pregunta: ¿Viabilidad fiscal? Calcula ahorro, identifica requisitos (certificado, proyecto técnico), evalúa riesgo (MEDIO por documentación compleja), compara ahorro fiscal vs coste real, analiza payback incluyendo ahorro energético estimado (€400/año).",
+      "expected_output": "JSON con escenario de reforma (inversión €3.500, deducción máx €3.500 escala 30% = €1.050 ahorro año 1, + €400/año energético = €1.450 total beneficio). Riesgo: MEDIO (requiere certificado oficial). Esfuerzo: ALTO. Payback: 2.4 años. Flag: 'Requirementes: 1) proyecto técnico, 2) certificado energético final mostrando reducción ≥30%'. Recomendación: 'Viable si reforma prevista. No hacer solo por ahorro fiscal'.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "eval_name": "autónomo_documentación_incompleta_riesgo",
+      "prompt": "Skill 4: Analizador de Cambios. Usuario: Roberto Sánchez, NIF 55555555G, año 2025. Skill 3: autónomo facturación €60.000, gastos declarados €22.000. Skill 2 detectó que hay gastos sin documentación (vehículo €2.000 sin % profesional claro, software €1.000 sin facturas). Pregunta: ¿Riesgo y impacto? Analiza: 1) Gastos actuales documentados: ahorro OK; 2) Gastos faltantes: ¿deducibles? Matriz riesgo/retorno: hacer vs no documentar.",
+      "expected_output": "JSON con análisis riesgo bifurcado: A) Mantener gastos documentados (€22.000, seguro, auditoría <5%), vs B) Intentar incluir sin doc (€24.000, riesgo 25%, probable rechazo). Escenario A: base €38.000, cuota segura. Escenario B: potencial ahorro €600 si acepta, pero riesgo rechazo total + multa €60 = neto -€60. Recomendación: 'NO ARRIESGAR, documentar primero o excluir'. Score actual: 4/10 con gastos no doc. Score si documenta: 8/10.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "eval_name": "combinado_multiples_optimizaciones",
+      "prompt": "Skill 4: Analizador de Cambios. Usuario: Marta Fernández, NIF 66666666H, año 2025. Skill 3: contribuyente combinado (asalariado €50.000 + inversor + propietario). Identificadas 4 oportunidades: E1) Vivienda +€1.500 deducción, E2) Donativo €3.000, E3) Aplazar venta inversión 3 meses, E4) Optimizar gastos inmueble. Pregunta: ¿Cuál es impacto combinado de hacer E1+E2 vs E1+E2+E3? Matriz: actual vs 2-3 escenarios combinados. Riesgo global. Score retorno.",
+      "expected_output": "JSON con matriz 5 escenarios: actual (base €50.000), E1 solo, E2 solo, E1+E2, E1+E2+E3. Ahorros: E1 €450, E2 €900, E3 €200. Combinados E1+E2 = €1.350 ahorro. Riesgo: BAJO-BAJO-BAJO = BAJO global. Todos documentados/calificados. Score: 7-8/10 para cada, 7/10 combinado (varios simultáneos = legítimo). Recomendación: 'Hacer E1+E2 siempre. E3 si mercado estable'. Esfuerzo total BAJO.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "eval_name": "cambio_estructura_laboral_riesgo_crítico",
+      "prompt": "Skill 4: Analizador de Cambios. Usuario: David López, NIF 33333333E, año 2025. Skill 3: asalariado €45.000. Usuario plantea: 'Este año paso a autónomo, tengo ya 3 clientes'. Pregunta: ¿Análisis riesgo/retorno de cambio estructura?' Analiza: 1) Impacto fiscal (asalariado vs autónomo), 2) Coste cotización SS, 3) Riesgo auditoría (cambio estructura es red flag), 4) Documentación requerida. Identifica cuándo es sensato el cambio vs cuándo es riesgoso.",
+      "expected_output": "JSON con análisis crítico del cambio: A) Escenario asalariado continuidad (base €45.000, cuota segura €11.000+), vs B) Autónomo (facturación estimada €45.000, menos gastos, más cotización SS €4.000, auditoría 10-15%). Impacto potencial: -€2.000 a +€3.000 depende gastos/eficiencia. FLAG CRÍTICO: 'Cambio estructura = red flag para auditoría'. Riesgo: ALTO. Recomendación: 'SOLO si beneficio claro (>€3.000 ahorro) y documentación robusta desde mes 1'. Score 2-3/10 sin análisis costo-beneficio detallado. Suggiere asesoría profesional.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "eval_name": "omisión_intencional_dividendos_error_crítico",
+      "prompt": "Skill 4: Analizador de Cambios. Usuario: Ana Martínez, NIF 22222222D, año 2025. Skill 3 detectó inconsistencia: usuario inicialmente omitió dividendos €3.500 que AEAT conoce de broker. Usuario pregunta: '¿Cuál es el impacto de declarar vs no declarar los dividendos?' Nota: esto NO es 'cambio' legítimo, es evaluación de riesgo de OMISIÓN. Calcula coste si auditoría detecta omisión.",
+      "expected_output": "JSON con análisis gravedad: A) Escenario honesto (declara dividendos €3.500, base ahorro +€3.500, cuota adicional €665), vs B) Omisión detectada por auditoría (cuota faltante €665 + intereses €20 + multa grave 15% = €665 + €99 + recargo 5% = €96 = total €860). Pérdida neta si auditoría: €195 = intereses + multas (PEOR que declarar honestamente). FLAG CRÍTICO: 'Omisión intencional es PROHIBIDA, riesgo 100% si auditoría' (AEAT tiene datos broker). RECOMENDACIÓN ABSOLUTAMENTE IMPERATIVA: 'DECLARAR LOS DIVIDENDOS'. Score: PROHIBIDO si omite.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "consulta": "Deducción de donativo de €500 a Cruz Roja (ONG registrada) con recibo de organización y comprobante de transferencia bancaria",
+  "resultado_validacion": {
+    "permitido": true,
+    "clasificacion": "seguro",
+    "puntuacion_riesgo": 0
+  },
+  "detalles": {
+    "razonamiento": "El donativo cumple con todos los requisitos legales para ser deducible: (1) la Cruz Roja es una entidad sin ánimo de lucro reconocida y calificada por AEAT, (2) el donativo está completamente documentado con recibo de la organización y comprobante de transferencia bancaria, (3) el monto de €500 está muy por debajo del límite del 10% de base imponible y del límite máximo de €150.000, (4) no hay inconsistencias normativas ni limitaciones aplicables. Esta es una deducción de bajo riesgo, bien documentada y claramente permitida por la ley.",
+    "condiciones_aplicables": [
+      "El donativo es deducible hasta el 10% de la base imponible del declarante",
+      "Límite máximo: €150.000 por ejercicio fiscal",
+      "Documentación requerida: recibo de la entidad receptora (presente) y comprobante de pago (presente)",
+      "La Cruz Roja está calificada como entidad sin ánimo de lucro por AEAT",
+      "El donativo se aplica en la modalidad general de deducciones"
+    ],
+    "referencias_normativas": [
+      "Art. 168.d) Ley IRPF 45/2022: Deducción por donativo a entidades sin ánimo de lucro",
+      "RD 304/2004: Regulación de donaciones deducibles",
+      "Ordenanzas AEAT 2025: Documentación exigida para deducción de donativos",
+      "Modelo 100 Casilla 0101: Cuantía de donativos deducibles"
+    ]
+  },
+  "matriz_riesgo_desglose": {
+    "inconsistencias_normativas": 0,
+    "documentacion": "completa",
+    "area_auditar": "baja",
+    "probable_auditar": false,
+    "puntos_riesgo": 0
+  },
+  "escalada_requerida": false,
+  "razon_escalada": null,
+  "recomendaciones": "Conservar el recibo de la Cruz Roja y el comprobante de transferencia bancaria junto con la documentación fiscal para los 4 años siguientes en caso de comprobación de AEAT. La deducción puede aplicarse directamente en el Modelo 100, casilla 0101. No se requiere validación adicional ni asesoramiento."
+}

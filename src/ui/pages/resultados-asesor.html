@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFI — Resultados Asesor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --txt-1: #0f172a;
+      --txt-2: #475569;
+      --txt-3: #94a3b8;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+      --shadow: 0 4px 16px rgba(0,0,0,.08);
+      --radius: 10px;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --border: #334155;
+      --border-strong: #475569;
+      --txt-1: #f1f5f9;
+      --txt-2: #94a3b8;
+      --txt-3: #475569;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.3);
+      --shadow: 0 4px 16px rgba(0,0,0,.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--txt-1);
+      min-height: 100vh;
+      display: flex;
+      transition: background .25s, color .25s;
+    }
+
+    /* ── Sidebar ─────────────────────────────────── */
+    .sidebar {
+      width: 220px;
+      min-height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 10;
+    }
+    .logo {
+      padding: 24px 20px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo-dot {
+      width: 28px; height: 28px;
+      background: var(--teal-500);
+      border-radius: 8px;
+      display: grid; place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .logo-name { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.02em; }
+    .logo-tag  { font-size: 10px; color: var(--teal-500); font-weight: 500; letter-spacing: .03em; }
+
+    nav { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 1px; }
+    .nav-section { font-size: 10px; font-weight: 500; color: var(--txt-3); letter-spacing: .07em; text-transform: uppercase; padding: 14px 8px 6px; }
+    .nav-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: 8px;
+      color: var(--txt-2); font-size: 13.5px; font-weight: 400;
+      text-decoration: none; cursor: pointer;
+      transition: all .15s; border: none; background: none;
+      width: 100%; text-align: left;
+    }
+    .nav-link:hover { background: var(--surface-2); color: var(--txt-1); }
+    .nav-link.active { background: rgba(20,184,166,.10); color: var(--teal-600); font-weight: 500; }
+    [data-theme="dark"] .nav-link.active { background: rgba(20,184,166,.15); color: var(--teal-500); }
+    .nav-link svg { flex-shrink: 0; opacity: .7; }
+    .nav-link.active svg { opacity: 1; }
+    .nav-count { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--txt-3); }
+    .nav-link.active .nav-count { color: var(--teal-500); }
+
+    .sidebar-footer { padding: 16px; border-top: 1px solid var(--border); }
+    .user-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; cursor: pointer; transition: background .15s; }
+    .user-row:hover { background: var(--surface-2); }
+    .avatar { width: 30px; height: 30px; background: rgba(20,184,166,.18); border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--teal-600); flex-shrink: 0; }
+    .user-name { font-size: 13px; font-weight: 500; color: var(--txt-1); }
+    .user-cert { font-size: 11px; color: var(--txt-3); margin-top: 1px; }
+
+    /* ── Main ────────────────────────────────────── */
+    .main { margin-left: 220px; flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 100vh; }
+
+    /* ── Topbar ──────────────────────────────────── */
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 28px; height: 60px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--txt-2); }
+    .breadcrumb a { color: var(--txt-3); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--teal-600); }
+    .breadcrumb-sep { color: var(--txt-3); }
+    .breadcrumb-current { color: var(--txt-1); font-weight: 500; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle { display: flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; cursor: pointer; font-size: 12px; font-weight: 500; color: var(--txt-2); transition: .2s; }
+    .theme-toggle:hover { border-color: var(--teal-500); color: var(--teal-600); }
+    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: .15s; text-decoration: none; }
+    .btn-primary { background: var(--teal-500); color: #fff; }
+    .btn-primary:hover { background: var(--teal-600); }
+    .btn-ghost { background: transparent; color: var(--txt-2); border: 1.5px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--border-strong); color: var(--txt-1); }
+
+    /* ── Content ─────────────────────────────────── */
+    .content { flex: 1; padding: 28px; overflow-y: auto; display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; }
+
+    /* ── Cards ───────────────────────────────────── */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-bottom: 20px; }
+    .card-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+    .card-icon { width: 34px; height: 34px; background: var(--teal-50); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    [data-theme="dark"] .card-icon { background: rgba(20,184,166,.12); }
+    .card-icon svg { stroke: var(--teal-600); }
+    .card-title { font-size: 14px; font-weight: 600; color: var(--txt-1); }
+    .card-subtitle { font-size: 11.5px; color: var(--txt-3); margin-top: 1px; }
+    .card-header-actions { margin-left: auto; }
+    .card-body { padding: 18px 20px; }
+
+    /* ── Score hero ──────────────────────────────── */
+    .score-hero {
+      background: linear-gradient(135deg, var(--teal-600) 0%, #0a7c72 100%);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .score-ring-wrap { position: relative; width: 100px; height: 100px; }
+    .score-ring-wrap svg { transform: rotate(-90deg); }
+    .score-track { fill: none; stroke: rgba(255,255,255,.2); stroke-width: 10; }
+    .score-fill { fill: none; stroke: #fff; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 251; stroke-dashoffset: 251; transition: stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1); }
+    .score-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .score-number { font-size: 28px; font-weight: 700; color: #fff; line-height: 1; }
+    .score-label { font-size: 11px; color: rgba(255,255,255,.7); }
+    .score-info {}
+    .score-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.3); border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+    .score-formula { font-size: 11px; color: rgba(255,255,255,.7); font-family: 'Courier New', monospace; background: rgba(0,0,0,.2); padding: 4px 10px; border-radius: 4px; display: inline-block; }
+    .score-client { margin-top: 10px; }
+    .score-client-name { font-size: 16px; font-weight: 700; color: #fff; }
+    .score-client-meta { font-size: 12px; color: rgba(255,255,255,.7); margin-top: 2px; }
+    .score-actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn-white { display: inline-flex; align-items: center; gap: 7px; background: #fff; color: var(--teal-700); padding: 9px 16px; border-radius: 7px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: none; text-decoration: none; transition: .15s; white-space: nowrap; }
+    .btn-white:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+    .btn-glass { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); color: #fff; padding: 9px 16px; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; transition: .15s; white-space: nowrap; }
+    .btn-glass:hover { background: rgba(255,255,255,.25); }
+
+    /* ── Changes table ───────────────────────────── */
+    .changes-table { width: 100%; border-collapse: collapse; }
+    .changes-table th { font-size: 11px; font-weight: 600; color: var(--txt-3); text-transform: uppercase; letter-spacing: .06em; padding: 0 12px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    .changes-table td { padding: 12px; font-size: 13px; color: var(--txt-2); border-bottom: 1px solid var(--border); }
+    .changes-table tr:last-child td { border-bottom: none; }
+    .changes-table tr:hover td { background: var(--surface-2); }
+    .change-type { font-weight: 600; color: var(--txt-1); }
+    .change-score { display: inline-flex; align-items: center; gap: 4px; background: var(--teal-50); color: var(--teal-700); padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    [data-theme="dark"] .change-score { background: rgba(20,184,166,.12); color: var(--teal-500); }
+    .change-savings { font-weight: 700; color: var(--teal-600); font-size: 14px; }
+    .change-status { font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+    .status-ok { background: #dcfce7; color: #166534; }
+    .status-rev { background: #fef9c3; color: #854d0e; }
+    .status-alr { background: #fee2e2; color: #991b1b; }
+    [data-theme="dark"] .status-ok { background: rgba(34,197,94,.15); color: #4ade80; }
+    [data-theme="dark"] .status-rev { background: rgba(245,158,11,.15); color: #fcd34d; }
+    [data-theme="dark"] .status-alr { background: rgba(239,68,68,.15); color: #f87171; }
+
+    /* ── Alert box ───────────────────────────────── */
+    .alert-block {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .alert-block svg { flex-shrink: 0; margin-top: 1px; }
+    .alert-info { background: var(--teal-50); border: 1px solid var(--teal-100); color: var(--teal-700); }
+    [data-theme="dark"] .alert-info { background: rgba(20,184,166,.1); border-color: rgba(20,184,166,.2); }
+    .alert-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    [data-theme="dark"] .alert-warn { background: rgba(245,158,11,.1); border-color: rgba(245,158,11,.2); color: #fcd34d; }
+    .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    [data-theme="dark"] .alert-danger { background: rgba(239,68,68,.1); border-color: rgba(239,68,68,.2); color: #f87171; }
+    .alert-title { font-weight: 600; margin-bottom: 2px; }
+    .alert-desc { font-size: 12px; opacity: .85; }
+
+    /* ── Panel lateral ───────────────────────────── */
+    .side-panel { display: flex; flex-direction: column; gap: 16px; }
+
+    .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .info-header { padding: 13px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--txt-2); text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: center; gap: 7px; }
+    .info-header svg { stroke: var(--teal-600); }
+    .info-body { padding: 14px 16px; }
+    .info-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--txt-3); font-size: 12px; }
+    .info-value { color: var(--txt-1); font-weight: 600; text-align: right; }
+    .info-value.teal { color: var(--teal-600); }
+
+    .risk-g { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 600; }
+    .risk-y { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px; background: #fef9c3; color: #854d0e; font-size: 12px; font-weight: 600; }
+    .risk-r { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px; background: #fee2e2; color: #991b1b; font-size: 12px; font-weight: 600; }
+    [data-theme="dark"] .risk-g { background: rgba(34,197,94,.15); color: #4ade80; }
+    [data-theme="dark"] .risk-y { background: rgba(245,158,11,.15); color: #fcd34d; }
+    [data-theme="dark"] .risk-r { background: rgba(239,68,68,.15); color: #f87171; }
+
+    /* Progress bar */
+    .progress-wrap { margin-top: 8px; }
+    .progress-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .progress-label { font-size: 11.5px; color: var(--txt-2); width: 90px; flex-shrink: 0; }
+    .progress-track { flex: 1; height: 5px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 3px; background: var(--teal-500); transition: width 1s ease; }
+    .progress-val { font-size: 11px; font-weight: 600; color: var(--txt-3); width: 30px; text-align: right; }
+
+    /* Checklist */
+    .checklist { display: flex; flex-direction: column; gap: 0; }
+    .check-item { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--txt-2); }
+    .check-item:last-child { border-bottom: none; }
+    .check-icon { flex-shrink: 0; margin-top: 1px; }
+    .check-ok { color: #22c55e; }
+    .check-warn { color: #f59e0b; }
+    .check-fail { color: #ef4444; }
+
+    /* Export actions */
+    .export-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 16px; }
+    .export-title { font-size: 12px; font-weight: 600; color: var(--txt-2); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+    .export-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--txt-1); cursor: pointer; transition: .15s; margin-bottom: 8px; }
+    .export-btn:hover { border-color: var(--teal-500); color: var(--teal-600); background: var(--teal-50); }
+    [data-theme="dark"] .export-btn:hover { background: rgba(20,184,166,.08); }
+    .export-btn svg { stroke: var(--txt-3); }
+    .export-btn:hover svg { stroke: var(--teal-600); }
+    .export-btn:last-child { margin-bottom: 0; }
+
+    /* ── Action bar ──────────────────────────────── */
+    .action-bar { background: var(--surface); border-top: 1px solid var(--border); padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+
+    @media (max-width: 900px) {
+      .content { grid-template-columns: 1fr; }
+      .score-hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Sidebar ────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-dot">🎯</div>
+      <div>
+        <div class="logo-name">SAFI</div>
+        <div class="logo-tag">Asesor PRO</div>
+      </div>
+    </div>
+    <nav>
+      <div class="nav-section">Principal</div>
+      <a href="/dashboard-asesor" class="nav-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a href="/analisis-asesor" class="nav-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+        Mis Clientes
+      </a>
+      <div class="nav-section">Análisis</div>
+      <a href="/analisis-asesor" class="nav-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Nuevo Análisis
+      </a>
+      <a href="/resultados-asesor" class="nav-link active">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Resultados
+      </a>
+      <a href="/resultados-asesor" class="nav-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Estadísticas
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-row">
+        <div class="avatar" id="sidebarAvatar">UA</div>
+        <div>
+          <div class="user-name" id="sidebarName">Usuario Asesor</div>
+          <div class="user-cert">Asesor PRO</div>
+        </div>
+      </div>
+      <button class="nav-link" onclick="logout()" style="margin-top:8px; color:var(--txt-3);">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Cerrar sesión
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main ──────────────────────────────────── -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="breadcrumb">
+        <a href="/dashboard-asesor">Dashboard</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="/analisis-asesor">Análisis</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Resultados</span>
+      </nav>
+      <div class="topbar-right">
+        <button class="theme-toggle" onclick="toggleTheme()">
+          <svg id="themeIcon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span id="themeLabel">Claro</span>
+        </button>
+        <a href="/analisis-asesor" class="btn btn-ghost">Nuevo análisis</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- ── Columna izquierda ──────────────────── -->
+      <div>
+
+        <!-- Score hero -->
+        <div class="score-hero">
+          <div class="score-ring-wrap">
+            <svg width="100" height="100" viewBox="0 0 100 100">
+              <circle class="score-track" cx="50" cy="50" r="40"/>
+              <circle class="score-fill" id="scoreArc" cx="50" cy="50" r="40"/>
+            </svg>
+            <div class="score-center">
+              <div class="score-number" id="scoreNumber">—</div>
+              <div class="score-label">Score</div>
+            </div>
+          </div>
+
+          <div class="score-info">
+            <div class="score-badge" id="scoreBand">Calculando...</div>
+            <div class="score-formula" id="scoreFormula">audit% × doc × juris</div>
+            <div class="score-client">
+              <div class="score-client-name" id="clientName">—</div>
+              <div class="score-client-meta" id="clientMeta">—</div>
+            </div>
+          </div>
+
+          <div class="score-actions">
+            <button class="btn-white" onclick="exportReport()">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Exportar PDF
+            </button>
+            <button class="btn-glass" onclick="shareClient()">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Enviar cliente
+            </button>
+          </div>
+        </div>
+
+        <!-- Alertas -->
+        <div id="alertsSection"></div>
+
+        <!-- Cambios y deducciones -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="17" height="17" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Cambios y Deducciones Detectadas</div>
+              <div class="card-subtitle">Oportunidades fiscales identificadas por el motor SAFI</div>
+            </div>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <table class="changes-table">
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th>Score</th>
+                  <th>Ahorro Est.</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="changesBody">
+                <!-- JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recomendaciones técnicas -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="17" height="17" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10C8.5 21.5 5 17 5 12V6l7-4z"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Recomendaciones Técnicas</div>
+              <div class="card-subtitle">Acciones sugeridas para el asesor</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="recomendaciones"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── Panel lateral ─────────────────────── -->
+      <div class="side-panel">
+
+        <!-- Ficha cliente -->
+        <div class="info-card">
+          <div class="info-header">
+            <svg width="14" height="14" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Ficha del Cliente
+          </div>
+          <div class="info-body">
+            <div class="info-row">
+              <span class="info-label">Nombre</span>
+              <span class="info-value" id="i-nombre">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">NIF</span>
+              <span class="info-value" id="i-nif">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Ejercicio</span>
+              <span class="info-value" id="i-year">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Riesgo</span>
+              <span class="info-value" id="i-risk">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Ahorro total</span>
+              <span class="info-value teal" id="i-savings">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Escalación</span>
+              <span class="info-value" id="i-escal">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scoring breakdown -->
+        <div class="info-card">
+          <div class="info-header">
+            <svg width="14" height="14" fill="none" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Scoring Detallado
+          </div>
+          <div class="info-body">
+            <div class="progress-wrap">
+              <div class="progress-row">
+                <span class="progress-label">Riesgo auditoría</span>
+                <div class="progress-track"><div class="progress-fill" style="width:0%" id="pb1"></div></div>
+                <span class="progress-val" id="pv1">—</span>
+              </div>
+              <div class="progress-row">
+                <span class="progress-label">Documentación</span>
+                <div class="progress-track"><div class="progress-fill" style="width:0%" id="pb2"></div></div>
+                <span class="progress-val" id="pv2">—</span>
+              </div>
+              <div class="progress-row">
+                <span class="progress-label">Jurisdicción</span>
+                <div class="progress-track"><div class="progress-fill" style="width:0%" id="pb3"></div></div>
+                <span class="progress-val" id="pv3">—</span>
+              </div>
+              <div class="progress-row">
+                <span class="progress-label">Complejidad</span>
+                <div class="progress-track"><div class="progress-fill" style="width:0%" id="pb4"></div></div>
+                <span class="progress-val" id="pv4">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist calidad -->
+        <div class="info-card">
+          <div class="info-header">
+            <svg width="14" height="14" fill="none" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Calidad del Análisis
+          </div>
+          <div class="info-body">
+            <div class="checklist" id="qualityChecklist">
+              <!-- JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Exportar -->
+        <div class="export-card">
+          <div class="export-title">Exportar</div>
+          <button class="export-btn" onclick="exportReport()">
+            <svg width="15" height="15" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Informe PDF completo
+          </button>
+          <button class="export-btn" onclick="exportJSON()">
+            <svg width="15" height="15" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Exportar datos JSON
+          </button>
+          <button class="export-btn" onclick="shareClient()">
+            <svg width="15" height="15" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            Compartir con cliente
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Action bar -->
+    <div class="action-bar">
+      <a href="/analisis-asesor" class="btn btn-ghost">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Nuevo análisis
+      </a>
+      <a href="/dashboard-asesor" class="btn btn-primary">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Ir al dashboard
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    // ── Theme ─────────────────────────────────────
+    const savedTheme = localStorage.getItem('safi_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeUI(savedTheme);
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('safi_theme', next);
+      updateThemeUI(next);
+    }
+    function updateThemeUI(t) {
+      document.getElementById('themeLabel').textContent = t === 'dark' ? 'Oscuro' : 'Claro';
+      const icon = document.getElementById('themeIcon');
+      icon.innerHTML = t === 'dark'
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+        : '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+    }
+
+    // ── Load data ─────────────────────────────────
+    const raw = localStorage.getItem('safi_asesor_analysis');
+    let data = null;
+    if (raw) { try { data = JSON.parse(raw); } catch(e) {} }
+
+    // Demo fallback
+    if (!data) {
+      data = {
+        id: 'analysis_demo',
+        clientName: 'María García López',
+        nif: '12345678A',
+        scoring: { final_score: 2, formula: 'audit% × doc × juris' },
+        risk_band: '🟢 VERDE (0-30)',
+        changes: [
+          { type: 'Deducción Vivienda Habitual', score: 12, savings: 4200, status: 'ok', desc: 'Hipoteca anterior a 2013. Aplicar art. 68.1 LIRPF.' },
+          { type: 'Plan de Pensiones', score: 8, savings: 1800, status: 'ok', desc: 'Aportaciones dentro del límite €1.500.' },
+          { type: 'Donativo ONG certificada', score: 5, savings: 360, status: 'rev', desc: 'Verificar certificado de donativo.' },
+          { type: 'Rendimiento Capital Inmobiliario', score: 15, savings: 0, status: 'alr', desc: 'Revisar gastos deducibles declarados.' },
+        ],
+        escalation_required: false,
+        fiscal_year: '2024'
+      };
+    }
+
+    // ── Render ────────────────────────────────────
+    function render() {
+      const score = data.scoring?.final_score ?? 0;
+      const band = data.risk_band || '—';
+      const changes = data.changes || [];
+      const totalSavings = changes.reduce((s, c) => s + (c.savings || 0), 0);
+      const escalation = data.escalation_required;
+      const clientName = data.clientName || '—';
+      const nif = data.nif || '—';
+
+      // Score ring
+      document.getElementById('scoreNumber').textContent = score;
+      const circumference = 251;
+      const offset = circumference - Math.min(score / 100, 1) * circumference;
+      setTimeout(() => {
+        document.getElementById('scoreArc').style.strokeDashoffset = offset;
+      }, 200);
+
+      const arcEl = document.getElementById('scoreArc');
+      if (score <= 30) arcEl.style.stroke = '#4ade80';
+      else if (score <= 60) arcEl.style.stroke = '#fbbf24';
+      else arcEl.style.stroke = '#f87171';
+
+      document.getElementById('scoreBand').textContent = band;
+      document.getElementById('scoreFormula').textContent = data.scoring?.formula || 'audit% × doc × juris';
+      document.getElementById('clientName').textContent = clientName;
+      document.getElementById('clientMeta').textContent = 'NIF: ' + nif + ' · Ejercicio ' + (data.fiscal_year || '2024');
+
+      // Info panel
+      document.getElementById('i-nombre').textContent = clientName;
+      document.getElementById('i-nif').textContent = nif;
+      document.getElementById('i-year').textContent = data.fiscal_year || '2024';
+
+      const bandKey = band.toLowerCase().includes('verde') ? 'g'
+        : band.toLowerCase().includes('amarillo') || band.toLowerCase().includes('naranja') ? 'y' : 'r';
+      const riskEl = document.getElementById('i-risk');
+      riskEl.innerHTML = `<span class="risk-${bandKey}">${band}</span>`;
+
+      document.getElementById('i-savings').textContent = '€' + totalSavings.toLocaleString('es-ES');
+      document.getElementById('i-escal').textContent = escalation ? '⚠ Requerida' : '✓ No requerida';
+
+      // Alerts
+      const alertsHtml = [];
+      if (escalation) {
+        alertsHtml.push(`<div class="alert-block alert-danger">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div><div class="alert-title">Escalación requerida</div><div class="alert-desc">Este caso requiere revisión manual por un asesor senior antes de proceder.</div></div>
+        </div>`);
+      }
+      const alertItems = changes.filter(c => c.status === 'alr');
+      if (alertItems.length) {
+        alertsHtml.push(`<div class="alert-block alert-warn">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div><div class="alert-title">${alertItems.length} concepto${alertItems.length > 1 ? 's' : ''} requiere${alertItems.length === 1 ? '' : 'n'} revisión</div><div class="alert-desc">${alertItems.map(a => a.type).join(', ')}</div></div>
+        </div>`);
+      }
+      if (!escalation && !alertItems.length) {
+        alertsHtml.push(`<div class="alert-block alert-info">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 11 12 14 15 11"/></svg>
+          <div><div class="alert-title">Análisis completado sin alertas críticas</div><div class="alert-desc">Todas las deducciones están dentro de los parámetros normales.</div></div>
+        </div>`);
+      }
+      document.getElementById('alertsSection').innerHTML = alertsHtml.join('');
+
+      // Changes table
+      const statusMap = { ok: ['status-ok', 'Aplicable'], rev: ['status-rev', 'Revisar'], alr: ['status-alr', 'Alerta'] };
+      document.getElementById('changesBody').innerHTML = changes.map(c => {
+        const [cls, lbl] = statusMap[c.status] || ['status-rev', '—'];
+        return `<tr>
+          <td>
+            <div class="change-type">${c.type}</div>
+            <div style="font-size:11.5px;color:var(--txt-3);margin-top:2px">${c.desc || ''}</div>
+          </td>
+          <td><span class="change-score">↑ ${c.score}</span></td>
+          <td><span class="change-savings">${c.savings ? '€' + c.savings.toLocaleString('es-ES') : '—'}</span></td>
+          <td><span class="change-status ${cls}">${lbl}</span></td>
+        </tr>`;
+      }).join('');
+
+      // Recomendaciones
+      const recs = [
+        { icon: 'ok', text: 'Solicitar al cliente el certificado de retenciones del ejercicio ' + (data.fiscal_year || '2024') },
+        { icon: 'ok', text: 'Verificar fecha del préstamo hipotecario para confirmar aplicabilidad art. 68.1 LIRPF' },
+        { icon: changes.filter(c => c.status === 'alr').length ? 'warn' : 'ok', text: 'Revisar declaraciones de rendimiento de capital inmobiliario de años anteriores' },
+        { icon: escalation ? 'fail' : 'ok', text: escalation ? 'Elevar caso a asesor senior para revisión' : 'No se requiere escalación — proceder con presentación' },
+      ];
+
+      const iconMap = {
+        ok: `<svg class="check-icon check-ok" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>`,
+        warn: `<svg class="check-icon check-warn" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+        fail: `<svg class="check-icon check-fail" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+      };
+      document.getElementById('recomendaciones').innerHTML = recs.map(r =>
+        `<div class="alert-block alert-info" style="margin-bottom:8px">${iconMap[r.icon]}<span>${r.text}</span></div>`
+      ).join('');
+
+      // Quality checklist
+      const checks = [
+        { ok: !!clientName && clientName !== '—', label: 'Datos del cliente completos' },
+        { ok: changes.length > 0, label: 'Deducciones identificadas' },
+        { ok: changes.filter(c => c.status === 'ok').length > 0, label: 'Conceptos aplicables validados' },
+        { ok: !escalation, label: 'Sin escalación requerida' },
+        { ok: changes.filter(c => c.status === 'alr').length === 0, label: 'Sin alertas pendientes' },
+      ];
+      document.getElementById('qualityChecklist').innerHTML = checks.map(c =>
+        `<div class="check-item">
+          ${c.ok
+            ? `<svg class="check-icon check-ok" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>`
+            : `<svg class="check-icon check-fail" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`
+          }
+          ${c.label}
+        </div>`
+      ).join('');
+
+      // Progress bars scoring
+      const bars = [
+        { id: 'pb1', vid: 'pv1', val: Math.min(100, score * 3 + 10) },
+        { id: 'pb2', vid: 'pv2', val: Math.min(100, 80 - score) },
+        { id: 'pb3', vid: 'pv3', val: Math.min(100, 60 - score / 2) },
+        { id: 'pb4', vid: 'pv4', val: Math.min(100, score + 20) },
+      ];
+      setTimeout(() => {
+        bars.forEach(b => {
+          document.getElementById(b.id).style.width = Math.max(5, b.val) + '%';
+          document.getElementById(b.vid).textContent = Math.round(b.val) + '%';
+        });
+      }, 400);
+    }
+
+    // Auth guard + datos de usuario
+    (function() {
+      const user = JSON.parse(localStorage.getItem('safi_user') || 'null');
+      if (!user || user.type !== 'asesor') { window.location.href = '/'; return; }
+      const initials = user.name.split(' ').slice(0,2).map(w => w[0]).join('').toUpperCase();
+      document.getElementById('sidebarAvatar').textContent = initials;
+      document.getElementById('sidebarName').textContent = user.name;
+    })();
+
+    function exportReport() { alert('Función de exportación PDF — próximamente disponible'); }
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'safi-analisis-' + (data.id || 'export') + '.json';
+      a.click();
+    }
+    function shareClient() { alert('Función de compartir con cliente — próximamente disponible'); }
+    function logout() { localStorage.clear(); window.location.href = '/'; }
+
+    render();
+  </script>
+</body>
+</html>

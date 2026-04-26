@@ -1,0 +1,42 @@
+{
+  "consulta": "Soy autónomo con ingresos de €25.000 anuales. Tengo una factura de €800 por servicios profesionales (consultoría IT). ¿Puedo deducir estos €800 como gasto de mi actividad?",
+  "resultado_validacion": {
+    "permitido": true,
+    "clasificacion": "moderado",
+    "puntuacion_riesgo": 15
+  },
+  "detalles": {
+    "razonamiento": "El gasto de €800 por servicios profesionales de consultoría IT es claramente deducible como gasto de actividad económica para un autónomo. La solicitud cumple todos los requisitos legales: (1) Existe nexo causal claro entre el gasto y la actividad profesional; (2) Documentación suficiente mediante factura; (3) El gasto representa un 3.2% de los ingresos totales (€800/€25.000), muy por debajo del límite de vigilancia del 45%; (4) El monto es normal y proporcional. El riesgo es clasificado como MODERADO únicamente porque los gastos de servicios profesionales externos entran en el área de auditoría general de actividades económicas, aunque con baja probabilidad de cuestionamiento dado que está bien documentado y dentro de parámetros normales.",
+    "condiciones_aplicables": [
+      "Gasto debe estar documentado con factura emitida por el prestador (cumplido)",
+      "Gasto debe tener nexo causal con la actividad profesional (consultoría IT para actividad profesional - cumplido)",
+      "Gasto no debe exceder el 45% de los ingresos totales del ejercicio (3.2% - cumplido)",
+      "La deducción se aplica en el régimen de estimación directa o simplificada según corresponda",
+      "Documentación debe conservarse para posible auditoría de AEAT"
+    ],
+    "referencias_normativas": [
+      "Art. 146-160 Ley IRPF 45/2022: Rentas de Actividades Económicas - Base imponible: ingresos menos gastos deducibles",
+      "Art. 25 RD 304/2004: Gastos Deducibles - Gastos necesarios para obtención de rendimiento de actividad económica",
+      "Art. 26 RD 304/2004: Límites de Deducción - Gastos mixtos solo deducible parte profesional con justificación; límite general 45% de ingresos",
+      "Ordenanza AEAT 2025: Documentación Exigida - Gastos profesionales requieren factura/recibo",
+      "Instrucción AEAT 2025: Modelo 100, Módulo 4 - Rendimientos de actividades económicas"
+    ]
+  },
+  "matriz_riesgo_desglose": {
+    "inconsistencias_normativas": 0,
+    "documentacion": "completa",
+    "area_auditar": "media",
+    "probable_auditar": false,
+    "puntos_riesgo": 15,
+    "factor_documentacion": 0,
+    "factor_area_auditoria": 5,
+    "factor_magnitud_cambio": 2,
+    "factor_inconsistencias": 0,
+    "factor_antecedentes": 0,
+    "factor_sanciones": 0,
+    "probabilidad_auditoria_porcentaje": 8
+  },
+  "escalada_requerida": false,
+  "razon_escalada": null,
+  "recomendaciones": "1. Conserve la factura original del proveedor como comprobante de gasto. 2. Si el gasto incluyera componente personal mixto (ej: si algún porcentaje fuera para uso personal no profesional), documente y justifique el porcentaje de uso estrictamente profesional. En este caso (consultoría IT para actividad profesional), es 100% deducible sin necesidad de justificación adicional. 3. La deducción se reporta en el Modelo 100, en la sección de rendimientos de actividades económicas, línea correspondiente a gastos de servicios externos. 4. No hay riesgo de sanción fiscal - el cambio está completamente conforme a normativa. 5. Consideración estratégica: Si acumula múltiples gastos a lo largo del año, mantenga registro detallado para demostrar patrón normal de gastos profesionales en caso de auditoría."
+}

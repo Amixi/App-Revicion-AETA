@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFI — Resultados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    /* ── TOKENS (idénticos al dashboard) ── */
+    :root {
+      --teal-50:  #f0fdfc;
+      --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-400: #2dd4bf;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+
+      --bg:           #f8fafb;
+      --surface:      #ffffff;
+      --surface-2:    #f3f6f7;
+      --border:       #e8edf0;
+      --border-light: #f0f4f5;
+
+      --txt-1: #111827;
+      --txt-2: #6b7280;
+      --txt-3: #9ca3af;
+
+      --accent:    var(--teal-500);
+      --accent-bg: var(--teal-50);
+      --accent-mid: var(--teal-100);
+
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red:   #ef4444;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+      --shadow:    0 4px 16px rgba(0,0,0,.08);
+
+      --sidebar-w: 220px;
+      --radius:    12px;
+      --radius-sm: 8px;
+    }
+    [data-theme="dark"] {
+      --bg:          #0d1117;
+      --surface:     #161b22;
+      --surface-2:   #1c2128;
+      --border:      #30363d;
+      --border-light:#21262d;
+      --txt-1: #e6edf3;
+      --txt-2: #8b949e;
+      --txt-3: #484f58;
+      --accent-bg:  rgba(20,184,166,.10);
+      --accent-mid: rgba(20,184,166,.18);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.3);
+      --shadow:    0 4px 16px rgba(0,0,0,.3);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--txt-1);
+      display: flex;
+      min-height: 100vh;
+      transition: background .25s, color .25s;
+    }
+
+    /* ── SIDEBAR (idéntico al dashboard) ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 10;
+    }
+    .logo { padding: 24px 20px 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-light); }
+    .logo-dot { width: 28px; height: 28px; background: var(--accent); border-radius: 8px; display: grid; place-items: center; font-size: 14px; flex-shrink: 0; }
+    .logo-name { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.02em; }
+    .logo-tag  { font-size: 10px; color: var(--accent); font-weight: 500; letter-spacing: .03em; }
+    nav { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 1px; }
+    .nav-label { font-size: 10px; font-weight: 500; color: var(--txt-3); letter-spacing: .07em; text-transform: uppercase; padding: 14px 8px 6px; }
+    .nav-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-sm); color: var(--txt-2); font-size: 13.5px; font-weight: 400; text-decoration: none; transition: all .15s; cursor: pointer; }
+    .nav-link:hover { background: var(--surface-2); color: var(--txt-1); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 500; }
+    .nav-icon { width: 16px; height: 16px; flex-shrink: 0; opacity: .7; }
+    .nav-link.active .nav-icon { opacity: 1; }
+    .sidebar-footer { padding: 16px; border-top: 1px solid var(--border-light); }
+    .user-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--radius-sm); cursor: pointer; transition: background .15s; }
+    .user-row:hover { background: var(--surface-2); }
+    .avatar { width: 30px; height: 30px; background: var(--accent-mid); border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--accent); flex-shrink: 0; }
+    .user-name { font-size: 13px; font-weight: 500; color: var(--txt-1); }
+    .user-sub  { font-size: 11px; color: var(--txt-3); margin-top: 1px; }
+
+    /* ── MAIN ── */
+    .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; overflow-y: auto; }
+
+    /* ── TOPBAR ── */
+    .topbar { position: sticky; top: 0; z-index: 5; height: 58px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; }
+    .topbar-title { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.01em; }
+    .topbar-sub   { font-size: 12px; color: var(--txt-3); margin-top: 1px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .toggle-pill { display: flex; align-items: center; gap: 7px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; padding: 5px 10px 5px 7px; cursor: pointer; transition: border-color .2s; user-select: none; }
+    .toggle-pill:hover { border-color: var(--accent); }
+    .pill-track { width: 28px; height: 16px; background: var(--border); border-radius: 8px; position: relative; transition: background .25s; }
+    [data-theme="dark"] .pill-track { background: var(--accent); }
+    .pill-thumb { width: 12px; height: 12px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform .25s cubic-bezier(.4,0,.2,1); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    [data-theme="dark"] .pill-thumb { transform: translateX(12px); }
+    .pill-label { font-size: 12px; color: var(--txt-2); font-weight: 500; }
+
+    /* ── Page layout ─────────────────────────────── */
+    .page { padding: 32px 28px 60px; }
+
+    /* ── Hero result ─────────────────────────────── */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .hero-top {
+      background: linear-gradient(135deg, var(--teal-600) 0%, #0a7c72 100%);
+      padding: 32px 36px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 28px;
+      align-items: center;
+    }
+
+    /* Score ring */
+    .score-ring-wrap { position: relative; width: 120px; height: 120px; flex-shrink: 0; }
+    .score-ring-wrap svg { transform: rotate(-90deg); }
+    .score-track { fill: none; stroke: rgba(255,255,255,.2); stroke-width: 10; }
+    .score-fill {
+      fill: none;
+      stroke: #fff;
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 314;
+      stroke-dashoffset: 314;
+      transition: stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1);
+    }
+    .score-center {
+      position: absolute;
+      inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .score-number { font-size: 32px; font-weight: 700; color: #fff; line-height: 1; }
+    .score-max { font-size: 12px; color: rgba(255,255,255,.7); }
+
+    /* Hero text */
+    .hero-text {}
+    .hero-eyebrow { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+    .hero-title { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .hero-desc { font-size: 13.5px; color: rgba(255,255,255,.8); line-height: 1.5; max-width: 360px; }
+    .hero-band {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px; font-weight: 600; color: #fff;
+      backdrop-filter: blur(4px);
+      margin-top: 12px;
+    }
+
+    /* Savings highlight */
+    .savings-highlight {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .savings-label { font-size: 11px; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
+    .savings-amount { font-size: 40px; font-weight: 700; color: #fff; line-height: 1; }
+    .savings-sub { font-size: 12px; color: rgba(255,255,255,.7); margin-top: 2px; }
+
+    /* Hero bottom bar */
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+    .hero-meta-item {
+      flex: 1;
+      padding: 14px 20px;
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .hero-meta-item:last-child { border-right: none; }
+    .meta-label { font-size: 10.5px; font-weight: 600; color: var(--txt-3); text-transform: uppercase; letter-spacing: .06em; }
+    .meta-value { font-size: 13.5px; font-weight: 600; color: var(--txt-1); }
+
+    /* ── Section ─────────────────────────────────── */
+    .section-title {
+      font-size: 15px; font-weight: 700; color: var(--txt-1);
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-title svg { stroke: var(--teal-600); }
+
+    /* ── Opp cards ───────────────────────────────── */
+    .opp-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .opp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      align-items: center;
+      gap: 0;
+      overflow: hidden;
+      transition: box-shadow .2s, border-color .2s;
+    }
+    .opp-card:hover { border-color: var(--teal-500); box-shadow: var(--shadow); }
+    .opp-num {
+      width: 52px;
+      align-self: stretch;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--teal-600);
+      border-right: 1px solid var(--border);
+    }
+    .opp-body { padding: 16px 18px; }
+    .opp-name { font-size: 14px; font-weight: 600; color: var(--txt-1); margin-bottom: 3px; }
+    .opp-desc { font-size: 12.5px; color: var(--txt-2); margin-bottom: 8px; }
+    .opp-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .opp-tag {
+      font-size: 11px; font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--txt-3);
+    }
+    .opp-tag.easy { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
+    .opp-tag.med { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+    .opp-tag.hard { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
+    [data-theme="dark"] .opp-tag.easy { background: rgba(34,197,94,.1); border-color: rgba(34,197,94,.3); color: #4ade80; }
+    [data-theme="dark"] .opp-tag.med { background: rgba(245,158,11,.1); border-color: rgba(245,158,11,.3); color: #fcd34d; }
+    [data-theme="dark"] .opp-tag.hard { background: rgba(239,68,68,.1); border-color: rgba(239,68,68,.3); color: #f87171; }
+    .opp-savings {
+      padding: 16px 20px 16px 0;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .opp-amount { font-size: 20px; font-weight: 700; color: var(--teal-600); }
+    .opp-amount-label { font-size: 11px; color: var(--txt-3); }
+
+    /* ── Bottom grid ─────────────────────────────── */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px; font-weight: 600; color: var(--txt-1);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card-header svg { stroke: var(--teal-600); }
+    .card-body { padding: 16px 20px; }
+
+    /* Risk breakdown */
+    .risk-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .risk-label-text { font-size: 12.5px; color: var(--txt-2); width: 120px; flex-shrink: 0; }
+    .risk-bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .risk-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--teal-500);
+      transition: width 1s ease;
+    }
+    .risk-pct { font-size: 12px; font-weight: 600; color: var(--txt-2); width: 36px; text-align: right; }
+
+    /* Steps */
+    .steps-list { display: flex; flex-direction: column; gap: 0; }
+    .step-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-num {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-done { background: var(--teal-500); color: #fff; }
+    .step-todo { background: var(--surface-2); color: var(--txt-3); border: 1.5px solid var(--border); }
+    .step-text {}
+    .step-title { font-size: 13px; font-weight: 600; color: var(--txt-1); }
+    .step-desc { font-size: 12px; color: var(--txt-3); margin-top: 2px; }
+
+    /* ── CTA banner ──────────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--teal-600) 0%, #0a7c72 100%);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .cta-text { color: #fff; }
+    .cta-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .cta-desc { font-size: 13px; color: rgba(255,255,255,.8); }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff;
+      color: var(--teal-700);
+      padding: 10px 20px;
+      border-radius: 7px;
+      font-size: 13.5px; font-weight: 700;
+      cursor: pointer; border: none;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: .15s;
+    }
+    .btn-white:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+
+    /* ── Disclaimer ──────────────────────────────── */
+    .disclaimer {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 11.5px;
+      color: var(--txt-3);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 720px) {
+      .hero-top { grid-template-columns: 1fr; gap: 20px; }
+      .savings-highlight { text-align: left; }
+      .bottom-grid { grid-template-columns: 1fr; }
+      .hero-meta { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Sidebar ────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-dot">🎯</div>
+      <div>
+        <div class="logo-name">SAFI</div>
+        <div class="logo-tag">Mi declaración</div>
+      </div>
+    </div>
+    <nav>
+      <span class="nav-label">Principal</span>
+      <a class="nav-link" href="/dashboard-ciudadano">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Inicio
+      </a>
+      <a class="nav-link" href="/analisis-ciudadano">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        Mi análisis
+      </a>
+      <a class="nav-link active" href="/resultados-ciudadano">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Oportunidades
+      </a>
+      <a class="nav-link" href="/analisis-ciudadano">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+        Documentos
+      </a>
+      <span class="nav-label">Ayuda</span>
+      <a class="nav-link" href="/resultados-ciudadano">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Guía fiscal
+      </a>
+      <a class="nav-link" onclick="alert('Función próximamente disponible')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Contactar asesor
+      </a>
+      <span class="nav-label">Cuenta</span>
+      <a class="nav-link" onclick="logout()">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Salir
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-row">
+        <div class="avatar" id="sidebarAvatar">UC</div>
+        <div>
+          <div class="user-name" id="sidebarName">Usuario Ciudadano</div>
+          <div class="user-sub">IRPF 2025</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main ──────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">Resultados del análisis</div>
+        <div class="topbar-sub">Declaración IRPF 2025 · Plazo: 30 de junio</div>
+      </div>
+      <div class="topbar-right">
+        <div class="toggle-pill" onclick="toggleTheme()">
+          <div class="pill-track"><div class="pill-thumb"></div></div>
+          <span class="pill-label" id="themeLabel">Claro</span>
+        </div>
+        <a href="/analisis-ciudadano" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);color:var(--txt-2);text-decoration:none;background:transparent;transition:.15s;">Nuevo análisis</a>
+      </div>
+    </header>
+
+  <!-- ── Page ───────────────────────────────────── -->
+  <div class="page">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-top">
+
+        <!-- Score ring -->
+        <div class="score-ring-wrap">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle class="score-track" cx="60" cy="60" r="50"/>
+            <circle class="score-fill" id="scoreArc" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="score-center">
+            <div class="score-number" id="scoreNumber">—</div>
+            <div class="score-max">/ 100</div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="hero-text">
+          <div class="hero-eyebrow">Análisis IRPF completado</div>
+          <div class="hero-title">Tu situación fiscal</div>
+          <div class="hero-desc" id="heroBandDesc">Procesando resultados...</div>
+          <div class="hero-band" id="heroBand">Calculando...</div>
+        </div>
+
+        <!-- Savings -->
+        <div class="savings-highlight">
+          <div class="savings-label">Ahorro potencial</div>
+          <div class="savings-amount" id="heroSavings">€—</div>
+          <div class="savings-sub">en deducciones identificadas</div>
+        </div>
+
+      </div>
+
+      <!-- Meta bar -->
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="meta-label">ID Análisis</span>
+          <span class="meta-value" id="metaId">—</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="meta-label">Fecha</span>
+          <span class="meta-value" id="metaFecha">—</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="meta-label">Oportunidades</span>
+          <span class="meta-value" id="metaOpp">—</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="meta-label">Escalación</span>
+          <span class="meta-value" id="metaEscal">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Oportunidades -->
+    <div class="section-title">
+      <svg width="18" height="18" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      Oportunidades de Ahorro
+    </div>
+    <div class="opp-grid" id="oppGrid">
+      <!-- Generado por JS -->
+    </div>
+
+    <!-- Bottom grid -->
+    <div class="bottom-grid">
+
+      <!-- Distribución de riesgo -->
+      <div class="card">
+        <div class="card-header">
+          <svg width="16" height="16" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10C8.5 21.5 5 17 5 12V6l7-4z"/></svg>
+          Detalle del Riesgo Fiscal
+        </div>
+        <div class="card-body">
+          <div class="risk-row">
+            <span class="risk-label-text">Regularidad</span>
+            <div class="risk-bar-track"><div class="risk-bar-fill" style="width:0%" id="bar1"></div></div>
+            <span class="risk-pct" id="pct1">—</span>
+          </div>
+          <div class="risk-row">
+            <span class="risk-label-text">Documentación</span>
+            <div class="risk-bar-track"><div class="risk-bar-fill" style="width:0%" id="bar2"></div></div>
+            <span class="risk-pct" id="pct2">—</span>
+          </div>
+          <div class="risk-row">
+            <span class="risk-label-text">Deducciones</span>
+            <div class="risk-bar-track"><div class="risk-bar-fill" style="width:0%" id="bar3"></div></div>
+            <span class="risk-pct" id="pct3">—</span>
+          </div>
+          <div class="risk-row">
+            <span class="risk-label-text">Complejidad</span>
+            <div class="risk-bar-track"><div class="risk-bar-fill" style="width:0%" id="bar4"></div></div>
+            <span class="risk-pct" id="pct4">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Próximos pasos -->
+      <div class="card">
+        <div class="card-header">
+          <svg width="16" height="16" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Próximos Pasos
+        </div>
+        <div class="card-body">
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-num step-done">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="step-text">
+                <div class="step-title">Análisis completado</div>
+                <div class="step-desc">Tu situación fiscal ha sido evaluada</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num step-done">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="step-text">
+                <div class="step-title">Oportunidades identificadas</div>
+                <div class="step-desc">Deducciones aplicables detectadas</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num step-todo">3</div>
+              <div class="step-text">
+                <div class="step-title">Reunir documentación</div>
+                <div class="step-desc">Certificados y justificantes de deducciones</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num step-todo">4</div>
+              <div class="step-text">
+                <div class="step-title">Presentar declaración</div>
+                <div class="step-desc">Antes del 30 de junio de 2025</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-banner" id="ctaBanner">
+      <div class="cta-text">
+        <div class="cta-title">¿Quieres maximizar tu ahorro?</div>
+        <div class="cta-desc">Un asesor fiscal puede revisar tu caso y encontrar deducciones adicionales</div>
+      </div>
+      <a href="#" class="btn-white">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        Hablar con un asesor
+      </a>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Aviso:</strong> Este análisis es orientativo y no constituye asesoramiento fiscal oficial. Los importes de ahorro son estimaciones basadas en la información proporcionada. Consulta con un asesor certificado antes de presentar tu declaración.
+    </div>
+
+  </div><!-- /page -->
+  </main><!-- /main -->
+
+  <script>
+    // Auth guard + datos de usuario
+    (function() {
+      const user = JSON.parse(localStorage.getItem('safi_user') || 'null');
+      if (!user || user.type !== 'ciudadano') { window.location.href = '/'; return; }
+      const initials = user.name.split(' ').slice(0,2).map(w => w[0]).join('').toUpperCase();
+      document.getElementById('sidebarAvatar').textContent = initials;
+      document.getElementById('sidebarName').textContent = user.name;
+    })();
+
+    function logout() { localStorage.clear(); window.location.href = '/'; }
+
+    // ── Theme ─────────────────────────────────────
+    const savedTheme = localStorage.getItem('safi_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeUI(savedTheme);
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeLabel').textContent = isDark ? 'Claro' : 'Oscuro';
+      localStorage.setItem('safi_theme', isDark ? 'light' : 'dark');
+    }
+    function updateThemeUI(t) {
+      document.getElementById('themeLabel').textContent = t === 'dark' ? 'Oscuro' : 'Claro';
+    }
+
+    // ── Load analysis ─────────────────────────────
+    const raw = localStorage.getItem('safi_ciudadano_analysis') || localStorage.getItem('safi_analysis');
+    let data = null;
+
+    if (raw) {
+      try { data = JSON.parse(raw); } catch(e) {}
+    }
+
+    // Fallback demo data
+    if (!data) {
+      data = {
+        id: 'analysis_demo',
+        risk_score: 12,
+        risk_band: '🟢 VERDE',
+        opportunities: [
+          { id: 'opp_1', name: 'Deducción por Vivienda Habitual', score: 8, savings: 1125, desc: 'Préstamo hipotecario anterior a 2013. Puedes deducir hasta el 15% de las cantidades amortizadas.', difficulty: 'easy' },
+          { id: 'opp_2', name: 'Donativo a ONG', score: 12, savings: 225, desc: 'Donativos a entidades acogidas a la Ley 49/2002. Deducción del 80% sobre los primeros €150.', difficulty: 'easy' },
+          { id: 'opp_3', name: 'Plan de Pensiones', score: 15, savings: 420, desc: 'Aportaciones a planes de pensiones. Reducción en la base imponible hasta €1.500 anuales.', difficulty: 'med' }
+        ],
+        total_savings: 1770,
+        escalation_required: false
+      };
+    }
+
+    // ── Render ────────────────────────────────────
+    function render() {
+      const score = data.risk_score || 0;
+      const band = data.risk_band || '—';
+      const opps = data.opportunities || [];
+      const savings = data.total_savings || opps.reduce((s, o) => s + (o.savings || 0), 0);
+      const escalation = data.escalation_required;
+
+      // Score ring
+      document.getElementById('scoreNumber').textContent = score;
+      const arc = 314 - (score / 100) * 314;
+      setTimeout(() => {
+        document.getElementById('scoreArc').style.strokeDashoffset = arc;
+      }, 200);
+
+      // Band color on arc
+      const fillEl = document.getElementById('scoreArc');
+      if (score <= 30) fillEl.style.stroke = '#4ade80';
+      else if (score <= 60) fillEl.style.stroke = '#fbbf24';
+      else fillEl.style.stroke = '#f87171';
+
+      // Band text
+      const bandDescMap = {
+        verde: 'Tu situación fiscal es favorable. Bajo nivel de riesgo y buenas oportunidades de ahorro detectadas.',
+        amarillo: 'Tu situación fiscal presenta algunos aspectos a revisar. Te recomendamos atender las oportunidades indicadas.',
+        rojo: 'Se han detectado factores de riesgo importantes. Es recomendable consultar con un asesor fiscal.'
+      };
+      const bandKey = band.toLowerCase().includes('verde') ? 'verde'
+        : band.toLowerCase().includes('amarillo') || band.toLowerCase().includes('naranja') ? 'amarillo' : 'rojo';
+
+      document.getElementById('heroBandDesc').textContent = bandDescMap[bandKey];
+      document.getElementById('heroBand').textContent = band;
+
+      // Savings
+      document.getElementById('heroSavings').textContent = '€' + savings.toLocaleString('es-ES');
+
+      // Meta
+      document.getElementById('metaId').textContent = (data.id || '—').replace('analysis_', '#');
+      document.getElementById('metaFecha').textContent = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+      document.getElementById('metaOpp').textContent = opps.length + ' identificadas';
+      document.getElementById('metaEscal').textContent = escalation ? '⚠ Requerida' : '✓ No requerida';
+
+      // Opp grid
+      const diffLabel = { easy: 'Fácil de aplicar', med: 'Requiere gestión', hard: 'Compleja' };
+      const diffClass = { easy: 'easy', med: 'med', hard: 'hard' };
+      const numLabels = ['①', '②', '③', '④', '⑤'];
+
+      document.getElementById('oppGrid').innerHTML = opps.map((o, i) => `
+        <div class="opp-card">
+          <div class="opp-num">${i + 1}</div>
+          <div class="opp-body">
+            <div class="opp-name">${o.name}</div>
+            <div class="opp-desc">${o.desc || 'Deducción fiscal aplicable a tu situación.'}</div>
+            <div class="opp-tags">
+              <span class="opp-tag ${diffClass[o.difficulty || 'easy']}">${diffLabel[o.difficulty || 'easy']}</span>
+              <span class="opp-tag">Score: ${o.score || '—'}</span>
+            </div>
+          </div>
+          <div class="opp-savings">
+            <div class="opp-amount">€${(o.savings || 0).toLocaleString('es-ES')}</div>
+            <div class="opp-amount-label">ahorro est.</div>
+          </div>
+        </div>
+      `).join('');
+
+      // Risk bars (simulated breakdown)
+      const bars = [
+        { id: 'bar1', pctId: 'pct1', val: Math.max(5, 30 - score) },
+        { id: 'bar2', pctId: 'pct2', val: Math.max(5, 25 - score / 2) },
+        { id: 'bar3', pctId: 'pct3', val: Math.max(5, score) },
+        { id: 'bar4', pctId: 'pct4', val: Math.max(5, score / 2 + 5) },
+      ];
+      setTimeout(() => {
+        bars.forEach(b => {
+          document.getElementById(b.id).style.width = b.val + '%';
+          document.getElementById(b.pctId).textContent = Math.round(b.val) + '%';
+        });
+      }, 400);
+
+      // CTA: hide if escalation required (asesor shown instead)
+      if (escalation) {
+        document.getElementById('ctaBanner').style.background = 'linear-gradient(135deg, #dc2626 0%, #991b1b 100%)';
+        document.querySelector('.cta-title').textContent = '⚠ Tu caso requiere revisión por asesor';
+        document.querySelector('.cta-desc').textContent = 'Hemos detectado factores que requieren atención profesional urgente.';
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "consulta": "Vendí acciones en bolsa este año. Ganancia: €5.000. Tengo documentación del broker confirmando la operación. ¿Debo declararla? ¿Qué riesgo?",
+  "resultado_validacion": {
+    "permitido": true,
+    "clasificacion": "moderado",
+    "puntuacion_riesgo": 15
+  },
+  "detalles": {
+    "razonamiento": "Las ganancias patrimoniales derivadas de la venta de acciones están explícitamente reguladas en los Art. 132-145 de la Ley IRPF 45/2022. Una ganancia de €5.000 por transmisión de valores mobiliarios es totalmente legal y debe ser declarada obligatoriamente. El usuario tiene documentación del broker, lo que constituye justificante completo. La puntuación de riesgo es moderada (15/100) porque AEAT realiza cruces automáticos con brokers, pero la cantidad es normal, está documentada, y el usuario declara la operación. No hay ocultación ni inconsistencias.",
+    "condiciones_aplicables": [
+      "Obligación de declarar ganancias patrimoniales en Modelo 100 (Art. 132-145 Ley IRPF)",
+      "Se declara en casilla 0020 (ganancias largo plazo) o 0022 (ganancias corto plazo) según período tenencia",
+      "Período de tenencia: si >= 1 año = largo plazo (0% reducción); si < 1 año = corto plazo (0% reducción)",
+      "Documentación del broker es suficiente para auditoría",
+      "Si hay pérdidas patrimoniales de años anteriores, pueden compensarse con esta ganancia"
+    ],
+    "referencias_normativas": [
+      "Art. 132-145 Ley IRPF 45/2022: Ganancias y Pérdidas Patrimoniales",
+      "Art. 122-131 Ley IRPF 45/2022: Rendimientos del Capital Mobiliario",
+      "RD 304/2004 Art. 31-45: Tratamiento de Pérdidas y Compensación",
+      "Instrucción AEAT 2025, Modelo 100 Módulo 3: Ganancias/Pérdidas Patrimoniales (casillas 0020-0022)",
+      "Ordenanza AEAT 2025: Documentación de operaciones bursátiles (broker como fuente fiable)"
+    ]
+  },
+  "matriz_riesgo_desglose": {
+    "factor_documentacion": {
+      "puntos": 0,
+      "situacion": "Documentación completa (confirmación del broker)"
+    },
+    "factor_area_auditoria": {
+      "puntos": 10,
+      "razon": "Ganancias patrimoniales bajo atención fiscal (AEAT cruza con brokers)",
+      "probabilidad_auditoria": "5-15%"
+    },
+    "factor_magnitud_cambio": {
+      "puntos": 5,
+      "cambio_porcentaje": "Estimado 5-15% (depende base imponible total)",
+      "rango": "€5.000-€50.000"
+    },
+    "factor_inconsistencias_normativas": {
+      "puntos": 0,
+      "situacion": "Ninguna inconsistencia, operación conforme"
+    },
+    "factor_antecedentes_sanciones": {
+      "puntos": 0,
+      "situacion": "No hay indicios de sanciones previas (asumido en ausencia de información)"
+    },
+    "documentacion": "completa",
+    "area_auditar": "media",
+    "probable_auditar": false,
+    "puntos_riesgo": 15
+  },
+  "escalada_requerida": false,
+  "razon_escalada": null,
+  "recomendaciones": "1. Declara la ganancia patrimonial de €5.000 en la casilla correspondiente del Modelo 100 (2025). 2. Especifica el período de tenencia: si las acciones se tenían > 1 año = largo plazo (casilla 0020); si < 1 año = corto plazo (casilla 0022). 3. Adjunta en declaración la documentación del broker. 4. Si en años anteriores ha tenido pérdidas patrimoniales no compensadas, considera aplicarlas contra esta ganancia de €5.000 (Art. 132-145 Ley IRPF). 5. Riesgo muy bajo si documentación está clara y broker es regulado (no hay fraude).",
+  "validaciones_internas": {
+    "conformidad_ley": "Conforme - Art. 132-145 Ley IRPF 45/2022",
+    "conformidad_reglamento": "Conforme - RD 304/2004",
+    "documentacion_suficiente": "SÍ - Broker como fuente fiable",
+    "montos_dentro_limites": "SÍ - Sin límites específicos para ganancias",
+    "compatibilidad_deducciones": "N/A - No aplica deducción"
+  }
+}
