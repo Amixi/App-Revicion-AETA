@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFI — Contactar Asesor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --teal-50:  #f0fdfc; --teal-100: #ccfbf1; --teal-400: #2dd4bf;
+      --teal-500: #14b8a6; --teal-600: #0d9488;
+      --bg: #f8fafb; --surface: #ffffff; --surface-2: #f3f6f7;
+      --border: #e8edf0; --border-light: #f0f4f5;
+      --txt-1: #111827; --txt-2: #6b7280; --txt-3: #9ca3af;
+      --accent: var(--teal-500); --accent-bg: var(--teal-50); --accent-mid: var(--teal-100);
+      --green: #10b981; --amber: #f59e0b; --red: #ef4444;
+      --sidebar-w: 220px; --radius: 12px; --radius-sm: 8px;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117; --surface: #161b22; --surface-2: #1c2128;
+      --border: #30363d; --border-light: #21262d;
+      --txt-1: #e6edf3; --txt-2: #8b949e; --txt-3: #484f58;
+      --accent-bg: rgba(20,184,166,.10); --accent-mid: rgba(20,184,166,.18);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Inter', sans-serif; font-size: 14px; background: var(--bg); color: var(--txt-1); display: flex; min-height: 100vh; transition: background .25s, color .25s; }
+
+    .sidebar { width: var(--sidebar-w); min-height: 100vh; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; z-index: 10; }
+    .logo { padding: 24px 20px 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-light); }
+    .logo-dot { width: 28px; height: 28px; background: var(--accent); border-radius: 8px; display: grid; place-items: center; font-size: 14px; flex-shrink: 0; }
+    .logo-name { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.02em; }
+    .logo-tag  { font-size: 10px; color: var(--accent); font-weight: 500; letter-spacing: .03em; }
+    nav { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 1px; }
+    .nav-label { font-size: 10px; font-weight: 500; color: var(--txt-3); letter-spacing: .07em; text-transform: uppercase; padding: 14px 8px 6px; }
+    .nav-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-sm); color: var(--txt-2); font-size: 13.5px; font-weight: 400; text-decoration: none; transition: all .15s; cursor: pointer; }
+    .nav-link:hover { background: var(--surface-2); color: var(--txt-1); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 500; }
+    .nav-icon { width: 16px; height: 16px; flex-shrink: 0; opacity: .7; }
+    .nav-link.active .nav-icon { opacity: 1; }
+    .sidebar-footer { padding: 16px; border-top: 1px solid var(--border-light); }
+    .user-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--radius-sm); cursor: pointer; transition: background .15s; }
+    .user-row:hover { background: var(--surface-2); }
+    .avatar { width: 30px; height: 30px; background: var(--accent-mid); border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--accent); flex-shrink: 0; }
+    .user-name { font-size: 13px; font-weight: 500; color: var(--txt-1); }
+    .user-sub  { font-size: 11px; color: var(--txt-3); margin-top: 1px; }
+
+    .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; overflow-y: auto; }
+    .topbar { position: sticky; top: 0; z-index: 5; height: 58px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; gap: 16px; }
+    .topbar-title { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.01em; }
+    .topbar-sub   { font-size: 12px; color: var(--txt-3); margin-top: 1px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .toggle-pill { display: flex; align-items: center; gap: 7px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; padding: 5px 10px 5px 7px; cursor: pointer; transition: border-color .2s; user-select: none; }
+    .toggle-pill:hover { border-color: var(--accent); }
+    .pill-track { width: 28px; height: 16px; background: var(--border); border-radius: 8px; position: relative; transition: background .25s; }
+    [data-theme="dark"] .pill-track { background: var(--accent); }
+    .pill-thumb { width: 12px; height: 12px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform .25s cubic-bezier(.4,0,.2,1); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    [data-theme="dark"] .pill-thumb { transform: translateX(12px); }
+    .pill-label { font-size: 12px; color: var(--txt-2); font-weight: 500; }
+
+    .content { padding: 28px; display: flex; flex-direction: column; gap: 20px; max-width: 860px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .card-header { padding: 18px 22px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 12px; }
+    .card-icon { width: 34px; height: 34px; background: var(--accent-bg); border-radius: var(--radius-sm); display: grid; place-items: center; flex-shrink: 0; }
+    .card-icon svg { stroke: var(--accent); }
+    .card-title { font-size: 14px; font-weight: 600; color: var(--txt-1); }
+    .card-desc  { font-size: 12px; color: var(--txt-3); margin-top: 2px; }
+    .card-body  { padding: 22px; }
+
+    /* ASESORES DISPONIBLES */
+    .asesores-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-bottom: 0; }
+    .asesor-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      cursor: pointer;
+      transition: border-color .15s, transform .15s;
+    }
+    .asesor-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .asesor-card.selected { border-color: var(--accent); background: var(--accent-bg); }
+    .asesor-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-mid); display: grid; place-items: center; font-size: 16px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+    .asesor-name { font-size: 14px; font-weight: 600; color: var(--txt-1); margin-bottom: 2px; }
+    .asesor-spec { font-size: 12px; color: var(--txt-3); margin-bottom: 8px; }
+    .asesor-stars { color: var(--amber); font-size: 12px; }
+    .asesor-dispon { font-size: 11px; color: var(--green); font-weight: 500; margin-top: 6px; }
+
+    /* FORMULARIO */
+    .form-stack { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 12px; font-weight: 600; color: var(--txt-2); text-transform: uppercase; letter-spacing: .04em; }
+    input[type="text"], select, textarea {
+      padding: 10px 13px; border: 1.5px solid var(--border); border-radius: 7px;
+      background: var(--surface); color: var(--txt-1);
+      font-family: 'Inter', sans-serif; font-size: 13.5px;
+      transition: border-color .2s; outline: none; width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,184,166,.1); }
+    textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
+    select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
+
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px; background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background .15s; }
+    .btn-primary:hover { background: var(--teal-600); }
+
+    /* ESTADO ENVIADO */
+    .sent-state { display: none; text-align: center; padding: 32px 20px; }
+    .sent-icon { font-size: 42px; margin-bottom: 12px; }
+    .sent-title { font-size: 17px; font-weight: 700; color: var(--txt-1); margin-bottom: 6px; }
+    .sent-desc  { font-size: 13px; color: var(--txt-2); line-height: 1.6; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-dot">🎯</div>
+    <div>
+      <div class="logo-name">SAFI</div>
+      <div class="logo-tag">Mi declaración</div>
+    </div>
+  </div>
+  <nav>
+    <span class="nav-label">Principal</span>
+    <a class="nav-link" href="/dashboard-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Inicio
+    </a>
+    <a class="nav-link" href="/analisis-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+      Mi análisis
+    </a>
+    <a class="nav-link" href="/resultados-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Resultados
+    </a>
+    <a class="nav-link" href="/oportunidades-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Oportunidades
+    </a>
+    <a class="nav-link" href="/documentos-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+      Documentos
+    </a>
+    <span class="nav-label">Ayuda</span>
+    <a class="nav-link" href="/guia-fiscal-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Guía fiscal
+    </a>
+    <a class="nav-link active" href="/contactar-asesor-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Contactar asesor
+    </a>
+    <span class="nav-label">Cuenta</span>
+    <a class="nav-link" onclick="logout()">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Salir
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="avatar" id="sidebarAvatar">UC</div>
+      <div>
+        <div class="user-name" id="sidebarName">Usuario Ciudadano</div>
+        <div class="user-sub">IRPF 2025</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <div class="topbar-title">Contactar asesor</div>
+      <div class="topbar-sub">Consulta con un profesional fiscal</div>
+    </div>
+    <div class="topbar-right">
+      <div class="toggle-pill" onclick="toggleTheme()">
+        <div class="pill-track"><div class="pill-thumb"></div></div>
+        <span class="pill-label" id="themeLabel">Claro</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- Asesores disponibles -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Asesores disponibles</div>
+          <div class="card-desc">Selecciona el asesor con quien deseas consultar</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="asesores-grid" id="asesoresGrid"></div>
+      </div>
+    </div>
+
+    <!-- Formulario de contacto -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Enviar consulta</div>
+          <div class="card-desc">Describe tu duda o situación fiscal</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="formContainer">
+          <div class="form-stack">
+            <div class="form-group">
+              <label>Asunto</label>
+              <select id="asunto">
+                <option value="">Selecciona el motivo de consulta</option>
+                <option>Dudas sobre la declaración de la renta</option>
+                <option>Revisión de deducciones aplicables</option>
+                <option>Planificación fiscal para el próximo año</option>
+                <option>Revisión de borrador IRPF</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Urgencia</label>
+              <select id="urgencia">
+                <option value="normal">Normal (respuesta en 48h)</option>
+                <option value="urgente">Urgente (respuesta en 24h)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Descripción de tu consulta</label>
+              <textarea id="mensaje" placeholder="Describe con detalle tu situación o duda fiscal..."></textarea>
+            </div>
+            <div>
+              <button class="btn-primary" onclick="enviarConsulta()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Enviar consulta
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="sent-state" id="sentState">
+          <div class="sent-icon">✅</div>
+          <div class="sent-title">¡Consulta enviada!</div>
+          <div class="sent-desc">Tu consulta ha sido recibida. El asesor seleccionado te responderá en el plazo indicado a través de la plataforma.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  (function() {
+    const user = JSON.parse(localStorage.getItem('safi_user') || 'null');
+    if (!user || user.type !== 'ciudadano') { window.location.href = '/'; return; }
+    const initials = user.name.split(' ').slice(0,2).map(w => w[0]).join('').toUpperCase();
+    document.getElementById('sidebarAvatar').textContent = initials;
+    document.getElementById('sidebarName').textContent = user.name;
+  })();
+
+  const savedTheme = localStorage.getItem('safi_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeUI(savedTheme);
+  function toggleTheme() {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('safi_theme', next);
+    updateThemeUI(next);
+  }
+  function updateThemeUI(t) { document.getElementById('themeLabel').textContent = t === 'dark' ? 'Oscuro' : 'Claro'; }
+  function logout() { localStorage.removeItem('safi_token'); localStorage.removeItem('safi_user'); window.location.href = '/'; }
+
+  const asesores = [
+    { iniciales: 'MA', nombre: 'María Alonso', especialidad: 'IRPF · Autónomos', estrellas: 5, disponible: true },
+    { iniciales: 'JR', nombre: 'José Rodríguez', especialidad: 'Sociedades · IRPF', estrellas: 5, disponible: true },
+    { iniciales: 'CL', nombre: 'Carmen López', especialidad: 'Patrimonio · Herencias', estrellas: 4, disponible: false },
+  ];
+
+  let asesorSeleccionado = 0;
+
+  document.getElementById('asesoresGrid').innerHTML = asesores.map((a, i) => `
+    <div class="asesor-card ${i === 0 ? 'selected' : ''}" onclick="seleccionarAsesor(this, ${i})">
+      <div class="asesor-avatar">${a.iniciales}</div>
+      <div class="asesor-name">${a.nombre}</div>
+      <div class="asesor-spec">${a.especialidad}</div>
+      <div class="asesor-stars">${'★'.repeat(a.estrellas)}${'☆'.repeat(5 - a.estrellas)}</div>
+      <div class="asesor-dispon">${a.disponible ? '● Disponible ahora' : '○ Ocupado'}</div>
+    </div>
+  `).join('');
+
+  function seleccionarAsesor(el, i) {
+    document.querySelectorAll('.asesor-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    asesorSeleccionado = i;
+  }
+
+  function enviarConsulta() {
+    const asunto = document.getElementById('asunto').value;
+    const mensaje = document.getElementById('mensaje').value.trim();
+    if (!asunto || !mensaje) { alert('Por favor completa el asunto y el mensaje.'); return; }
+    document.getElementById('formContainer').style.display = 'none';
+    document.getElementById('sentState').style.display = 'block';
+  }
+</script>
+</body>
+</html>

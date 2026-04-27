@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFI — Oportunidades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    /* ── TOKENS ── */
+    :root {
+      --teal-50:  #f0fdfc;
+      --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-400: #2dd4bf;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+
+      --bg:           #f8fafb;
+      --surface:      #ffffff;
+      --surface-2:    #f3f6f7;
+      --border:       #e8edf0;
+      --border-light: #f0f4f5;
+
+      --txt-1: #111827;
+      --txt-2: #6b7280;
+      --txt-3: #9ca3af;
+
+      --accent:     var(--teal-500);
+      --accent-bg:  var(--teal-50);
+      --accent-mid: var(--teal-100);
+
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red:   #ef4444;
+
+      --sidebar-w: 220px;
+      --radius:    12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg:          #0d1117;
+      --surface:     #161b22;
+      --surface-2:   #1c2128;
+      --border:      #30363d;
+      --border-light:#21262d;
+      --txt-1: #e6edf3;
+      --txt-2: #8b949e;
+      --txt-3: #484f58;
+      --accent-bg:  rgba(20,184,166,.10);
+      --accent-mid: rgba(20,184,166,.18);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--txt-1);
+      display: flex;
+      min-height: 100vh;
+      transition: background .25s, color .25s;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 10;
+    }
+    .logo {
+      padding: 24px 20px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .logo-dot {
+      width: 28px; height: 28px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: grid; place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .logo-name { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.02em; }
+    .logo-tag  { font-size: 10px; color: var(--accent); font-weight: 500; letter-spacing: .03em; }
+
+    nav {
+      flex: 1;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .nav-label {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--txt-3);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      padding: 14px 8px 6px;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--txt-2);
+      font-size: 13.5px;
+      font-weight: 400;
+      text-decoration: none;
+      transition: all .15s;
+      cursor: pointer;
+    }
+    .nav-link:hover { background: var(--surface-2); color: var(--txt-1); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 500; }
+    .nav-icon { width: 16px; height: 16px; flex-shrink: 0; opacity: .7; }
+    .nav-link.active .nav-icon { opacity: 1; }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+    .user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .user-row:hover { background: var(--surface-2); }
+    .avatar {
+      width: 30px; height: 30px;
+      background: var(--accent-mid);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .user-name { font-size: 13px; font-weight: 500; color: var(--txt-1); }
+    .user-sub  { font-size: 11px; color: var(--txt-3); margin-top: 1px; }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-y: auto;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: sticky; top: 0; z-index: 5;
+      height: 58px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      gap: 16px;
+    }
+    .topbar-title { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.01em; }
+    .topbar-sub   { font-size: 12px; color: var(--txt-3); margin-top: 1px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+    .toggle-pill {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 10px 5px 7px;
+      cursor: pointer;
+      transition: border-color .2s;
+      user-select: none;
+    }
+    .toggle-pill:hover { border-color: var(--accent); }
+    .pill-track { width: 28px; height: 16px; background: var(--border); border-radius: 8px; position: relative; transition: background .25s; }
+    [data-theme="dark"] .pill-track { background: var(--accent); }
+    .pill-thumb { width: 12px; height: 12px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform .25s cubic-bezier(.4,0,.2,1); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    [data-theme="dark"] .pill-thumb { transform: translateX(12px); }
+    .pill-label { font-size: 12px; color: var(--txt-2); font-weight: 500; }
+
+    /* ── CONTENT ── */
+    .content {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .page-header-left h1 {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--txt-1);
+      letter-spacing: -.02em;
+    }
+    .page-header-left p {
+      font-size: 13px;
+      color: var(--txt-3);
+      margin-top: 4px;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-icon {
+      width: 34px; height: 34px;
+      background: var(--accent-bg);
+      border-radius: var(--radius-sm);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .card-icon svg { stroke: var(--accent); }
+    .card-title { font-size: 14px; font-weight: 600; color: var(--txt-1); }
+    .card-desc  { font-size: 12px; color: var(--txt-3); margin-top: 2px; }
+    .card-body  { padding: 20px 22px; }
+
+    /* ── OPORTUNIDAD ITEM ── */
+    .oport-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .oport-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color .2s, transform .2s;
+      cursor: default;
+    }
+    .oport-item:hover { border-color: var(--teal-400); transform: translateY(-2px); }
+    .oport-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .oport-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-amber { background: #fef9c3; color: #854d0e; }
+    .badge-blue  { background: #dbeafe; color: #1e40af; }
+    [data-theme="dark"] .badge-green { background: rgba(16,185,129,.15); color: #4ade80; }
+    [data-theme="dark"] .badge-amber { background: rgba(245,158,11,.15); color: #fcd34d; }
+    [data-theme="dark"] .badge-blue  { background: rgba(59,130,246,.15); color: #93c5fd; }
+
+    .oport-icon {
+      width: 36px; height: 36px;
+      background: var(--accent-bg);
+      border-radius: var(--radius-sm);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .oport-icon svg { stroke: var(--accent); }
+    .oport-title { font-size: 14px; font-weight: 600; color: var(--txt-1); margin-bottom: 5px; }
+    .oport-desc  { font-size: 12.5px; color: var(--txt-2); line-height: 1.5; }
+    .oport-saving {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .oport-saving-label { font-size: 11px; color: var(--txt-3); font-weight: 500; }
+    .oport-saving-value { font-size: 16px; font-weight: 700; color: var(--green); }
+
+    /* ── BANNER RESUMEN ── */
+    .summary-banner {
+      background: linear-gradient(135deg, var(--teal-600) 0%, #0a7c72 100%);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .summary-banner-left h2 { font-size: 18px; font-weight: 700; color: #fff; }
+    .summary-banner-left p  { font-size: 13px; color: rgba(255,255,255,.75); margin-top: 4px; }
+    .summary-stat {
+      text-align: center;
+    }
+    .summary-stat-value { font-size: 28px; font-weight: 700; color: #fff; line-height: 1; }
+    .summary-stat-label { font-size: 11px; color: rgba(255,255,255,.7); margin-top: 4px; }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--txt-3);
+    }
+    .empty-icon { font-size: 36px; margin-bottom: 12px; }
+    .empty-title { font-size: 15px; font-weight: 600; color: var(--txt-2); margin-bottom: 6px; }
+    .empty-desc  { font-size: 13px; line-height: 1.6; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  </style>
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-dot">🎯</div>
+    <div>
+      <div class="logo-name">SAFI</div>
+      <div class="logo-tag">Mi declaración</div>
+    </div>
+  </div>
+
+  <nav>
+    <span class="nav-label">Principal</span>
+    <a class="nav-link" href="/dashboard-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Inicio
+    </a>
+    <a class="nav-link" href="/analisis-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+      Mi análisis
+    </a>
+    <a class="nav-link" href="/resultados-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Resultados
+    </a>
+    <a class="nav-link active" href="/oportunidades-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Oportunidades
+    </a>
+    <a class="nav-link" href="/documentos-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+      Documentos
+    </a>
+
+    <span class="nav-label">Ayuda</span>
+    <a class="nav-link" href="/guia-fiscal-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Guía fiscal
+    </a>
+    <a class="nav-link" href="/contactar-asesor-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Contactar asesor
+    </a>
+
+    <span class="nav-label">Cuenta</span>
+    <a class="nav-link" onclick="logout()">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Salir
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="avatar" id="sidebarAvatar">UC</div>
+      <div>
+        <div class="user-name" id="sidebarName">Usuario Ciudadano</div>
+        <div class="user-sub">IRPF 2025</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+  <header class="topbar">
+    <div>
+      <div class="topbar-title">Oportunidades fiscales</div>
+      <div class="topbar-sub">Deducciones y beneficios disponibles para ti</div>
+    </div>
+    <div class="topbar-right">
+      <div class="toggle-pill" onclick="toggleTheme()">
+        <div class="pill-track"><div class="pill-thumb"></div></div>
+        <span class="pill-label" id="themeLabel">Claro</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- Banner resumen -->
+    <div class="summary-banner">
+      <div class="summary-banner-left">
+        <h2>Ahorro potencial detectado</h2>
+        <p>Basado en tu perfil fiscal IRPF 2025</p>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-value" id="totalSaving">—</div>
+        <div class="summary-stat-label">Ahorro estimado</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-value" id="totalOport">—</div>
+        <div class="summary-stat-label">Oportunidades</div>
+      </div>
+    </div>
+
+    <!-- Oportunidades aplicables -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Deducciones aplicables</div>
+          <div class="card-desc">Puedes beneficiarte de estas deducciones este año</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="oport-grid" id="oportunidadesGrid">
+          <!-- generado por JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Oportunidades a explorar -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Para el próximo ejercicio</div>
+          <div class="card-desc">Acciones que puedes tomar ahora para mejorar tu situación fiscal en 2026</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="oport-grid" id="proximasGrid">
+          <!-- generado por JS -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  (function() {
+    const user = JSON.parse(localStorage.getItem('safi_user') || 'null');
+    if (!user || user.type !== 'ciudadano') { window.location.href = '/'; return; }
+    const initials = user.name.split(' ').slice(0,2).map(w => w[0]).join('').toUpperCase();
+    document.getElementById('sidebarAvatar').textContent = initials;
+    document.getElementById('sidebarName').textContent = user.name;
+  })();
+
+  const savedTheme = localStorage.getItem('safi_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeUI(savedTheme);
+
+  function toggleTheme() {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('safi_theme', next);
+    updateThemeUI(next);
+  }
+  function updateThemeUI(t) {
+    document.getElementById('themeLabel').textContent = t === 'dark' ? 'Oscuro' : 'Claro';
+  }
+  function logout() {
+    localStorage.removeItem('safi_token');
+    localStorage.removeItem('safi_user');
+    window.location.href = '/';
+  }
+
+  // Datos de oportunidades (se complementarán con datos reales del análisis)
+  const resultadoRaw = localStorage.getItem('safi_ciudadano_result');
+  const resultado = resultadoRaw ? JSON.parse(resultadoRaw) : null;
+
+  const oportunidades = [
+    { icono: '🏠', titulo: 'Deducción por vivienda habitual', desc: 'Si adquiriste tu vivienda antes de 2013, puedes deducir hasta el 15% de las cantidades pagadas.', ahorro: 1200, badge: 'badge-green', badgeTxt: 'Aplicable' },
+    { icono: '👶', titulo: 'Mínimo por descendientes', desc: 'Por cada hijo menor de 25 años a tu cargo se aplica una reducción en la base imponible.', ahorro: 800, badge: 'badge-green', badgeTxt: 'Aplicable' },
+    { icono: '📚', titulo: 'Deducción por formación', desc: 'Gastos en formación relacionada con tu actividad profesional pueden ser deducibles.', ahorro: 350, badge: 'badge-amber', badgeTxt: 'Revisar' },
+    { icono: '❤️', titulo: 'Donativos a ONG', desc: 'Las donaciones a entidades sin ánimo de lucro tienen una deducción del 80% los primeros 150€.', ahorro: 240, badge: 'badge-blue', badgeTxt: 'Informativo' },
+  ];
+
+  const proximas = [
+    { icono: '🏦', titulo: 'Plan de pensiones', desc: 'Aportaciones hasta 1.500€ anuales reducen directamente tu base imponible.', ahorro: 450, badge: 'badge-amber', badgeTxt: 'Para 2026' },
+    { icono: '⚡', titulo: 'Eficiencia energética', desc: 'Obras de mejora energética en vivienda habitual tienen deducciones de hasta el 60%.', ahorro: 900, badge: 'badge-amber', badgeTxt: 'Para 2026' },
+  ];
+
+  function renderOportunidades(items, containerId) {
+    const container = document.getElementById(containerId);
+    if (!items.length) {
+      container.innerHTML = `<div class="empty-state"><div class="empty-icon">✨</div><div class="empty-title">Sin elementos</div><div class="empty-desc">No hay oportunidades en esta categoría por el momento.</div></div>`;
+      return;
+    }
+    container.innerHTML = items.map(o => `
+      <div class="oport-item">
+        <div class="oport-top">
+          <div class="oport-icon"><span style="font-size:16px">${o.icono}</span></div>
+          <span class="oport-badge ${o.badge}">${o.badgeTxt}</span>
+        </div>
+        <div class="oport-title">${o.titulo}</div>
+        <div class="oport-desc">${o.desc}</div>
+        <div class="oport-saving">
+          <span class="oport-saving-label">Ahorro estimado</span>
+          <span class="oport-saving-value">+€${o.ahorro.toLocaleString('es-ES')}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderOportunidades(oportunidades, 'oportunidadesGrid');
+  renderOportunidades(proximas, 'proximasGrid');
+
+  const totalAhorro = oportunidades.reduce((s, o) => s + o.ahorro, 0);
+  document.getElementById('totalSaving').textContent = '€' + totalAhorro.toLocaleString('es-ES');
+  document.getElementById('totalOport').textContent = oportunidades.length + proximas.length;
+</script>
+</body>
+</html>

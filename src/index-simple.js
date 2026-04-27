@@ -345,6 +345,42 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Oportunidades Ciudadano
+  if (pathname === '/oportunidades-ciudadano') {
+    const filePath = path.join(__dirname, 'ui/pages/oportunidades-ciudadano.html');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.writeHead(fs.existsSync(filePath) ? 200 : 404);
+    res.end(fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8') : 'Not found');
+    return;
+  }
+
+  // Documentos Ciudadano
+  if (pathname === '/documentos-ciudadano') {
+    const filePath = path.join(__dirname, 'ui/pages/documentos-ciudadano.html');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.writeHead(fs.existsSync(filePath) ? 200 : 404);
+    res.end(fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8') : 'Not found');
+    return;
+  }
+
+  // Guía Fiscal Ciudadano
+  if (pathname === '/guia-fiscal-ciudadano') {
+    const filePath = path.join(__dirname, 'ui/pages/guia-fiscal-ciudadano.html');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.writeHead(fs.existsSync(filePath) ? 200 : 404);
+    res.end(fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8') : 'Not found');
+    return;
+  }
+
+  // Contactar Asesor Ciudadano
+  if (pathname === '/contactar-asesor-ciudadano') {
+    const filePath = path.join(__dirname, 'ui/pages/contactar-asesor-ciudadano.html');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.writeHead(fs.existsSync(filePath) ? 200 : 404);
+    res.end(fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8') : 'Not found');
+    return;
+  }
+
   // Dashboard Asesor
   if (pathname === '/dashboard-asesor') {
     const filePath = path.join(__dirname, 'ui/pages/dashboard-asesor.html');

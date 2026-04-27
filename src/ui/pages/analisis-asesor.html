@@ -7,9 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* ── TOKENS ── */
     :root {
-      --teal-50: #f0fdfa;
+      --teal-50:  #f0fdfc;
       --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-400: #2dd4bf;
       --teal-500: #14b8a6;
       --teal-600: #0d9488;
       --teal-700: #0f766e;
@@ -20,29 +23,50 @@
       --green-50: #f0fdf4;
       --green-500: #22c55e;
 
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --txt-1: #0f172a;
-      --txt-2: #475569;
-      --txt-3: #94a3b8;
-      --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
-      --shadow: 0 4px 16px rgba(0,0,0,.08);
-      --radius: 10px;
+      --bg:           #f8fafb;
+      --surface:      #ffffff;
+      --surface-2:    #f3f6f7;
+      --border:       #e8edf0;
+      --border-light: #f0f4f5;
+      --border-strong: #d1d9e0;
+
+      --txt-1: #111827;
+      --txt-2: #6b7280;
+      --txt-3: #9ca3af;
+
+      --accent:       var(--teal-500);
+      --accent-bg:    var(--teal-50);
+      --accent-mid:   var(--teal-100);
+
+      --green:  #10b981;
+      --amber:  #f59e0b;
+      --red:    #ef4444;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+      --shadow:    0 4px 16px rgba(0,0,0,.08);
+
+      --sidebar-w: 220px;
+      --radius: 12px;
+      --radius-sm: 8px;
     }
+
     [data-theme="dark"] {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #334155;
-      --border: #334155;
-      --border-strong: #475569;
-      --txt-1: #f1f5f9;
-      --txt-2: #94a3b8;
-      --txt-3: #475569;
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --surface-2: #1c2128;
+      --border:    #30363d;
+      --border-light: #21262d;
+      --border-strong: #444c56;
+
+      --txt-1: #e6edf3;
+      --txt-2: #8b949e;
+      --txt-3: #484f58;
+
+      --accent-bg:  rgba(20,184,166,.10);
+      --accent-mid: rgba(20,184,166,.18);
+
       --shadow-sm: 0 1px 3px rgba(0,0,0,.3);
-      --shadow: 0 4px 16px rgba(0,0,0,.3);
+      --shadow:    0 4px 16px rgba(0,0,0,.3);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -58,7 +82,7 @@
 
     /* ── Sidebar ─────────────────────────────────── */
     .sidebar {
-      width: 220px;
+      width: var(--sidebar-w);
       min-height: 100vh;
       background: var(--surface);
       border-right: 1px solid var(--border);
@@ -73,7 +97,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-light);
     }
     .logo-dot {
       width: 28px; height: 28px;
@@ -84,36 +108,37 @@
       flex-shrink: 0;
     }
     .logo-name { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.02em; }
-    .logo-tag  { font-size: 10px; color: var(--teal-500); font-weight: 500; letter-spacing: .03em; }
+    .logo-tag  { font-size: 10px; color: var(--accent); font-weight: 500; letter-spacing: .03em; }
 
     nav { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 1px; }
-    .nav-section { font-size: 10px; font-weight: 500; color: var(--txt-3); letter-spacing: .07em; text-transform: uppercase; padding: 14px 8px 6px; }
+    .nav-label { font-size: 10px; font-weight: 500; color: var(--txt-3); letter-spacing: .07em; text-transform: uppercase; padding: 14px 8px 6px; display: block; }
+    .nav-icon { width: 16px; height: 16px; flex-shrink: 0; opacity: .7; }
+    .nav-link.active .nav-icon { opacity: 1; }
     .nav-link {
       display: flex; align-items: center; gap: 10px;
-      padding: 8px 10px; border-radius: 8px;
+      padding: 8px 10px; border-radius: var(--radius-sm);
       color: var(--txt-2); font-size: 13.5px; font-weight: 400;
       text-decoration: none; cursor: pointer;
       transition: all .15s; border: none; background: none;
       width: 100%; text-align: left;
     }
     .nav-link:hover { background: var(--surface-2); color: var(--txt-1); }
-    .nav-link.active { background: rgba(20,184,166,.10); color: var(--teal-600); font-weight: 500; }
-    [data-theme="dark"] .nav-link.active { background: rgba(20,184,166,.15); color: var(--teal-500); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 500; }
     .nav-link svg { flex-shrink: 0; opacity: .7; }
     .nav-link.active svg { opacity: 1; }
     .nav-count { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--txt-3); }
-    .nav-link.active .nav-count { color: var(--teal-500); }
+    .nav-link.active .nav-count { color: var(--accent); }
 
-    .sidebar-footer { padding: 16px; border-top: 1px solid var(--border); }
-    .user-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; cursor: pointer; transition: background .15s; }
+    .sidebar-footer { padding: 16px; border-top: 1px solid var(--border-light); }
+    .user-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--radius-sm); cursor: pointer; transition: background .15s; }
     .user-row:hover { background: var(--surface-2); }
-    .avatar { width: 30px; height: 30px; background: rgba(20,184,166,.18); border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--teal-600); flex-shrink: 0; }
+    .avatar { width: 30px; height: 30px; background: var(--accent-mid); border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--accent); flex-shrink: 0; }
     .user-name { font-size: 13px; font-weight: 500; color: var(--txt-1); }
     .user-cert { font-size: 11px; color: var(--txt-3); margin-top: 1px; }
 
     /* ── Main ────────────────────────────────────── */
     .main {
-      margin-left: 220px;
+      margin-left: var(--sidebar-w);
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -143,19 +168,23 @@
     .breadcrumb-current { color: var(--txt-1); font-weight: 500; }
 
     .topbar-right { display: flex; align-items: center; gap: 12px; }
-    .theme-toggle {
-      display: flex; align-items: center; gap: 6px;
+    /* Theme toggle */
+    .toggle-pill {
+      display: flex; align-items: center; gap: 7px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 5px 12px;
+      padding: 5px 10px 5px 7px;
       cursor: pointer;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--txt-2);
-      transition: .2s;
+      transition: border-color .2s;
+      user-select: none;
     }
-    .theme-toggle:hover { border-color: var(--teal-500); color: var(--teal-600); }
+    .toggle-pill:hover { border-color: var(--accent); }
+    .pill-track { width: 28px; height: 16px; background: var(--border); border-radius: 8px; position: relative; transition: background .25s; }
+    [data-theme="dark"] .pill-track { background: var(--accent); }
+    .pill-thumb { width: 12px; height: 12px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform .25s cubic-bezier(.4,0,.2,1); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    [data-theme="dark"] .pill-thumb { transform: translateX(12px); }
+    .pill-label { font-size: 12px; color: var(--txt-2); font-weight: 500; }
 
     /* ── Content ─────────────────────────────────── */
     .content {
@@ -590,34 +619,46 @@
     </div>
 
     <nav>
-      <div class="nav-section">Principal</div>
-      <a href="/dashboard-asesor" class="nav-link">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        Dashboard
+      <span class="nav-label">General</span>
+      <a class="nav-link" href="/dashboard-asesor">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Inicio
       </a>
-      <a href="/analisis-asesor" class="nav-link">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/></svg>
-        Mis Clientes
+      <a class="nav-link" onclick="alert('Próximamente disponible')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Clientes
       </a>
-
-      <div class="nav-section">Análisis</div>
-      <a href="/analisis-asesor" class="nav-link active">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        Nuevo Análisis
+      <a class="nav-link active" href="/analisis-asesor">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        Análisis
       </a>
-      <a href="/resultados-asesor" class="nav-link">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Historial
-      </a>
-      <a href="/resultados-asesor" class="nav-link">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Estadísticas
+      <a class="nav-link" href="/resultados-asesor">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Resultados
       </a>
 
-      <div class="nav-section">Sistema</div>
-      <a href="#" class="nav-link" onclick="alert('Función próximamente disponible'); return false;">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M20 12h2M2 12h2M12 20v2M12 2v2"/></svg>
+      <span class="nav-label">Herramientas</span>
+      <a class="nav-link" onclick="alert('Próximamente disponible')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+        Documentos
+      </a>
+      <a class="nav-link" onclick="alert('Próximamente disponible')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Benchmarking
+      </a>
+      <a class="nav-link" onclick="alert('Próximamente disponible')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Override crítico
+      </a>
+
+      <span class="nav-label">Cuenta</span>
+      <a class="nav-link" onclick="alert('Próximamente disponible')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         Configuración
+      </a>
+      <a class="nav-link" onclick="logout()">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Salir
       </a>
     </nav>
 
@@ -626,13 +667,9 @@
         <div class="avatar" id="sidebarAvatar">UA</div>
         <div>
           <div class="user-name" id="sidebarName">Usuario Asesor</div>
-          <div class="user-cert">Asesor PRO</div>
+          <div class="user-cert">A-28-45621</div>
         </div>
       </div>
-      <button class="nav-link" onclick="logout()" style="margin-top:8px; color:var(--txt-3);">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        Cerrar sesión
-      </button>
     </div>
   </aside>
 
@@ -649,10 +686,10 @@
         </nav>
       </div>
       <div class="topbar-right">
-        <button class="theme-toggle" onclick="toggleTheme()">
-          <svg id="themeIcon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-          <span id="themeLabel">Claro</span>
-        </button>
+        <div class="toggle-pill" onclick="toggleTheme()">
+          <div class="pill-track"><div class="pill-thumb"></div></div>
+          <span class="pill-label" id="themeLabel">Claro</span>
+        </div>
       </div>
     </header>
 
@@ -1046,10 +1083,6 @@
     }
     function updateThemeUI(theme) {
       document.getElementById('themeLabel').textContent = theme === 'dark' ? 'Oscuro' : 'Claro';
-      const icon = document.getElementById('themeIcon');
-      icon.innerHTML = theme === 'dark'
-        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
-        : '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
     }
 
     // ── Risk selector ─────────────────────────────

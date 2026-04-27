@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFI — Guía Fiscal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --teal-50:  #f0fdfc; --teal-100: #ccfbf1; --teal-400: #2dd4bf;
+      --teal-500: #14b8a6; --teal-600: #0d9488;
+      --bg: #f8fafb; --surface: #ffffff; --surface-2: #f3f6f7;
+      --border: #e8edf0; --border-light: #f0f4f5;
+      --txt-1: #111827; --txt-2: #6b7280; --txt-3: #9ca3af;
+      --accent: var(--teal-500); --accent-bg: var(--teal-50); --accent-mid: var(--teal-100);
+      --green: #10b981; --amber: #f59e0b; --red: #ef4444;
+      --sidebar-w: 220px; --radius: 12px; --radius-sm: 8px;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117; --surface: #161b22; --surface-2: #1c2128;
+      --border: #30363d; --border-light: #21262d;
+      --txt-1: #e6edf3; --txt-2: #8b949e; --txt-3: #484f58;
+      --accent-bg: rgba(20,184,166,.10); --accent-mid: rgba(20,184,166,.18);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Inter', sans-serif; font-size: 14px; background: var(--bg); color: var(--txt-1); display: flex; min-height: 100vh; transition: background .25s, color .25s; }
+
+    .sidebar { width: var(--sidebar-w); min-height: 100vh; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; z-index: 10; }
+    .logo { padding: 24px 20px 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-light); }
+    .logo-dot { width: 28px; height: 28px; background: var(--accent); border-radius: 8px; display: grid; place-items: center; font-size: 14px; flex-shrink: 0; }
+    .logo-name { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.02em; }
+    .logo-tag  { font-size: 10px; color: var(--accent); font-weight: 500; letter-spacing: .03em; }
+    nav { flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 1px; }
+    .nav-label { font-size: 10px; font-weight: 500; color: var(--txt-3); letter-spacing: .07em; text-transform: uppercase; padding: 14px 8px 6px; }
+    .nav-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-sm); color: var(--txt-2); font-size: 13.5px; font-weight: 400; text-decoration: none; transition: all .15s; cursor: pointer; }
+    .nav-link:hover { background: var(--surface-2); color: var(--txt-1); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 500; }
+    .nav-icon { width: 16px; height: 16px; flex-shrink: 0; opacity: .7; }
+    .nav-link.active .nav-icon { opacity: 1; }
+    .sidebar-footer { padding: 16px; border-top: 1px solid var(--border-light); }
+    .user-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--radius-sm); cursor: pointer; transition: background .15s; }
+    .user-row:hover { background: var(--surface-2); }
+    .avatar { width: 30px; height: 30px; background: var(--accent-mid); border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--accent); flex-shrink: 0; }
+    .user-name { font-size: 13px; font-weight: 500; color: var(--txt-1); }
+    .user-sub  { font-size: 11px; color: var(--txt-3); margin-top: 1px; }
+
+    .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; overflow-y: auto; }
+    .topbar { position: sticky; top: 0; z-index: 5; height: 58px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; gap: 16px; }
+    .topbar-title { font-size: 15px; font-weight: 600; color: var(--txt-1); letter-spacing: -.01em; }
+    .topbar-sub   { font-size: 12px; color: var(--txt-3); margin-top: 1px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .toggle-pill { display: flex; align-items: center; gap: 7px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; padding: 5px 10px 5px 7px; cursor: pointer; transition: border-color .2s; user-select: none; }
+    .toggle-pill:hover { border-color: var(--accent); }
+    .pill-track { width: 28px; height: 16px; background: var(--border); border-radius: 8px; position: relative; transition: background .25s; }
+    [data-theme="dark"] .pill-track { background: var(--accent); }
+    .pill-thumb { width: 12px; height: 12px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform .25s cubic-bezier(.4,0,.2,1); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    [data-theme="dark"] .pill-thumb { transform: translateX(12px); }
+    .pill-label { font-size: 12px; color: var(--txt-2); font-weight: 500; }
+
+    .content { padding: 28px; display: flex; flex-direction: column; gap: 20px; max-width: 860px; }
+
+    /* CATEGORÍAS */
+    .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-tab { padding: 7px 16px; border-radius: 20px; border: 1px solid var(--border); font-size: 12.5px; font-weight: 500; color: var(--txt-2); cursor: pointer; transition: .15s; background: var(--surface); }
+    .cat-tab:hover { border-color: var(--accent); color: var(--accent); }
+    .cat-tab.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+
+    /* ARTÍCULOS */
+    .articles { display: flex; flex-direction: column; gap: 14px; }
+    .article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .15s;
+    }
+    .article:hover { border-color: var(--teal-400); }
+    .article-header { padding: 18px 20px; display: flex; align-items: center; gap: 14px; }
+    .article-icon { width: 38px; height: 38px; background: var(--accent-bg); border-radius: var(--radius-sm); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+    .article-title { font-size: 14px; font-weight: 600; color: var(--txt-1); margin-bottom: 3px; }
+    .article-meta  { font-size: 11.5px; color: var(--txt-3); }
+    .article-arrow { margin-left: auto; color: var(--txt-3); transition: transform .2s; }
+    .article.open .article-arrow { transform: rotate(90deg); }
+    .article-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s; }
+    .article.open .article-body { max-height: 400px; padding: 0 20px 20px; }
+    .article-text { font-size: 13px; color: var(--txt-2); line-height: 1.7; border-top: 1px solid var(--border-light); padding-top: 14px; }
+    .article-text strong { color: var(--txt-1); }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-dot">🎯</div>
+    <div>
+      <div class="logo-name">SAFI</div>
+      <div class="logo-tag">Mi declaración</div>
+    </div>
+  </div>
+  <nav>
+    <span class="nav-label">Principal</span>
+    <a class="nav-link" href="/dashboard-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Inicio
+    </a>
+    <a class="nav-link" href="/analisis-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+      Mi análisis
+    </a>
+    <a class="nav-link" href="/resultados-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Resultados
+    </a>
+    <a class="nav-link" href="/oportunidades-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Oportunidades
+    </a>
+    <a class="nav-link" href="/documentos-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+      Documentos
+    </a>
+    <span class="nav-label">Ayuda</span>
+    <a class="nav-link active" href="/guia-fiscal-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Guía fiscal
+    </a>
+    <a class="nav-link" href="/contactar-asesor-ciudadano">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Contactar asesor
+    </a>
+    <span class="nav-label">Cuenta</span>
+    <a class="nav-link" onclick="logout()">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Salir
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="avatar" id="sidebarAvatar">UC</div>
+      <div>
+        <div class="user-name" id="sidebarName">Usuario Ciudadano</div>
+        <div class="user-sub">IRPF 2025</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <div class="topbar-title">Guía fiscal</div>
+      <div class="topbar-sub">Todo lo que necesitas saber sobre tu declaración</div>
+    </div>
+    <div class="topbar-right">
+      <div class="toggle-pill" onclick="toggleTheme()">
+        <div class="pill-track"><div class="pill-thumb"></div></div>
+        <span class="pill-label" id="themeLabel">Claro</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <div class="cat-tabs" id="catTabs">
+      <div class="cat-tab active" data-cat="todos">Todos los temas</div>
+      <div class="cat-tab" data-cat="irpf">IRPF</div>
+      <div class="cat-tab" data-cat="deducciones">Deducciones</div>
+      <div class="cat-tab" data-cat="plazos">Plazos</div>
+      <div class="cat-tab" data-cat="autonomos">Autónomos</div>
+    </div>
+
+    <div class="articles" id="articlesList"></div>
+
+  </div>
+</main>
+
+<script>
+  (function() {
+    const user = JSON.parse(localStorage.getItem('safi_user') || 'null');
+    if (!user || user.type !== 'ciudadano') { window.location.href = '/'; return; }
+    const initials = user.name.split(' ').slice(0,2).map(w => w[0]).join('').toUpperCase();
+    document.getElementById('sidebarAvatar').textContent = initials;
+    document.getElementById('sidebarName').textContent = user.name;
+  })();
+
+  const savedTheme = localStorage.getItem('safi_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeUI(savedTheme);
+  function toggleTheme() {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('safi_theme', next);
+    updateThemeUI(next);
+  }
+  function updateThemeUI(t) { document.getElementById('themeLabel').textContent = t === 'dark' ? 'Oscuro' : 'Claro'; }
+  function logout() { localStorage.removeItem('safi_token'); localStorage.removeItem('safi_user'); window.location.href = '/'; }
+
+  const articulos = [
+    { cat: 'irpf', icon: '📋', title: '¿Qué es el IRPF y quién tiene que declarar?', meta: 'Conceptos básicos · 3 min', body: 'El <strong>Impuesto sobre la Renta de las Personas Físicas (IRPF)</strong> es un tributo de carácter personal que grava la renta obtenida por las personas físicas residentes en España. Están obligados a declarar quienes tengan rendimientos del trabajo superiores a <strong>22.000 €</strong> anuales de un solo pagador, o más de <strong>14.000 €</strong> con dos o más pagadores cuando el segundo supere los 1.500 €.' },
+    { cat: 'plazos', icon: '📅', title: 'Plazos de presentación de la declaración 2025', meta: 'Calendario fiscal · 2 min', body: 'La campaña de la Renta 2025 comienza el <strong>2 de abril de 2026</strong> para la presentación por internet y el <strong>6 de mayo de 2026</strong> para la presentación telefónica. El plazo finaliza el <strong>30 de junio de 2026</strong>. Si el resultado es a ingresar con domiciliación bancaria, el plazo límite es el <strong>25 de junio de 2026</strong>.' },
+    { cat: 'deducciones', icon: '💰', title: 'Principales deducciones estatales', meta: 'Deducciones · 5 min', body: 'Las deducciones más habituales son: <strong>Inversión en vivienda habitual</strong> (solo para adquisiciones antes del 1/1/2013), <strong>Donativos</strong> a entidades reconocidas (80% primeros 150€, 35% resto), <strong>Maternidad</strong> (hasta 1.200€ por hijo menor de 3 años), <strong>Familia numerosa o personas con discapacidad</strong> (entre 1.200€ y 2.400€ anuales) y <strong>Plan de pensiones</strong> (hasta 1.500€ de reducción en base imponible).' },
+    { cat: 'deducciones', icon: '🏠', title: 'Deducción por alquiler de vivienda habitual', meta: 'Deducciones · 3 min', body: 'Los contratos de arrendamiento firmados <strong>antes del 1 de enero de 2015</strong> pueden beneficiarse de una deducción del 10,05% de las cantidades satisfechas, siempre que la base imponible sea inferior a 24.107,20€. Para contratos posteriores, esta deducción estatal fue eliminada aunque pueden existir <strong>deducciones autonómicas</strong> aplicables según tu comunidad.' },
+    { cat: 'autonomos', icon: '💼', title: 'Gastos deducibles para autónomos', meta: 'Autónomos · 5 min', body: 'Los autónomos en estimación directa pueden deducir: <strong>Suministros del hogar</strong> (30% de la parte proporcional al espacio de trabajo), <strong>Manutención</strong> en restaurantes (26,67€/día en España, 48,08€ en el extranjero), <strong>Vehículo</strong> (solo si es de uso exclusivo profesional), <strong>Seguros de salud</strong> del autónomo y familiares hasta 500€/persona, y todos los gastos relacionados directamente con la actividad.' },
+    { cat: 'irpf', icon: '📊', title: 'Tramos del IRPF 2025', meta: 'Tabla de tipos · 2 min', body: 'Los tipos impositivos estatales para 2025 son: hasta <strong>12.450€ → 9,5%</strong>, de 12.450€ a 20.200€ → <strong>12%</strong>, de 20.200€ a 35.200€ → <strong>15%</strong>, de 35.200€ a 60.000€ → <strong>18,5%</strong>, de 60.000€ a 300.000€ → <strong>22,5%</strong>, más de 300.000€ → <strong>24,5%</strong>. A estos tipos se suman los tipos autonómicos, que varían según la comunidad autónoma.' },
+  ];
+
+  let catActiva = 'todos';
+
+  function renderArticulos() {
+    const lista = document.getElementById('articlesList');
+    const filtrados = catActiva === 'todos' ? articulos : articulos.filter(a => a.cat === catActiva);
+    lista.innerHTML = filtrados.map((a, i) => `
+      <div class="article" data-idx="${i}" onclick="toggleArticle(this)">
+        <div class="article-header">
+          <div class="article-icon">${a.icon}</div>
+          <div style="flex:1">
+            <div class="article-title">${a.title}</div>
+            <div class="article-meta">${a.meta}</div>
+          </div>
+          <svg class="article-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="article-body"><div class="article-text">${a.body}</div></div>
+      </div>
+    `).join('');
+  }
+
+  function toggleArticle(el) {
+    el.classList.toggle('open');
+  }
+
+  document.getElementById('catTabs').addEventListener('click', e => {
+    const tab = e.target.closest('.cat-tab');
+    if (!tab) return;
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    catActiva = tab.dataset.cat;
+    renderArticulos();
+  });
+
+  renderArticulos();
+</script>
+</body>
+</html>
